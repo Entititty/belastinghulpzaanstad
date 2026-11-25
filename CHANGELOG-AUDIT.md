@@ -1061,3 +1061,12 @@ benadering, en voor de zorgtoeslag was er geen tool.
   komen precies uit; `check-rekenregels.js` controleert ze.
 - 6 nieuwe waarden in `fiscale-cijfers.json`. Links vanaf het blog (NL en EN), het
   overzicht en `llms.txt`.
+
+## 2026-11-25 — consent.js met defer (branch `snelheid-consent-defer`)
+
+- **`/js/consent.js` houdt de pagina niet meer op.** Het stond op alle 122 pagina's
+  zonder `defer` in de `<head>`: de browser wachtte met de opbouw tot het script binnen
+  was. Nu met `defer` (en `?v=20261125`), ook in de doorstuurpagina's van
+  `scripts/config-sync.js`. Niets op de site roept `gtag` of `dataLayer` aan voordat de
+  pagina gelezen is, en de cookiebalk kwam al pas bij `DOMContentLoaded`; die verschijnt
+  dus op hetzelfde moment. Uiterlijk, teksten en SEO-gegevens zijn niet veranderd.

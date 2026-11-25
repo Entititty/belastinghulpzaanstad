@@ -1,6 +1,10 @@
 /*
  * Belastinghulp Zaanstad — cookie consent
- * Zelf-gehost, geen externe CMP. Laadt synchroon in <head>.
+ * Zelf-gehost, geen externe CMP. Staat in <head> met defer: het houdt de
+ * opbouw van de pagina niet op. Niets op de site roept gtag of dataLayer aan
+ * voordat de pagina gelezen is, en de balk komt toch pas bij DOMContentLoaded
+ * (defer-scripts draaien vlak daarvoor). Zet je dit script ooit zonder defer
+ * terug, dan werkt het ook: buildBanner wacht dan zelf op DOMContentLoaded.
  *
  * Gedrag:
  *  - Google Analytics en Microsoft Clarity laden pas na 'Accepteren'. Tot die

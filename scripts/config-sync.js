@@ -437,7 +437,7 @@ const vervallenNu = [];
     'h1{font-size:1.4rem;margin:0 0 12px;}\np{margin:0 0 18px;color:#6b5e50;}\n' +
     'a{display:inline-block;background:#15756A;color:#fff;text-decoration:none;padding:12px 22px;border-radius:100px;font-weight:700;}\n</style>\n' +
     '<script type="application/ld+json">\n{"@id": "' + BASIS_URL + '/#business"}\n</script>\n' +
-    '<script src="/js/consent.js"></script>\n<script src="/js/tellingen.js" defer></script>\n</head>\n<body>\n  <div class="box">\n' +
+    '<script src="/js/consent.js" defer></script>\n<script src="/js/tellingen.js" defer></script>\n</head>\n<body>\n  <div class="box">\n' +
     '    <h1>' + esc(v.titel) + '</h1>\n    <p>' + esc(v.tekst) + '</p>\n    <a href="' + doel + '">' + esc(v.linktekst) + ' &rarr;</a>\n  </div>\n</body>\n</html>\n';
   vervallenNu.push(v.pad);
   if (!CHECK) fs.writeFileSync(f, html);
