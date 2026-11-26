@@ -346,12 +346,20 @@ const WAARDEN = {
   'inkomstenbelasting-vrij-tot': () => euro(belastingvrijLoon()),
   'zorgtoeslag-max-maand': () => euro(R.zorgtoeslag(C, { inkomen: 0 }).maand),
   'zorgtoeslag-max-maand-partners': () => euro(R.zorgtoeslag(C, { partner: true, inkomen: 0 }).maand),
+  // /blog/zorgtoeslag-aanvragen/ (terugwerkende kracht): alleenstaand, inkomen €32.000; het jaar is twaalf maandbedragen
+  'zorgtoeslag-32k-maand': () => euro(R.zorgtoeslag(C, { inkomen: 32000 }).maand),
+  'zorgtoeslag-32k-jaar': () => euro(R.zorgtoeslag(C, { inkomen: 32000 }).maand * 12),
+  // /blog/zorgtoeslag-grens/ (toeslagpartner): samen €45.000 tegenover alleen €30.000
+  'zorgtoeslag-partners-45k-maand': () => euro(R.zorgtoeslag(C, { partner: true, inkomen: 45000 }).maand),
+  'zorgtoeslag-30k-maand': () => euro(R.zorgtoeslag(C, { inkomen: 30000 }).maand),
   'huurtoeslag-max-maand-1': () => euro(R.huurtoeslag(C, { kaleHuur: 9999, personen: 1, iemand21: true, inkomen: 0 }).maand),
   'huurtoeslag-max-maand-2': () => euro(R.huurtoeslag(C, { kaleHuur: 9999, personen: 2, iemand21: true, inkomen: 0 }).maand),
   'huurtoeslag-max-maand-3': () => euro(R.huurtoeslag(C, { kaleHuur: 9999, personen: 3, iemand21: true, inkomen: 0 }).maand),
   'huurtoeslag-max-maand-jongeren': () => euro(R.huurtoeslag(C, { kaleHuur: 9999, personen: 1, iemand21: false, inkomen: 0 }).maand),
   // het rekenvoorbeeld op en/blog/rent-benefit/: kale huur €680, alleen, inkomen €22.000
   'huurtoeslag-voorbeeld-680': () => euro(R.huurtoeslag(C, { kaleHuur: 680, personen: 1, iemand21: true, inkomen: 22000 }).maand),
+  // het vrije-sectorvoorbeeld op /blog/huurtoeslag-aanvragen/: kale huur €1.150, alleen, inkomen €26.000
+  'huurtoeslag-vrije-sector-1150': () => euro(R.huurtoeslag(C, { kaleHuur: 1150, personen: 1, iemand21: true, inkomen: 26000 }).maand),
   'huurtoeslag-nulpunt-max-1': () => euro(nulpunt(9999, 1)),
   'huurtoeslag-nulpunt-max-2': () => euro(nulpunt(9999, 2)),
   'huurtoeslag-nulpunt-max-3': () => euro(nulpunt(9999, 3))

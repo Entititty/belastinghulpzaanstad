@@ -1081,3 +1081,50 @@ benadering, en voor de zorgtoeslag was er geen tool.
   bedrijfsblok (één entiteit voor beide talen, uit `data/bedrijf.json`), de
   formuliernaam *Model opgaaf gegevens voor de loonheffingen* en Nederlandse termen
   tussen haakjes.
+
+## 2026-11-26 — SEO-gaten uit Search Console, fase 2: zoekwoorden op bestaande pagina's (branch `seo-content-gaps`)
+
+Elke zoekterm staat op een natuurlijke plek (meta, intro of H2, en één FAQ-vraag), niet herhaald.
+
+- **Huurtoeslag (vroeger huursubsidie)** op `/blog/huurtoeslag-aanvragen/`, `-berekenen/` en
+  `-grens/`: in de meta description, de intro en een FAQ "Is huursubsidie hetzelfde als
+  huurtoeslag?". Bron voor de oude naam: Staatsblad 2005, 692 ("Huursubsidiewet" wordt
+  "Wet op de huurtoeslag").
+- **Nieuwe H2 "Huurtoeslag in de vrije sector"** op `/blog/huurtoeslag-aanvragen/`: geen
+  maximale huurgrens meer sinds 2026 (in 2025 €900,07), van wie u huurt maakt niet uit, er
+  wordt gerekend met hoogstens €932,93. Rekenvoorbeeld (€1.150 huur, €26.000 inkomen) via
+  `<!-- r:huurtoeslag-vrije-sector-1150 -->` in `scripts/rekentabellen.js`. De FAQ over een
+  particuliere verhuurder zei nog dat de huur "onder de maximale huurgrens" moest liggen.
+- **`/en/blog/rent-benefit/`**: "rent allowance" is de hoofdterm (H1, tekst, kruimelpad);
+  "housing allowance" en "housing benefit" in de intro en een FAQ.
+- **`/en/blog/healthcare-benefit/`**: H1 "Healthcare allowance (zorgtoeslag) 2026: …",
+  "healthcare allowance" in de tekst.
+- **`/en/blog/healthcare-costs-deduction/`**: "medical expenses" in title, H1 en intro; FAQ
+  "Can I deduct my health insurance premium?" (nee: premie en eigen risico zijn niet
+  aftrekbaar, overzicht zorgkosten 2026 van de Belastingdienst).
+- **Nieuwe H2 "Zorgtoeslag met terugwerkende kracht aanvragen"** op
+  `/blog/zorgtoeslag-aanvragen/`, met rekenvoorbeeld (€32.000, `zorgtoeslag-32k-*`).
+- **Nieuwe H2 "Zorgtoeslag met een toeslagpartner"** op `/blog/zorgtoeslag-grens/`: wie
+  toeslagpartner is (met de twee situaties die na 2026 vervallen), grenzen samen, rekenvoorbeeld
+  (`zorgtoeslag-partners-45k-maand`, `zorgtoeslag-30k-maand`). De H3 in "Wanneer vervalt"
+  verwijst er nu naar.
+- **Nieuwe H2 "WOZ-waarde opvragen in Zaanstad"** op `/blog/woz-bezwaar-zaanstad/`:
+  aanslag, digitale belastingbalie, wozwaardeloket.nl, taxatieverslag (eigenaar of huurder).
+- **Nieuwe H2 "Hoe ver terug kunt u belasting terugvragen?"** op `/blog/belastingteruggave/`:
+  de 5-jaarstermijn met de jaren uit `data/datums.json`, drie routes, link naar
+  `/diensten/correctie-late-aangifte/`.
+- **Nieuwe H2 over de IACK** op `/blog/heffingskortingen/`, met voorwaarden en rekenvoorbeeld.
+  Vier nieuwe waarden in `fiscale-cijfers.json` (`iack_drempel`, `iack_pct`, `iack_aow_pct`,
+  `iack_aow_max`). In het overzicht stond de IACK als "werkende alleenstaande ouders"; ook de
+  minstverdienende partner krijgt hem.
+
+**Gecorrigeerd, want in strijd met de bron:**
+- **Aanvraagtermijn toeslagen.** De site zei "tot 1 september van het jaar erna" en "voor 2025
+  is de termijn voorbij". Dienst Toeslagen (gecontroleerd 26-11-2026): zorgtoeslag, huurtoeslag
+  en kindgebonden budget over 2025 kunnen nog tot en met 31 december 2026, over 2026 tot en met
+  31 december 2027; met uitstel voor de aangifte tot het einde daarvan. Op de pagina's van deze
+  fase aangepast, met `data-jaar="vorig_jaar"`/`"jaar"` zodat het jaartal vanzelf meeloopt.
+  `/en/blog/healthcare-benefit/` zei zelfs "up to 3 years back".
+- **WOZ-termijn Zaanstad.** "Beschikking begin januari, deadline medio februari" klopt niet
+  voor Zaanstad: de aanslag 2025 kwam in de laatste week van februari (nieuwsbericht
+  zaanstad.nl), de termijn liep dus tot in april.

@@ -87,6 +87,58 @@
       "gecontroleerd_op": "2026-11-11",
       "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen"
     },
+    "iack_drempel": {
+      "waarde": "€6.239",
+      "geverifieerd": true,
+      "bron": "belastingdienst.nl, voorwaarden IACK 2026: \"een arbeidsinkomen van meer dan € 6.239\"; tabel IACK 2026: \"tot en met € 6.239: geen\"",
+      "verouderd": [
+        "€6.145"
+      ],
+      "gecontroleerd_op": "2026-11-26",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/voorwaarden-inkomensafhankelijke-combinatiekorting",
+      "context": [
+        "combinatiekorting",
+        "IACK"
+      ]
+    },
+    "iack_pct": {
+      "waarde": "11,45%",
+      "geverifieerd": true,
+      "bron": "belastingdienst.nl, tabel IACK 2026, nog niet de AOW-leeftijd: \"11,450% x (arbeidsinkomen - € 6.239)\", maximaal € 3.032 vanaf € 32.711",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-26",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/inkomensafhankelijke_combikorting/inkomensafhankelijke-combinatiekorting-2026",
+      "context": [
+        "combinatiekorting",
+        "IACK"
+      ]
+    },
+    "iack_aow_pct": {
+      "waarde": "5,72%",
+      "geverifieerd": true,
+      "bron": "belastingdienst.nl, tabel IACK 2026, het hele jaar de AOW-leeftijd: \"5,72% x (arbeidsinkomen - € 6.239)\"",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-26",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/inkomensafhankelijke_combikorting/inkomensafhankelijke-combinatiekorting-2026",
+      "context": [
+        "combinatiekorting",
+        "IACK",
+        "AOW"
+      ]
+    },
+    "iack_aow_max": {
+      "waarde": "€1.513",
+      "geverifieerd": true,
+      "bron": "belastingdienst.nl, tabel IACK 2026, het hele jaar de AOW-leeftijd: \"vanaf € 32.711: € 1.513\"",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-26",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/inkomensafhankelijke_combikorting/inkomensafhankelijke-combinatiekorting-2026",
+      "context": [
+        "combinatiekorting",
+        "IACK",
+        "AOW"
+      ]
+    },
     "ouderenkorting_max": {
       "waarde": "€2.067",
       "geverifieerd": true,
