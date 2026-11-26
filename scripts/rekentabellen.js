@@ -382,6 +382,10 @@ const WAARDEN = {
   // /blog/zorgtoeslag-aanvragen/ (terugwerkende kracht): alleenstaand, inkomen €32.000; het jaar is twaalf maandbedragen
   'zorgtoeslag-32k-maand': () => euro(R.zorgtoeslag(C, { inkomen: 32000 }).maand),
   'zorgtoeslag-32k-jaar': () => euro(R.zorgtoeslag(C, { inkomen: 32000 }).maand * 12),
+  // /blog/zorgtoeslag-arbeidsmigranten/ en de Engelse versie: alleen €28.000; met partner samen €34.000, partner wel of niet in Nederland verzekerd
+  'zorgtoeslag-28k-maand': () => euro(R.zorgtoeslag(C, { inkomen: 28000 }).maand),
+  'zorgtoeslag-partners-34k-maand': () => euro(R.zorgtoeslag(C, { partner: true, inkomen: 34000 }).maand),
+  'zorgtoeslag-partner-buitenland-34k-maand': () => euro(R.zorgtoeslag(C, { partner: true, inkomen: 34000, partnerVerzekerd: false }).maand),
   // /blog/zorgtoeslag-grens/ (toeslagpartner): samen €45.000 tegenover alleen €30.000
   'zorgtoeslag-partners-45k-maand': () => euro(R.zorgtoeslag(C, { partner: true, inkomen: 45000 }).maand),
   'zorgtoeslag-30k-maand': () => euro(R.zorgtoeslag(C, { inkomen: 30000 }).maand),

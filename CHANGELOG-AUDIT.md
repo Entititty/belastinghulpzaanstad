@@ -1188,3 +1188,13 @@ Elke zoekterm staat op een natuurlijke plek (meta, intro of H2, en één FAQ-vra
    "indicatieve" tabel die niet klopte (bij €25.000–€40.000 "85–94%", minimum "33%", en in het
    rekenvoorbeeld 75% bij €55.000). In 2026 is het 96% tot €56.412 en minimaal 36,5%; het voorbeeld
    is nu 130 uur dagopvang à €10 bij €55.000: €1.248 per maand.
+6. **`/blog/zorgtoeslag-arbeidsmigranten/`** en **`/en/blog/healthcare-allowance-labour-migrants/`**
+   (hreflang-paar): voorwaarden (Nederlandse basisverzekering, rechtmatig verblijf, inschrijving en
+   BSN), verzekering via de werkgever of het uitzendbureau (inhouden mag met polis en volmacht; 2026
+   hoogstens €2.098,80 per jaar op het minimumloon, rijksoverheid.nl), partner in het buitenland
+   (helft van de toeslag zonder Nederlandse verzekering, inkomen telt mee, allebei een BSN), stoppen
+   bij vertrek, en een rekenvoorbeeld via `rekentabellen.js`. Geen Poolse versie: de site heeft geen
+   Pools. Links vanaf zorgtoeslag-aanvragen, zorgtoeslag-grens, `/rekentools/zorgtoeslag/`,
+   `/en/blog/healthcare-benefit/`, beide blogoverzichten en `llms.txt`. De voorwaarde "Nederlandse
+   nationaliteit of een geldige verblijfsvergunning" op zorgtoeslag-aanvragen en de rekentool is
+   preciezer gemaakt (EU-burgers hebben een geldige verblijfsstatus nodig, geen vergunning).
