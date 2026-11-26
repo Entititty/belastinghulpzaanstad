@@ -1198,3 +1198,13 @@ Elke zoekterm staat op een natuurlijke plek (meta, intro of H2, en één FAQ-vra
    `/en/blog/healthcare-benefit/`, beide blogoverzichten en `llms.txt`. De voorwaarde "Nederlandse
    nationaliteit of een geldige verblijfsvergunning" op zorgtoeslag-aanvragen en de rekentool is
    preciezer gemaakt (EU-burgers hebben een geldige verblijfsstatus nodig, geen vergunning).
+7. **`/blog/aow-2026/`**: AOW-bedragen 2026 (per 1 januari en per 1 juli, alleenstaand en
+   samenwonend, met vakantie-uitkering), vakantiegeld (meestal in mei, rijksoverheid.nl), en wat er
+   netto overblijft (alleen AOW: geen inkomstenbelasting, wel 4,85% bijdrage Zvw; met pensioen naar
+   loonheffing-berekenen en de rekentool AOW en pensioen). Met "Laatst bijgewerkt". De bedragen komen
+   uit de documenten "Uitkeringsbedragen per 1 januari 2026" en "per 1 juli 2026" van SZW
+   (open.overheid.nl), staan nu in `fiscale-cijfers.json` (`aow_*_2026`, `zvw_bijdrage_uitkering`)
+   en de afgeleide bedragen komen uit `rekentabellen.js`. **`TODO: verify`: de betaaldata** staan
+   alleen op svb.nl, en die site was vanuit deze omgeving niet bereikbaar; de pagina zegt dat
+   zichtbaar. Links vanaf aow-en-belasting, de rekentool AOW en pensioen, `/senioren/`, het
+   blogoverzicht en `llms.txt`.

@@ -1576,6 +1576,107 @@
         "AOW"
       ]
     },
+    "aow_bruto_alleenstaand_jan2026": {
+      "waarde": "€1.637,57",
+      "geverifieerd": true,
+      "bron": "SZW, Uitkeringsbedragen per 1 januari 2026: AOW alleenstaanden, per maand € 1.637,57 (pensioen ingegaan na 1 februari 1994)",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-26",
+      "bron_url": "https://open.overheid.nl/documenten/df696620-6a03-4333-94ce-58d216f48c5c/file",
+      "context": [
+        "AOW"
+      ]
+    },
+    "aow_vakantie_alleenstaand_jan2026": {
+      "waarde": "€106,55",
+      "geverifieerd": true,
+      "bron": "SZW, Uitkeringsbedragen per 1 januari 2026: AOW alleenstaanden, vakantie-uitkering € 106,55 per maand",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-26",
+      "bron_url": "https://open.overheid.nl/documenten/df696620-6a03-4333-94ce-58d216f48c5c/file",
+      "context": [
+        "AOW"
+      ]
+    },
+    "aow_bruto_gehuwd_jan2026": {
+      "waarde": "€1.122,12",
+      "geverifieerd": true,
+      "bron": "SZW, Uitkeringsbedragen per 1 januari 2026: AOW gehuwden/samenwonenden, per maand € 1.122,12",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-26",
+      "bron_url": "https://open.overheid.nl/documenten/df696620-6a03-4333-94ce-58d216f48c5c/file",
+      "context": [
+        "AOW"
+      ]
+    },
+    "aow_vakantie_gehuwd_jan2026": {
+      "waarde": "€76,10",
+      "geverifieerd": true,
+      "bron": "SZW, Uitkeringsbedragen per 1 januari 2026: AOW gehuwden/samenwonenden, vakantie-uitkering € 76,10 per maand",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-26",
+      "bron_url": "https://open.overheid.nl/documenten/df696620-6a03-4333-94ce-58d216f48c5c/file",
+      "context": [
+        "AOW"
+      ]
+    },
+    "aow_bruto_alleenstaand_jul2026": {
+      "waarde": "€1.662,16",
+      "geverifieerd": true,
+      "bron": "SZW, Uitkeringsbedragen per 1 juli 2026: AOW alleenstaanden, per maand € 1.662,16",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-26",
+      "bron_url": "https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/4c6f2253-fa8b-4c01-9fe3-422904ae0b6f",
+      "context": [
+        "AOW"
+      ]
+    },
+    "aow_vakantie_alleenstaand_jul2026": {
+      "waarde": "€104,78",
+      "geverifieerd": true,
+      "bron": "SZW, Uitkeringsbedragen per 1 juli 2026: AOW alleenstaanden, vakantie-uitkering € 104,78 per maand",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-26",
+      "bron_url": "https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/4c6f2253-fa8b-4c01-9fe3-422904ae0b6f",
+      "context": [
+        "AOW"
+      ]
+    },
+    "aow_bruto_gehuwd_jul2026": {
+      "waarde": "€1.139,39",
+      "geverifieerd": true,
+      "bron": "SZW, Uitkeringsbedragen per 1 juli 2026: AOW gehuwden/samenwonenden, per maand € 1.139,39",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-26",
+      "bron_url": "https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/4c6f2253-fa8b-4c01-9fe3-422904ae0b6f",
+      "context": [
+        "AOW"
+      ]
+    },
+    "aow_vakantie_gehuwd_jul2026": {
+      "waarde": "€74,85",
+      "geverifieerd": true,
+      "bron": "SZW, Uitkeringsbedragen per 1 juli 2026: AOW gehuwden/samenwonenden, vakantie-uitkering € 74,85 per maand",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-26",
+      "bron_url": "https://open.overheid.nl/overheid/openbaarmakingen/api/v0/attachment/4c6f2253-fa8b-4c01-9fe3-422904ae0b6f",
+      "context": [
+        "AOW"
+      ]
+    },
+    "zvw_bijdrage_uitkering": {
+      "waarde": "4,85%",
+      "geverifieerd": true,
+      "bron": "belastingdienst.nl, Fiscale informatie 2026, 28.2.2: bijdrage Zvw op pensioen en andere uitkeringen waarop loonheffing wordt ingehouden, 4,85% tot € 79.409",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-26",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/inkomensafhankelijke_bijdrage_zorgverzekeringswet",
+      "context": [
+        "Zvw",
+        "zorgverzekeringswet",
+        "bijdrage"
+      ]
+    },
     "giften_drempel_pct": {
       "waarde": "1%",
       "geverifieerd": true,

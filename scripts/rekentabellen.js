@@ -339,6 +339,13 @@ const WAARDEN = {
   'aow-belastingvrij-alleen': () => aowBelastingvrij(true),
   'aow-belastingvrij-samen': () => aowBelastingvrij(false),
   'aow-30k-alleen': () => euro(aowVerschuldigd(30000, true)),
+  // /blog/aow-2026/: AOW zonder pensioen, per maand vanaf 1 juli 2026, min 4,85% bijdrage Zvw (geen inkomstenbelasting over alleen AOW)
+  'aow-netto-alleen-jul2026': () => euro(C.aow_bruto_alleenstaand_jul2026 * (1 - C.zvw_bijdrage_uitkering)),
+  'aow-netto-gehuwd-jul2026': () => euro(C.aow_bruto_gehuwd_jul2026 * (1 - C.zvw_bijdrage_uitkering)),
+  // AOW over heel 2026, met vakantie-uitkering (6 maanden januaribedrag, 6 maanden julibedrag)
+  'aow-jaar-alleen-2026': () => euro(6 * (C.aow_bruto_alleenstaand_jan2026 + C.aow_vakantie_alleenstaand_jan2026 + C.aow_bruto_alleenstaand_jul2026 + C.aow_vakantie_alleenstaand_jul2026)),
+  'aow-jaar-gehuwd-2026': () => euro(6 * (C.aow_bruto_gehuwd_jan2026 + C.aow_vakantie_gehuwd_jan2026 + C.aow_bruto_gehuwd_jul2026 + C.aow_vakantie_gehuwd_jul2026)),
+  'aow-ib-alleen-2026': () => euro(R.aowBelasting(C, { aow: 6 * (C.aow_bruto_alleenstaand_jan2026 + C.aow_vakantie_alleenstaand_jan2026 + C.aow_bruto_alleenstaand_jul2026 + C.aow_vakantie_alleenstaand_jul2026), alleenstaand: true }).verschuldigd),
   'aow-belastingvrij-alleen-en': () => euroEn(Number(aowBelastingvrij(true).replace(/\D/g, ''))),
   'aow-belastingvrij-samen-en': () => euroEn(Number(aowBelastingvrij(false).replace(/\D/g, ''))),
   'kgb-max-maand-alleen-1': () => kgbMaand({ jong: 1 }),
