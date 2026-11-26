@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://belastinghulpzaanstad.nl/rekentools/aow-pensioen/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -104,7 +104,13 @@
   </url>
   <url>
     <loc>https://belastinghulpzaanstad.nl/rekentools/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://belastinghulpzaanstad.nl/rekentools/kinderopvangtoeslag/</loc>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -140,13 +146,13 @@
   </url>
   <url>
     <loc>https://belastinghulpzaanstad.nl/rekentools/zorgtoeslag/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://belastinghulpzaanstad.nl/senioren/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
