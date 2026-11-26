@@ -1061,3 +1061,23 @@ benadering, en voor de zorgtoeslag was er geen tool.
   komen precies uit; `check-rekenregels.js` controleert ze.
 - 6 nieuwe waarden in `fiscale-cijfers.json`. Links vanaf het blog (NL en EN), het
   overzicht en `llms.txt`.
+
+## 2026-11-26 — SEO-gaten uit Search Console, fase 1: techniek (branch `seo-content-gaps`)
+
+- **Doorverwijsketen weg.** `/blog/belastingaangifte-voor-1-april/` stuurde via
+  `/blog/einddatum-belastingaangifte-2026/` door; nu direct naar
+  `/blog/einddatum-belastingaangifte/`. `-2025` en `-2026` stonden in git al direct
+  goed, maar **de live server draaide nog de oude config** (gemeten op 26-11-2026:
+  `-2025` gaf 301 naar `-2026`, en `-2026` gaf 200 met een meta-refresh). Dit werkt
+  pas na `server-setup/nginx-bijwerken.sh` (DEPLOY.md §4d).
+- **Twee 404's uit Search Console** krijgen een 301: `/en/blog/giften-aftrek/` naar
+  `/en/blog/donations-deduction/`, `/en/blog/ouderenkorting-2026/` naar
+  `/en/blog/elderly-tax-credit/`. Geen interne link wees ernaar.
+- **Nederlands op Engelse pagina's** vertaald (zichtbaar en in de BreadcrumbList):
+  healthcare-benefit ("precies", "Hulp nodig met …"), late-tax-return ("Tax return
+  te laat", "te late"), tax-return-tips ("meer belastingteruggave"),
+  pension-tax-return ("Pensioen"), healthcare-costs-deduction ("aftrekken of the
+  belasting"). Alle `/en/`-pagina's nagelopen. Bewust gelaten: `knowsAbout` in het
+  bedrijfsblok (één entiteit voor beide talen, uit `data/bedrijf.json`), de
+  formuliernaam *Model opgaaf gegevens voor de loonheffingen* en Nederlandse termen
+  tussen haakjes.
