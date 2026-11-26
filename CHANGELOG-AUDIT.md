@@ -1208,3 +1208,12 @@ Elke zoekterm staat op een natuurlijke plek (meta, intro of H2, en één FAQ-vra
    alleen op svb.nl, en die site was vanuit deze omgeving niet bereikbaar; de pagina zegt dat
    zichtbaar. Links vanaf aow-en-belasting, de rekentool AOW en pensioen, `/senioren/`, het
    blogoverzicht en `llms.txt`.
+8. **`/blog/alleenstaande-ouderkorting/`**: afgeschaft per 1 januari 2015 (Wet hervorming
+   kindregelingen, Kamerstuk 33716 nr. 3), in de plaats de alleenstaande-ouderkop in het
+   kindgebonden budget (2026, 1 kind: €5.996 tegenover €2.580, verschil €3.416) en voor werkende
+   ouders de IACK; rekenvoorbeeld via `rekentabellen.js` (`alo-*`). Bovenaan een verwijzing voor
+   senioren naar `/blog/ouderenkorting/` (de alleenstaande ouderenkorting is iets anders). Links vanaf
+   kindgebonden-budget, ouderenkorting, heffingskortingen, het blogoverzicht en `llms.txt`.
+
+Sitemap: `node scripts/build-sitemap.js` na het committen; de nieuwe adressen staan in
+`sitemap-kennisbank.xml` (blog) en `sitemap-overig.xml` (rekentool).

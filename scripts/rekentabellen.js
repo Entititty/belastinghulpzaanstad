@@ -349,6 +349,11 @@ const WAARDEN = {
   'aow-belastingvrij-alleen-en': () => euroEn(Number(aowBelastingvrij(true).replace(/\D/g, ''))),
   'aow-belastingvrij-samen-en': () => euroEn(Number(aowBelastingvrij(false).replace(/\D/g, ''))),
   'kgb-max-maand-alleen-1': () => kgbMaand({ jong: 1 }),
+  // /blog/alleenstaande-ouderkorting/: alleenstaande ouder, 1 kind van 6, inkomen €28.000; de kop is het verschil tussen alleen en met partner bij 1 kind
+  'alo-kop-1-kind': () => euro(C.kindgebonden_budget_1_kind_alleen - C.kindgebonden_budget_1_kind_partner),
+  'alo-kgb-28k-jaar': () => euro(R.kindgebondenBudget(C, { inkomen: 28000, jong: 1 }).maand * 12),
+  'alo-kgb-28k-maand': () => kgbMaand({ inkomen: 28000, jong: 1 }),
+  'alo-iack-28k': () => euro(Math.min(C.iack_max, Math.max(0, 28000 - C.iack_drempel) * C.iack_pct)),
   'kgb-max-maand-partners-1': () => kgbMaand({ partner: true, jong: 1 }),
   'kgb-max-maand-partners-2': () => kgbMaand({ partner: true, jong: 2 }),
   // de rekenvoorbeelden 1 en 3 van Dienst Toeslagen
