@@ -1128,3 +1128,7 @@ Elke zoekterm staat op een natuurlijke plek (meta, intro of H2, en één FAQ-vra
 - **WOZ-termijn Zaanstad.** "Beschikking begin januari, deadline medio februari" klopt niet
   voor Zaanstad: de aanslag 2025 kwam in de laatste week van februari (nieuwsbericht
   zaanstad.nl), de termijn liep dus tot in april.
+- **Zelfde correctie van de aanvraagtermijn op de overige pagina's** (aparte commit):
+  `/rekentools/zorgtoeslag/`, `/diensten/toeslagen/`, `/diensten/eerste-baan/`,
+  `/en/services/first-job/`. De bron staat in `data/datums.json` (`_bronnen.toeslag_aanvragen`);
+  de bron bij `correctie` wees naar een adres dat een foutpagina gaf en is vervangen.

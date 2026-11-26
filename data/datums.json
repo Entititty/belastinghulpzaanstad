@@ -1,9 +1,10 @@
 {
   "_doc": "Eén bron voor alles wat met een jaartal of einddatum op de site staat. scripts/config-sync.js leest dit bestand. (1) perioden: de jaartallen in de tekst. Elementen met data-jaar=\"sleutel\" krijgen de waarde uit de periode die op de bouwdatum geldt; titles en meta met data-tpl worden uit hun sjabloon opgebouwd. Die tekst verandert pas als de site opnieuw gebouwd wordt: draai op of na elke 'vanaf'-datum node scripts/bouw.js, commit en push. bouw.js --check faalt vanaf die datum tot dat gebeurd is. (2) banners: tonen en verbergen zichzelf in de browser op de juiste dag, ook zonder nieuwe build. 'tot' is de eerste dag dat de banner er NIET meer staat. Datums zijn Nederlandse tijd, 00:00. De startkorting staat in data/bedrijf.json (startkorting), omdat het een prijs is; ook die verdwijnt vanzelf na geldig_tot. Feiten alleen met bron: zie _bronnen.",
   "_bronnen": {
-    "correctie": "Verzoek om vermindering: binnen 5 jaar na het einde van het belastingjaar, ontvangst telt. https://www.belastingdienst.nl/wps/wcm/connect/nl/aangifte-inkomstenbelasting/content/hoeveel-jaar-terug-aangifte-wijzigen (gecontroleerd 2026-11-01)",
+    "correctie": "Verzoek om vermindering: binnen 5 jaar na het einde van het belastingjaar, ontvangst telt. https://www.belastingdienst.nl/wps/wcm/connect/nl/bezwaar-en-beroep/content/te-laat-voor-bezwaar-wat-nu (gecontroleerd 2026-11-26; het oude adres gaf een foutpagina)",
     "box3": "Opgaaf werkelijk rendement: formulier voor 2017 t/m 2024; vanaf 2025 in de aangifte. Te laat voor bezwaar: binnen 5 jaar na het jaar. https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/content/formulier-opgaaf-werkelijk-rendement (gecontroleerd 2026-11-07)",
-    "aangifte": "Aangifte over 2026: vanaf 1 maart 2027, uiterlijk 1 mei 2027. Zie de bronnen in blog/einddatum-belastingaangifte/."
+    "aangifte": "Aangifte over 2026: vanaf 1 maart 2027, uiterlijk 1 mei 2027. Zie de bronnen in blog/einddatum-belastingaangifte/.",
+    "toeslag_aanvragen": "Zorgtoeslag, huurtoeslag en kindgebonden budget: aanvragen tot en met 31 december van het jaar erna; met uitstel voor de aangifte inkomstenbelasting tot het einde van dat uitstel. Op de site met data-jaar=\"vorig_jaar\" en \"jaar\". https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/tot-wanneer-kan-ik-toeslag-aanvragen (gecontroleerd 2026-11-26)"
   },
   "perioden": [
     {
