@@ -1132,3 +1132,17 @@ Elke zoekterm staat op een natuurlijke plek (meta, intro of H2, en één FAQ-vra
   `/rekentools/zorgtoeslag/`, `/diensten/toeslagen/`, `/diensten/eerste-baan/`,
   `/en/services/first-job/`. De bron staat in `data/datums.json` (`_bronnen.toeslag_aanvragen`);
   de bron bij `correctie` wees naar een adres dat een foutpagina gaf en is vervangen.
+
+## 2026-11-26 — SEO-gaten uit Search Console, fase 3: nieuwe pagina's (branch `seo-content-gaps`)
+
+1. **`/en/blog/tax-return-deadline/`** en **`/en/blog/tax-return-extension/`**: Engelse versies
+   van `/blog/einddatum-belastingaangifte/` en `/blog/uitstel-belastingaangifte-aanvragen/`, met
+   hreflang-paren en de taalknop in beide richtingen. Adressen zonder jaartal; de jaartallen komen
+   uit `data/datums.json` (`data-jaar`, en `tpl` voor title en description). Met een eigen stuk over
+   aangifte en uitstel vanuit het buitenland (buitenlands belastingplichtigen). De 301's van
+   `-2025` wijzen nu hierheen in plaats van naar `late-tax-return` (ook de vangnetbestanden).
+   Bronnen: "Uitstel aanvragen voor de belastingaangifte", "Uitstel aanvragen belastingaangifte
+   buitenland", "Belastingrente betalen bij inkomstenbelasting" (belastingdienst.nl, 26-11-2026).
+   *Let op:* `/blog/uitstel-belastingaangifte-aanvragen/` zegt dat uitstel voor de aangifte "los
+   staat van" toeslagen; volgens Dienst Toeslagen kunt u met uitstel ook toeslag aanvragen tot het
+   einde daarvan. Niet aangepast (Nederlandse pagina buiten deze opdracht), wel gemeld.
