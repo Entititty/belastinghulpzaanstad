@@ -135,6 +135,12 @@ function belastingBijLoon(id) {
     ['Loon per jaar', 'Belasting', 'Heffingskortingen', 'U betaalt', 'Per maand'], rijen);
 }
 
+/* Wat u echt betaalt bij alleen loon: dezelfde afronding als de tabel hierboven */
+function ibBijLoon(loon) {
+  const r = R.belastingteruggave(C, { loon });
+  return Math.max(0, Math.round(r.heffing) - Math.round(r.kortingen));
+}
+
 /* Tot welk loon betaalt u niets? Afgerond op €100 omlaag. */
 function belastingvrijLoon() {
   let laag = 0, hoog = 40000;
@@ -344,6 +350,11 @@ const WAARDEN = {
   'erf-100k-overig': () => erfschenk('erf', 'overig', 100000),
   'schenk-10k-kind': () => erfschenk('schenk', 'kind', 10000),
   'inkomstenbelasting-vrij-tot': () => euro(belastingvrijLoon()),
+  // /blog/loonheffing-berekenen/: wat u echt betaalt bij alleen loon, afgerond zoals in tabel:inkomstenbelasting-loon
+  'ib-loon-30000': () => euro(ibBijLoon(30000)),
+  'ib-loon-30000-maand': () => euro(ibBijLoon(30000) / 12),
+  'ib-loon-15000': () => euro(ibBijLoon(15000)),
+  'ib-loon-30000-half-teveel': () => euro(ibBijLoon(30000) / 2 - ibBijLoon(15000)),
   'zorgtoeslag-max-maand': () => euro(R.zorgtoeslag(C, { inkomen: 0 }).maand),
   'zorgtoeslag-max-maand-partners': () => euro(R.zorgtoeslag(C, { partner: true, inkomen: 0 }).maand),
   // /blog/zorgtoeslag-aanvragen/ (terugwerkende kracht): alleenstaand, inkomen €32.000; het jaar is twaalf maandbedragen

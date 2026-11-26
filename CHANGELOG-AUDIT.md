@@ -1161,3 +1161,15 @@ Elke zoekterm staat op een natuurlijke plek (meta, intro of H2, en één FAQ-vra
    (`huurtoeslag-student-*`), link naar de rekentool. *Let op:* de lagere huurgrens (€498,20)
    geldt sinds 2026 tot 21 jaar, niet meer tot 23; de pagina legt dat uit voor wie op "onder 23"
    zoekt. Links vanaf huurtoeslag-berekenen, -aanvragen, -grens, het blogoverzicht en `llms.txt`.
+4. **`/blog/loonheffing-berekenen/`**: wat loonheffing is (loonbelasting + premie
+   volksverzekeringen, voorheffing), hoe het wordt berekend (tarieven en loonheffingskorting 2026),
+   **de rekentool van `/rekentools/belastingteruggave/` ingebouwd** (zelfde `rekenhulp.js` en
+   `rekenregels.js`, geen nieuwe code) plus de bestaande tabel `inkomstenbelasting-loon`, te veel
+   ingehouden loonheffing terugvragen met rekenvoorbeeld (`ib-loon-*` in `rekentabellen.js`), en de
+   H2 "Loonheffingskorting bij AOW en pensioen" (SVB online, pensioenfonds via het Model opgaaf; waarom
+   senioren bijbetalen; voorlopige aanslag). Bronnen: Belastingdienst, "Wat zijn loonheffingen",
+   "Loonheffingskorting met AOW en pensioen", "Loonheffingskorting toepassen of stoppen"
+   (26-11-2026). svb.nl weigert geautomatiseerde aanvragen; de SVB-route staat ook op de
+   Belastingdienst-pagina. Links vanaf aow-en-belasting, pensioen-belastingaangifte,
+   belastingteruggave, `/diensten/eerste-baan/`, het blogoverzicht en `llms.txt`.
+   `nieuwe_pagina`-sjabloon: de og-afbeelding is nu altijd de standaardafbeelding.
