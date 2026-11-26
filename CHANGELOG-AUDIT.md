@@ -1173,3 +1173,18 @@ Elke zoekterm staat op een natuurlijke plek (meta, intro of H2, en één FAQ-vra
    Belastingdienst-pagina. Links vanaf aow-en-belasting, pensioen-belastingaangifte,
    belastingteruggave, `/diensten/eerste-baan/`, het blogoverzicht en `llms.txt`.
    `nieuwe_pagina`-sjabloon: de og-afbeelding is nu altijd de standaardafbeelding.
+5. **`/rekentools/kinderopvangtoeslag/`**: rekentool zoals de andere (`rekenhulp.js` +
+   `rekenregels.js`), tot 3 kinderen, met de 7 stappen uit de "Berekening kinderopvangtoeslag
+   2026" van Dienst Toeslagen. **De percentagetabel 2026** (69 rijen) is gecontroleerd: de tabel op
+   rijksoverheid.nl en bijlage I in Staatscourant 2025, 32215 zijn rij voor rij gelijk, en gelijk
+   aan de brochure; hij staat als `KOT_TABEL` in `rekenregels.js`. De **vier rekenvoorbeelden** uit
+   de brochure staan in `check-rekenregels.js` en kloppen op de cent. Maximumuurtarieven uit
+   `fiscale-cijfers.json`, hoogstens 230 uur per maand per kind (belastingdienst.nl). Tabel voor
+   wie geen JavaScript heeft via `rekentabellen.js` (`kinderopvangtoeslag-percentages`).
+   `data/aanvraag.json` kent de rekentool nu (anders stuurt het formulier hem niet mee); **de app
+   leest dat bestand bij het starten: na de uitrol `sudo systemctl restart belastinghulp-app`**.
+   Op de hub (twaalf → dertien rekentools), in `llms.txt` en in `docs/jaarlijkse-update.md`.
+   *Gecorrigeerd:* `/blog/kinderopvangtoeslag/` en `/en/blog/childcare-benefit/` hadden een
+   "indicatieve" tabel die niet klopte (bij €25.000–€40.000 "85–94%", minimum "33%", en in het
+   rekenvoorbeeld 75% bij €55.000). In 2026 is het 96% tot €56.412 en minimaal 36,5%; het voorbeeld
+   is nu 130 uur dagopvang à €10 bij €55.000: €1.248 per maand.

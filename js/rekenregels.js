@@ -376,6 +376,135 @@
   }
 
   /*
+   * KINDEROPVANGTOESLAG
+   * invoer: { inkomen: (gezamenlijk) toetsingsinkomen per jaar,
+   *           kinderen: [{ soort: 'dagopvang' | 'bso' | 'gastouder',
+   *                        uren: opvanguren per maand volgens het contract,
+   *                        uurprijs: wat de opvang per uur rekent }] }
+   * De 7 stappen uit "Berekening kinderopvangtoeslag 2026" van Dienst
+   * Toeslagen: de uurprijs tot het maximumuurtarief (fiscale-cijfers.json),
+   * hoogstens 230 uur per maand per kind, het 1e kind is het kind met de meeste
+   * uren (bij gelijke uren de hoogste kosten), en per kind het percentage uit de
+   * tabel. Per maand in hele euro's, naar beneden afgerond.
+   * Niet in deze rekenregel: het maximum aan uren als u of uw partner niet het
+   * hele jaar werkt (230 x het aantal gewerkte maanden).
+   *
+   * DE TABEL (2026)
+   * Bijlage I bij het Besluit kinderopvangtoeslag, Staatscourant 2025, 32215;
+   * gelijk aan de tabel in de brochure en op rijksoverheid.nl (gecontroleerd
+   * 2026-11-26). Per rij: toetsingsinkomen tot en met, percentage 1e kind,
+   * percentage 2e en volgende kind. Bij de jaarlijkse update vervangen
+   * (docs/jaarlijkse-update.md).
+   */
+  var KOT_TABEL_JAAR = 2026;
+  var KOT_TABEL = [
+    [24149, 96.0, 96.0],
+    [25756, 96.0, 96.0],
+    [27363, 96.0, 96.0],
+    [28973, 96.0, 96.0],
+    [30579, 96.0, 96.0],
+    [32189, 96.0, 96.0],
+    [33795, 96.0, 96.0],
+    [35400, 96.0, 96.0],
+    [37129, 96.0, 96.0],
+    [38855, 96.0, 96.0],
+    [40586, 96.0, 96.0],
+    [42313, 96.0, 96.0],
+    [44046, 96.0, 96.0],
+    [45776, 96.0, 96.0],
+    [47546, 96.0, 96.0],
+    [49318, 96.0, 96.0],
+    [51092, 96.0, 96.0],
+    [52864, 96.0, 96.0],
+    [54641, 96.0, 96.0],
+    [56412, 96.0, 96.0],
+    [58184, 95.5, 95.6],
+    [59957, 94.8, 95.6],
+    [61895, 93.9, 95.6],
+    [65695, 92.4, 95.6],
+    [69492, 91.6, 95.2],
+    [73292, 90.5, 94.6],
+    [77094, 88.2, 94.2],
+    [80891, 85.9, 93.9],
+    [84693, 83.7, 93.2],
+    [88491, 81.2, 92.7],
+    [92291, 78.9, 92.2],
+    [96091, 76.7, 91.5],
+    [99889, 74.3, 90.9],
+    [103694, 72.1, 90.5],
+    [107492, 69.6, 90.2],
+    [111290, 67.3, 89.5],
+    [115090, 65.1, 89.1],
+    [118963, 62.7, 88.6],
+    [122857, 60.6, 87.9],
+    [126747, 58.5, 87.4],
+    [130638, 56.4, 87.0],
+    [134527, 54.2, 86.7],
+    [138420, 52.3, 86.0],
+    [142312, 50.4, 85.4],
+    [146205, 48.5, 85.0],
+    [150092, 46.5, 84.4],
+    [153982, 44.5, 84.0],
+    [157877, 42.5, 83.3],
+    [161766, 40.5, 82.7],
+    [165657, 38.5, 81.7],
+    [169547, 36.5, 81.4],
+    [173440, 36.5, 80.6],
+    [177335, 36.5, 79.7],
+    [181223, 36.5, 79.1],
+    [185114, 36.5, 78.2],
+    [189002, 36.5, 77.7],
+    [192896, 36.5, 76.9],
+    [196789, 36.5, 76.2],
+    [200681, 36.5, 75.5],
+    [204571, 36.5, 74.5],
+    [208458, 36.5, 74.0],
+    [212353, 36.5, 73.3],
+    [216242, 36.5, 72.5],
+    [220134, 36.5, 71.8],
+    [224026, 36.5, 71.2],
+    [227915, 36.5, 70.4],
+    [231807, 36.5, 69.6],
+    [235697, 36.5, 69.1],
+    [Infinity, 36.5, 68.2]
+  ];
+
+  function kinderopvangPercentage(inkomen, volgend) {
+    for (var i = 0; i < KOT_TABEL.length; i++) {
+      if (inkomen <= KOT_TABEL[i][0]) return KOT_TABEL[i][volgend ? 2 : 1] / 100;
+    }
+    return KOT_TABEL[KOT_TABEL.length - 1][volgend ? 2 : 1] / 100;
+  }
+
+  function kinderopvangtoeslag(C, inv) {
+    var inkomen = Math.max(0, Number(inv.inkomen) || 0);
+    var maxPrijs = { dagopvang: C.kinderopvang_uurtarief_dagopvang, bso: C.kinderopvang_uurtarief_bso, gastouder: C.kinderopvang_uurtarief_gastouder };
+    var kinderen = (inv.kinderen || []).map(function (k, i) {
+      var max = maxPrijs[k.soort] || C.kinderopvang_uurtarief_dagopvang;
+      var gevraagd = Math.max(0, Number(k.uurprijs) || 0);
+      var uurprijs = Math.min(gevraagd, max);
+      var urenOpgegeven = Math.max(0, Number(k.uren) || 0);
+      var uren = Math.min(urenOpgegeven, 230);
+      return { nr: i, soort: k.soort, uurprijs: uurprijs, maxUurprijs: max, boven_max: gevraagd > max,
+               uren: uren, boven_230: urenOpgegeven > 230, kosten: uren * uurprijs };
+    }).filter(function (k) { return k.kosten > 0; });
+    // stap 3: het 1e kind heeft de meeste uren; bij gelijke uren de hoogste kosten
+    var volgorde = kinderen.slice().sort(function (a, b) { return b.uren - a.uren || b.kosten - a.kosten || a.nr - b.nr; });
+    volgorde.forEach(function (k, i) {
+      k.eerste = i === 0;
+      k.percentage = kinderopvangPercentage(inkomen, i > 0);
+      k.toeslag = k.kosten * k.percentage;
+    });
+    var maandExact = kinderen.reduce(function (s, k) { return s + k.toeslag; }, 0);
+    return {
+      inkomen: inkomen, kinderen: kinderen, maandExact: maandExact,
+      maand: heleEuroOmlaag(maandExact), jaar: heleEuroOmlaag(maandExact) * 12,
+      percentage1: kinderopvangPercentage(inkomen, false), percentage2: kinderopvangPercentage(inkomen, true),
+      tabeljaar: KOT_TABEL_JAAR, reden: kinderen.length ? '' : 'kinderen'
+    };
+  }
+
+  /*
    * BELASTING MET AOW EN PENSIOEN (het hele jaar de AOW-leeftijd)
    * invoer: { aow, pensioen, loon: bruto per jaar (loon voor de loonheffing),
    *           ingehouden: ingehouden loonheffing van alle jaaropgaven samen,
@@ -457,6 +586,7 @@
     giftenaftrek: giftenaftrek,
     aowBelasting: aowBelasting, ouderenkorting: ouderenkorting, arbeidskortingAow: arbeidskortingAow,
     kindgebondenBudget: kindgebondenBudget,
+    kinderopvangtoeslag: kinderopvangtoeslag, kinderopvangPercentage: kinderopvangPercentage, KOT_TABEL: KOT_TABEL,
     box3: box3,
     zorgkosten: zorgkosten, zorgkostenDrempel: zorgkostenDrempel,
     erfschenkbelasting: erfschenkbelasting,

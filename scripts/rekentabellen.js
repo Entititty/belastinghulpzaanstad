@@ -282,7 +282,24 @@ function box3Tabel(id, partner) {
     ['Vermogen op 1 januari', 'Alleen spaargeld', 'Alleen beleggingen'], rijen);
 }
 
+/* ---------- kinderopvangtoeslag: de percentagetabel uit rekenregels.js ----------
+   Rijen met dezelfde percentages naast elkaar worden één rij (de eerste 20 zijn allemaal 96%). */
+function kinderopvangTabel(id) {
+  const T = R.KOT_TABEL, rijen = [];
+  let van = 0;
+  for (let i = 0; i < T.length; i++) {
+    const [tot, p1, p2] = T[i];
+    const volgende = T[i + 1];
+    if (volgende && volgende[1] === p1 && volgende[2] === p2) continue;
+    const vanaf = euro(van);
+    rijen.push([tot === Infinity ? vanaf + ' en hoger' : vanaf + ' &ndash; ' + euro(tot), pct(p1 / 100), pct(p2 / 100)]);
+    van = tot + 1;
+  }
+  return tabel(id, 'Kinderopvangtoeslag ' + JAAR + ': percentage van de opvangkosten', ['Toetsingsinkomen (samen)', '1e kind', '2e en volgende kind'], rijen);
+}
+
 const TABELLEN = {
+  'kinderopvangtoeslag-percentages': kinderopvangTabel,
   'giften-drempel': giftenTabel,
   'aow-belasting': aowTabel,
   'kindgebonden-budget-alleen': (id) => kgbTabel(id, false, [35000, 40000, 45000, 50000, 60000, 70000, 80000, 100000]),
@@ -356,6 +373,11 @@ const WAARDEN = {
   'ib-loon-15000': () => euro(ibBijLoon(15000)),
   'ib-loon-30000-half-teveel': () => euro(ibBijLoon(30000) / 2 - ibBijLoon(15000)),
   'zorgtoeslag-max-maand': () => euro(R.zorgtoeslag(C, { inkomen: 0 }).maand),
+  // /blog/kinderopvangtoeslag/: dagopvang 130 uur à €10, inkomen samen €55.000
+  'kot-artikel-55k': () => euro(R.kinderopvangtoeslag(C, { inkomen: 55000, kinderen: [{ soort: 'dagopvang', uren: 130, uurprijs: 10 }] }).maand),
+  // /rekentools/kinderopvangtoeslag/: de rekenvoorbeelden 1 en 2 van Dienst Toeslagen
+  'kot-vb1-maand': () => euro(R.kinderopvangtoeslag(C, { inkomen: 60000, kinderen: [{ soort: 'dagopvang', uren: 122, uurprijs: 10.50 }] }).maand),
+  'kot-vb2-maand': () => euro(R.kinderopvangtoeslag(C, { inkomen: 120000, kinderen: [{ soort: 'bso', uren: 65, uurprijs: 10.10 }, { soort: 'dagopvang', uren: 87, uurprijs: 12.45 }] }).maand),
   'zorgtoeslag-max-maand-partners': () => euro(R.zorgtoeslag(C, { partner: true, inkomen: 0 }).maand),
   // /blog/zorgtoeslag-aanvragen/ (terugwerkende kracht): alleenstaand, inkomen €32.000; het jaar is twaalf maandbedragen
   'zorgtoeslag-32k-maand': () => euro(R.zorgtoeslag(C, { inkomen: 32000 }).maand),

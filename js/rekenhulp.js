@@ -496,6 +496,40 @@
     zet(box, 'melding', melding);
   };
 
+  /* Kinderopvangtoeslag: per kind de opvangkosten (uurprijs tot het maximum,
+     hoogstens 230 uur) maal het percentage uit de tabel 2026; het 1e kind is
+     het kind met de meeste uren (rekenregels.js). */
+  REKENHULPEN['kinderopvangtoeslag'] = function (box, C) {
+    var R = window.BHZRekenregels;
+    var partner = keuze(box, 'partner') === 'ja';
+    var inkomen = bedrag(box, 'inkomen') + (partner ? bedrag(box, 'inkomen_partner') : 0);
+    var aantal = Number(keuze(box, 'kinderen')) || 1;
+    var invoer = [];
+    for (var i = 1; i <= aantal; i++) {
+      invoer.push({ soort: keuze(box, 'soort' + i), uren: bedrag(box, 'uren' + i), uurprijs: bedrag(box, 'uurprijs' + i) });
+    }
+    var r = R.kinderopvangtoeslag(C, { inkomen: inkomen, kinderen: invoer });
+    var NAAM = { dagopvang: 'dagopvang', bso: 'buitenschoolse opvang', gastouder: 'gastouderopvang' };
+    zet(box, 'maand', euro(r.maand));
+    zet(box, 'jaar', euro(r.jaar));
+    zet(box, 'percentage', pct(r.percentage1) + ' (1e kind), ' + pct(r.percentage2) + ' (volgende kinderen)');
+    var regels = r.kinderen.map(function (k) {
+      return 'Kind ' + (k.nr + 1) + (k.eerste ? ' (telt als 1e kind)' : '') + ', ' + NAAM[k.soort] + ': ' +
+        k.uren + ' uur &times; ' + euroCent(k.uurprijs) + ' = ' + euroCent(k.kosten) + '; ' + pct(k.percentage) + ' daarvan is ' + euroCent(k.toeslag);
+    });
+    zet(box, 'uitleg',
+      'Toetsingsinkomen' + (partner ? ' samen' : '') + ': ' + euro(inkomen) + '<br>' +
+      (regels.length ? regels.join('<br>') + '<br>' : '') +
+      'Samen per maand: ' + euroCent(r.maandExact) + ', naar beneden afgerond op hele euro\'s.', true);
+    var melding = [];
+    r.kinderen.forEach(function (k) {
+      if (k.boven_max) melding.push('Kind ' + (k.nr + 1) + ': uw opvang is duurder dan het maximumuurtarief (' + euroCent(k.maxUurprijs) + '). Over het deel daarboven krijgt u geen toeslag.');
+      if (k.boven_230) melding.push('Kind ' + (k.nr + 1) + ': u krijgt toeslag voor hoogstens 230 uur per maand.');
+    });
+    if (r.reden === 'kinderen') melding.push('Vul per kind het aantal opvanguren per maand en de uurprijs in.');
+    zet(box, 'melding', melding.join(' '));
+  };
+
   /* data-rh-als="veld=waarde" of "veld!=waarde": alleen tonen als dat geldt */
   function zichtbaarheid(box) {
     var els = box.querySelectorAll('[data-rh-als]');
@@ -511,7 +545,7 @@
     var naam = box.getAttribute('data-rekenhulp');
     var reken = REKENHULPEN[naam];
     if (!reken) return;
-    if (['zorgtoeslag', 'huurtoeslag', 'belastingteruggave', 'erfbelasting', 'schenkbelasting', 'zorgkosten', 'box3', 'kindgebonden-budget', 'aow-pensioen', 'giftenaftrek'].indexOf(naam) !== -1 && !window.BHZRekenregels) {
+    if (['zorgtoeslag', 'huurtoeslag', 'belastingteruggave', 'erfbelasting', 'schenkbelasting', 'zorgkosten', 'box3', 'kindgebonden-budget', 'aow-pensioen', 'giftenaftrek', 'kinderopvangtoeslag'].indexOf(naam) !== -1 && !window.BHZRekenregels) {
       zet(box, 'melding', 'De rekentool kan nu niet laden. Bel of app ons op 06 19 71 18 48, dan rekenen wij het voor u uit.');
       return;
     }
