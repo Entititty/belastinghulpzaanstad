@@ -358,6 +358,10 @@ const WAARDEN = {
   'huurtoeslag-max-maand-jongeren': () => euro(R.huurtoeslag(C, { kaleHuur: 9999, personen: 1, iemand21: false, inkomen: 0 }).maand),
   // het rekenvoorbeeld op en/blog/rent-benefit/: kale huur €680, alleen, inkomen €22.000
   'huurtoeslag-voorbeeld-680': () => euro(R.huurtoeslag(C, { kaleHuur: 680, personen: 1, iemand21: true, inkomen: 22000 }).maand),
+  // /blog/huurtoeslag-student/: studio €600, inkomen €9.000, alleen, 20 tegenover 22 jaar; studentenhuis met 3, €1.200, samen €29.000
+  'huurtoeslag-student-20-600': () => euro(R.huurtoeslag(C, { kaleHuur: 600, personen: 1, iemand21: false, inkomen: 9000 }).maand),
+  'huurtoeslag-student-22-600': () => euro(R.huurtoeslag(C, { kaleHuur: 600, personen: 1, iemand21: true, inkomen: 9000 }).maand),
+  'huurtoeslag-studentenhuis-3': () => euro(R.huurtoeslag(C, { kaleHuur: 1200, personen: 3, iemand21: true, inkomen: 29000 }).maand),
   // het vrije-sectorvoorbeeld op /blog/huurtoeslag-aanvragen/: kale huur €1.150, alleen, inkomen €26.000
   'huurtoeslag-vrije-sector-1150': () => euro(R.huurtoeslag(C, { kaleHuur: 1150, personen: 1, iemand21: true, inkomen: 26000 }).maand),
   'huurtoeslag-nulpunt-max-1': () => euro(nulpunt(9999, 1)),

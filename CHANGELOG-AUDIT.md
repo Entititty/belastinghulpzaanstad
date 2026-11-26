@@ -1155,3 +1155,9 @@ Elke zoekterm staat op een natuurlijke plek (meta, intro of H2, en één FAQ-vra
    kwijtschelding in Zaandam" op `/zaandam/`, het blogoverzicht en `llms.txt`.
    *Gecorrigeerd:* `/zaandam/` noemde de OZB bij kwijtschelding; in Zaanstad kan kwijtschelding
    alleen voor afvalstoffenheffing en rioolheffing (zaanstad.nl, en ons eigen kwijtscheldingsartikel).
+3. **`/blog/huurtoeslag-student/`**: huurtoeslag als student of jongere: vanaf 18, kamer of
+   studio (zelfstandige woning, uitzondering voor kamers aangewezen vóór 1 juli 1997), samen een
+   woning huren, studiefinanciering telt niet mee, drie rekenvoorbeelden via `rekentabellen.js`
+   (`huurtoeslag-student-*`), link naar de rekentool. *Let op:* de lagere huurgrens (€498,20)
+   geldt sinds 2026 tot 21 jaar, niet meer tot 23; de pagina legt dat uit voor wie op "onder 23"
+   zoekt. Links vanaf huurtoeslag-berekenen, -aanvragen, -grens, het blogoverzicht en `llms.txt`.
