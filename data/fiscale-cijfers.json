@@ -139,6 +139,40 @@
         "AOW"
       ]
     },
+    "zaanstad_ozb_woning_eigenaar": {
+      "waarde": "0,0743%",
+      "geverifieerd": true,
+      "bron": "Verordening onroerende-zaakbelastingen Zaanstad 2026 (geldend van 04-12-2025), eigenarenbelasting woning 0,0743% van de WOZ-waarde; ook op zaanstad.nl, Onroerendezaakbelasting",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-26",
+      "bron_url": "https://lokaleregelgeving.overheid.nl/CVDR727839/2",
+      "context": [
+        "OZB",
+        "onroerendezaak"
+      ]
+    },
+    "zaanstad_afvalstoffenheffing": {
+      "waarde": "€362,95",
+      "geverifieerd": true,
+      "bron": "Verordening afvalstoffenheffing Zaanstad 2026: \"per perceel per belastingjaar € 362,95\"; gelijk voor één- en meerpersoonshuishoudens (zaanstad.nl)",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-26",
+      "bron_url": "https://lokaleregelgeving.overheid.nl/CVDR727842/2",
+      "context": [
+        "afval"
+      ]
+    },
+    "zaanstad_rioolheffing": {
+      "waarde": "€329,40",
+      "geverifieerd": true,
+      "bron": "Verordening rioolheffing Zaanstad 2026: \"indien 300 m3 of minder water wordt geloosd, € 329,40\"",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-26",
+      "bron_url": "https://lokaleregelgeving.overheid.nl/CVDR727836/2",
+      "context": [
+        "riool"
+      ]
+    },
     "ouderenkorting_max": {
       "waarde": "€2.067",
       "geverifieerd": true,

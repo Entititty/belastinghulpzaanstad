@@ -1146,3 +1146,12 @@ Elke zoekterm staat op een natuurlijke plek (meta, intro of H2, en één FAQ-vra
    *Let op:* `/blog/uitstel-belastingaangifte-aanvragen/` zegt dat uitstel voor de aangifte "los
    staat van" toeslagen; volgens Dienst Toeslagen kunt u met uitstel ook toeslag aanvragen tot het
    einde daarvan. Niet aangepast (Nederlandse pagina buiten deze opdracht), wel gemeld.
+2. **`/blog/gemeentelijke-belastingen-zaanstad/`**: OZB, afvalstoffenheffing en rioolheffing 2026
+   (tarieven uit de drie verordeningen Zaanstad 2026, nu ook in `fiscale-cijfers.json`),
+   rekenvoorbeeld eigenaar/huurder, wanneer de aanslag komt, betalen in termijnen (incasso,
+   betalingsregeling), bezwaar, kwijtschelding, en bovenaan een duidelijke link "Inloggen bij Mijn
+   Zaanstad" en de digitale belastingbalie voor wie de gemeente zoekt. Links van en naar het
+   kwijtscheldingsartikel (titel en adres ongewijzigd), het WOZ-artikel, het blok "OZB, WOZ en
+   kwijtschelding in Zaandam" op `/zaandam/`, het blogoverzicht en `llms.txt`.
+   *Gecorrigeerd:* `/zaandam/` noemde de OZB bij kwijtschelding; in Zaanstad kan kwijtschelding
+   alleen voor afvalstoffenheffing en rioolheffing (zaanstad.nl, en ons eigen kwijtscheldingsartikel).
