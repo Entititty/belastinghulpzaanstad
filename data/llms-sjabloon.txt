@@ -145,6 +145,7 @@ Alle rekentools rekenen met de cijfers van 2026. De berekening gebeurt in de bro
 - [Belastingteruggave berekenen 2026](https://belastinghulpzaanstad.nl/rekentools/belastingteruggave/), voor wie alleen loon heeft (eerste baan, bijbaan, deel van het jaar gewerkt): ingehouden loonheffing min de belasting na algemene heffingskorting en arbeidskorting; met tabel belasting per loon
 - [Zorgtoeslag berekenen 2026](https://belastinghulpzaanstad.nl/rekentools/zorgtoeslag/), met de formule van Dienst Toeslagen (standaardpremie min normpremie); maximaal €129 per maand alleen, €246 met toeslagpartner; met tabel per inkomen
 - [Kindgebonden budget berekenen 2026](https://belastinghulpzaanstad.nl/rekentools/kindgebonden-budget/), met de stappen van Dienst Toeslagen: maximaal €2.580 per kind met toeslagpartner (€5.996 voor 1 kind als alleenstaande ouder), €724/€964 extra voor kinderen van 12-15/16-17, 7,6% afbouw boven €29.736 (alleenstaand) of €39.141 (partners); met tabellen per inkomen
+- [Kinderopvangtoeslag berekenen 2026](https://belastinghulpzaanstad.nl/rekentools/kinderopvangtoeslag/), met de tabel 2026 (96% tot een toetsingsinkomen van €56.412, voor het 1e kind minimaal 36,5%), maximumuurtarieven €11,23 dagopvang, €9,98 bso, €8,49 gastouder, hoogstens 230 uur per maand per kind
 - [Huurtoeslag berekenen 2026](https://belastinghulpzaanstad.nl/blog/huurtoeslag-berekenen/), met de formule van Dienst Toeslagen (basishuur, 100%, 65% en 40% vergoeding, inkomenscorrectie); maximaal €523 per maand alleen, €537 met 3 of meer personen; met tabellen per huur en inkomen
 - [Erfbelasting berekenen 2026](https://belastinghulpzaanstad.nl/rekentools/erfbelasting/), vrijstelling en tarief per erfgenaam (partner €828.035, kind en kleinkind €26.230, anderen €2.769; 10/18/30% tot €158.669, daarboven 20/36/40%); met tabel per bedrag
 - [Schenkbelasting berekenen 2026](https://belastinghulpzaanstad.nl/rekentools/schenkbelasting/), vrijstellingen 2026 (kind €6.908 per jaar, eenmalig €33.129 of €69.009 voor een dure studie, anderen €2.769) en tarieven; met tabel per bedrag
@@ -158,11 +159,15 @@ Alle rekentools rekenen met de cijfers van 2026. De berekening gebeurt in de bro
 ### Toeslagen
 - [Huurtoeslag 2026: heeft u recht en hoeveel krijgt u?](https://belastinghulpzaanstad.nl/blog/huurtoeslag-aanvragen/)
 - [Huurtoeslag grens 2026: inkomen, huur en vermogen](https://belastinghulpzaanstad.nl/blog/huurtoeslag-grens/)
+- [Huurtoeslag als student of jongere: hoeveel krijgt u?](https://belastinghulpzaanstad.nl/blog/huurtoeslag-student/), vanaf 18 jaar; sinds 2026 een lagere huurgrens (€498,20) tot 21 jaar in plaats van 23; studiefinanciering telt niet mee
 - [Maximaal inkomen zorgtoeslag 2026: €40.857 of €51.142](https://belastinghulpzaanstad.nl/blog/zorgtoeslag-grens/)
 - [Zorgtoeslag vanaf 18 jaar: wanneer en hoe vraagt u het aan?](https://belastinghulpzaanstad.nl/blog/zorgtoeslag-aanvragen/)
+- [Zorgtoeslag als arbeidsmigrant: voorwaarden en aanvragen](https://belastinghulpzaanstad.nl/blog/zorgtoeslag-arbeidsmigranten/), Nederlandse basisverzekering (ook via de werkgever of het uitzendbureau), rechtmatig verblijf, inschrijving en BSN, partner in het buitenland (halve toeslag zonder Nederlandse verzekering), stoppen bij vertrek. Engelse versie: [healthcare allowance for labour migrants](https://belastinghulpzaanstad.nl/en/blog/healthcare-allowance-labour-migrants/)
 - [Toeslag terugbetalen: betalingsregeling en wat u kunt doen](https://belastinghulpzaanstad.nl/blog/toeslag-terugbetalen/), definitieve berekening, geen terugbetaling bij een klein bedrag, regeling van 24 maanden, persoonlijke betalingsregeling, verrekenen, aanmaning en bezwaar
 - [Kindgebonden budget 2026: wat is het en heeft u recht?](https://belastinghulpzaanstad.nl/blog/kindgebonden-budget/)
+- [Alleenstaande ouderkorting bestaat niet meer: wat nu?](https://belastinghulpzaanstad.nl/blog/alleenstaande-ouderkorting/), afgeschaft per 1 januari 2015 (Wet hervorming kindregelingen); in de plaats de alleenstaande-ouderkop in het kindgebonden budget (2026, 1 kind: €5.996 alleen tegenover €2.580 met partner) en voor werkende ouders de IACK. Niet te verwarren met de alleenstaande ouderenkorting voor AOW'ers
 - [Kinderopvangtoeslag 2026: voorwaarden en hoeveel u krijgt](https://belastinghulpzaanstad.nl/blog/kinderopvangtoeslag/)
+- [Gemeentelijke belastingen Zaanstad 2026: OZB, afval, riool](https://belastinghulpzaanstad.nl/blog/gemeentelijke-belastingen-zaanstad/), de tarieven 2026 (OZB 0,0743% van de WOZ-waarde, afvalstoffenheffing €362,95, rioolheffing €329,40), betalen in termijnen, bezwaar en kwijtschelding
 - [Gemeentelijke belastingen Zaanstad 2026: kwijtschelding](https://belastinghulpzaanstad.nl/blog/kwijtschelding-gemeentelijke-belasting/)
 
 ### Aangifte & deadlines
@@ -183,12 +188,14 @@ Alle rekentools rekenen met de cijfers van 2026. De berekening gebeurt in de bro
 ### Senioren & kortingen
 - [Ouderenkorting 2026: €2.067 + €540 alleenstaand | rekentool](https://belastinghulpzaanstad.nl/blog/ouderenkorting/)
 - [Heffingskortingen 2026: welke krijgt u en hoeveel?](https://belastinghulpzaanstad.nl/blog/heffingskortingen/)
+- [AOW 2026: bedragen, betaaldata en wat er netto overblijft](https://belastinghulpzaanstad.nl/blog/aow-2026/), bruto per maand vanaf 1 juli 2026: €1.662,16 alleenstaand, €1.139,39 per persoon samenwonend (januari: €1.637,57 en €1.122,12), vakantiegeld meestal in mei, met alleen AOW geen inkomstenbelasting maar wel 4,85% bijdrage Zvw
 - [AOW en belasting 2026: hoeveel belasting betaalt u?](https://belastinghulpzaanstad.nl/blog/aow-en-belasting/)
 - [Belastingaangifte voor senioren 2026: gids voor AOW’ers](https://belastinghulpzaanstad.nl/blog/belastingaangifte-senioren/)
 
 ### Aftrekposten
 - [Giften aftrekken 2026: drempel, maximum en rekenvoorbeeld](https://belastinghulpzaanstad.nl/blog/giften-aftrekken/)
 - [Zorgkosten aftrekken en terugvragen: wat mag in 2026?](https://belastinghulpzaanstad.nl/blog/zorgkosten-aftrekken/)
+- [Loonheffing berekenen 2026: zo werkt het, met rekentool](https://belastinghulpzaanstad.nl/blog/loonheffing-berekenen/), loonheffing = loonbelasting + premie volksverzekeringen; tarieven 2026, loonheffingskorting, te veel ingehouden loonheffing terugvragen, loonheffingskorting bij AOW en pensioen (SVB of pensioenfonds)
 - [Belastingteruggave 2026: wanneer en hoeveel krijgt u terug?](https://belastinghulpzaanstad.nl/blog/belastingteruggave/)
 
 ## Engelstalige informatie

@@ -242,6 +242,35 @@ gelijk('zorgkosten: behandeling krijgt geen verhoging', R.zorgkosten(C, { drempe
   }
 }
 
+/* ---------- kinderopvangtoeslag ----------
+   "Berekening kinderopvangtoeslag 2026" van Dienst Toeslagen, rekenvoorbeeld 1 t/m 4.
+   De tabel in rekenregels.js is gelijk aan bijlage I van het Besluit
+   kinderopvangtoeslag (Staatscourant 2025, 32215). */
+{
+  const kot = (i) => R.kinderopvangtoeslag(C, i);
+  const v1 = kot({ inkomen: 60000, kinderen: [{ soort: 'dagopvang', uren: 122, uurprijs: 10.50 }] });
+  gelijk('kinderopvangtoeslag vb 1 (Chris en Khadija): per maand', v1.maandExact, 1202.86);
+  gelijk('kinderopvangtoeslag vb 1: uitbetaald per maand', v1.maand, 1202, 0);
+  const v2 = kot({ inkomen: 120000, kinderen: [{ soort: 'bso', uren: 65, uurprijs: 10.10 }, { soort: 'dagopvang', uren: 87, uurprijs: 12.45 }] });
+  gelijk('kinderopvangtoeslag vb 2 (Cynthia en Hannah): 1e kind', v2.kinderen.find((k) => k.eerste).toeslag, 592.07);
+  gelijk('kinderopvangtoeslag vb 2: 2e kind', v2.kinderen.find((k) => !k.eerste).toeslag, 570.21);
+  gelijk('kinderopvangtoeslag vb 2: per maand', v2.maandExact, 1162.28);
+  gelijk('kinderopvangtoeslag vb 2: uitbetaald per maand', v2.maand, 1162, 0);
+  const v3 = kot({ inkomen: 40000, kinderen: [{ soort: 'gastouder', uren: 240, uurprijs: 8.25 }] });
+  gelijk('kinderopvangtoeslag vb 3 (Anne, 240 uur): per maand', v3.maandExact, 1821.60);
+  const v4 = kot({ inkomen: 50000, kinderen: [{ soort: 'gastouder', uren: 108, uurprijs: 9.52 }] });
+  gelijk('kinderopvangtoeslag vb 4 (Mark en Agnes): per maand', v4.maandExact, 880.24);
+  // randen van de tabel
+  gelijk('kinderopvangtoeslag: 96% t/m €56.412', R.kinderopvangPercentage(56412, false), 0.96, 1e-9);
+  gelijk('kinderopvangtoeslag: 95,5% vanaf €56.413', R.kinderopvangPercentage(56413, false), 0.955, 1e-9);
+  gelijk('kinderopvangtoeslag: vaste voet 36,5% vanaf €165.658', R.kinderopvangPercentage(165658, false), 0.365, 1e-9);
+  gelijk('kinderopvangtoeslag: volgend kind 68,2% vanaf €235.698', R.kinderopvangPercentage(500000, true), 0.682, 1e-9);
+  for (let i = 1; i < R.KOT_TABEL.length; i++) {
+    eigenschap('kinderopvangtoeslag: tabel oplopend (rij ' + i + ')', R.KOT_TABEL[i][0] > R.KOT_TABEL[i - 1][0]);
+    eigenschap('kinderopvangtoeslag: percentage daalt niet omhoog (rij ' + i + ')', R.KOT_TABEL[i][1] <= R.KOT_TABEL[i - 1][1] && R.KOT_TABEL[i][2] <= R.KOT_TABEL[i - 1][2]);
+  }
+}
+
 /* ---------- box 3 ----------
    De vijf voorbeelden van belastingdienst.nl, "Hoe is het box 3-inkomen op mijn
    voorlopige aanslag 2026 berekend?". Bij partners geeft de Belastingdienst

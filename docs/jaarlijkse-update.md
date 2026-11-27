@@ -158,6 +158,15 @@ De toeslagrekentools volgen deze waarden vanzelf. Daarna, in deze volgorde:
    bedrag (`/rekentools/zorgtoeslag/`, `/blog/huurtoeslag-aanvragen/`, de titel van
    `/en/blog/rent-benefit/` en de kaart op `/en/`), en `llms.txt`. Zoek op het oude
    maximum (in 2026: €129, €246, €523, €525, €537).
+5. **De tabel kinderopvangtoeslag** staat niet in `fiscale-cijfers.json` maar in
+   `js/rekenregels.js` (`KOT_TABEL`, met `KOT_TABEL_JAAR`): 69 rijen met de
+   inkomensgrens en de percentages voor het 1e en het volgende kind. Neem de nieuwe
+   tabel over uit de "Berekening kinderopvangtoeslag" van Dienst Toeslagen of uit
+   bijlage I van het Besluit kinderopvangtoeslag (Staatscourant), en zet de vier
+   rekenvoorbeelden uit die brochure in `check-rekenregels.js`. Pas daarna met de hand
+   de samenvattende tabellen op `/blog/kinderopvangtoeslag/` en
+   `/en/blog/childcare-benefit/` aan (96% tot €56.412 in 2026), de meta-omschrijving
+   van `/rekentools/kinderopvangtoeslag/` en `llms.txt`.
 
 ### Stap 5b. Erfbelasting en schenkbelasting (16 waarden, sinds oktober 2026)
 

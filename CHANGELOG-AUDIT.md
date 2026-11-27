@@ -1070,3 +1070,159 @@ benadering, en voor de zorgtoeslag was er geen tool.
   `scripts/config-sync.js`. Niets op de site roept `gtag` of `dataLayer` aan voordat de
   pagina gelezen is, en de cookiebalk kwam al pas bij `DOMContentLoaded`; die verschijnt
   dus op hetzelfde moment. Uiterlijk, teksten en SEO-gegevens zijn niet veranderd.
+
+## 2026-11-26 — SEO-gaten uit Search Console, fase 1: techniek (branch `seo-content-gaps`)
+
+- **Doorverwijsketen weg.** `/blog/belastingaangifte-voor-1-april/` stuurde via
+  `/blog/einddatum-belastingaangifte-2026/` door; nu direct naar
+  `/blog/einddatum-belastingaangifte/`. `-2025` en `-2026` stonden in git al direct
+  goed, maar **de live server draaide nog de oude config** (gemeten op 26-11-2026:
+  `-2025` gaf 301 naar `-2026`, en `-2026` gaf 200 met een meta-refresh). Dit werkt
+  pas na `server-setup/nginx-bijwerken.sh` (DEPLOY.md §4d).
+- **Twee 404's uit Search Console** krijgen een 301: `/en/blog/giften-aftrek/` naar
+  `/en/blog/donations-deduction/`, `/en/blog/ouderenkorting-2026/` naar
+  `/en/blog/elderly-tax-credit/`. Geen interne link wees ernaar.
+- **Nederlands op Engelse pagina's** vertaald (zichtbaar en in de BreadcrumbList):
+  healthcare-benefit ("precies", "Hulp nodig met …"), late-tax-return ("Tax return
+  te laat", "te late"), tax-return-tips ("meer belastingteruggave"),
+  pension-tax-return ("Pensioen"), healthcare-costs-deduction ("aftrekken of the
+  belasting"). Alle `/en/`-pagina's nagelopen. Bewust gelaten: `knowsAbout` in het
+  bedrijfsblok (één entiteit voor beide talen, uit `data/bedrijf.json`), de
+  formuliernaam *Model opgaaf gegevens voor de loonheffingen* en Nederlandse termen
+  tussen haakjes.
+
+## 2026-11-26 — SEO-gaten uit Search Console, fase 2: zoekwoorden op bestaande pagina's (branch `seo-content-gaps`)
+
+Elke zoekterm staat op een natuurlijke plek (meta, intro of H2, en één FAQ-vraag), niet herhaald.
+
+- **Huurtoeslag (vroeger huursubsidie)** op `/blog/huurtoeslag-aanvragen/`, `-berekenen/` en
+  `-grens/`: in de meta description, de intro en een FAQ "Is huursubsidie hetzelfde als
+  huurtoeslag?". Bron voor de oude naam: Staatsblad 2005, 692 ("Huursubsidiewet" wordt
+  "Wet op de huurtoeslag").
+- **Nieuwe H2 "Huurtoeslag in de vrije sector"** op `/blog/huurtoeslag-aanvragen/`: geen
+  maximale huurgrens meer sinds 2026 (in 2025 €900,07), van wie u huurt maakt niet uit, er
+  wordt gerekend met hoogstens €932,93. Rekenvoorbeeld (€1.150 huur, €26.000 inkomen) via
+  `<!-- r:huurtoeslag-vrije-sector-1150 -->` in `scripts/rekentabellen.js`. De FAQ over een
+  particuliere verhuurder zei nog dat de huur "onder de maximale huurgrens" moest liggen.
+- **`/en/blog/rent-benefit/`**: "rent allowance" is de hoofdterm (H1, tekst, kruimelpad);
+  "housing allowance" en "housing benefit" in de intro en een FAQ.
+- **`/en/blog/healthcare-benefit/`**: H1 "Healthcare allowance (zorgtoeslag) 2026: …",
+  "healthcare allowance" in de tekst.
+- **`/en/blog/healthcare-costs-deduction/`**: "medical expenses" in title, H1 en intro; FAQ
+  "Can I deduct my health insurance premium?" (nee: premie en eigen risico zijn niet
+  aftrekbaar, overzicht zorgkosten 2026 van de Belastingdienst).
+- **Nieuwe H2 "Zorgtoeslag met terugwerkende kracht aanvragen"** op
+  `/blog/zorgtoeslag-aanvragen/`, met rekenvoorbeeld (€32.000, `zorgtoeslag-32k-*`).
+- **Nieuwe H2 "Zorgtoeslag met een toeslagpartner"** op `/blog/zorgtoeslag-grens/`: wie
+  toeslagpartner is (met de twee situaties die na 2026 vervallen), grenzen samen, rekenvoorbeeld
+  (`zorgtoeslag-partners-45k-maand`, `zorgtoeslag-30k-maand`). De H3 in "Wanneer vervalt"
+  verwijst er nu naar.
+- **Nieuwe H2 "WOZ-waarde opvragen in Zaanstad"** op `/blog/woz-bezwaar-zaanstad/`:
+  aanslag, digitale belastingbalie, wozwaardeloket.nl, taxatieverslag (eigenaar of huurder).
+- **Nieuwe H2 "Hoe ver terug kunt u belasting terugvragen?"** op `/blog/belastingteruggave/`:
+  de 5-jaarstermijn met de jaren uit `data/datums.json`, drie routes, link naar
+  `/diensten/correctie-late-aangifte/`.
+- **Nieuwe H2 over de IACK** op `/blog/heffingskortingen/`, met voorwaarden en rekenvoorbeeld.
+  Vier nieuwe waarden in `fiscale-cijfers.json` (`iack_drempel`, `iack_pct`, `iack_aow_pct`,
+  `iack_aow_max`). In het overzicht stond de IACK als "werkende alleenstaande ouders"; ook de
+  minstverdienende partner krijgt hem.
+
+**Gecorrigeerd, want in strijd met de bron:**
+- **Aanvraagtermijn toeslagen.** De site zei "tot 1 september van het jaar erna" en "voor 2025
+  is de termijn voorbij". Dienst Toeslagen (gecontroleerd 26-11-2026): zorgtoeslag, huurtoeslag
+  en kindgebonden budget over 2025 kunnen nog tot en met 31 december 2026, over 2026 tot en met
+  31 december 2027; met uitstel voor de aangifte tot het einde daarvan. Op de pagina's van deze
+  fase aangepast, met `data-jaar="vorig_jaar"`/`"jaar"` zodat het jaartal vanzelf meeloopt.
+  `/en/blog/healthcare-benefit/` zei zelfs "up to 3 years back".
+- **WOZ-termijn Zaanstad.** "Beschikking begin januari, deadline medio februari" klopt niet
+  voor Zaanstad: de aanslag 2025 kwam in de laatste week van februari (nieuwsbericht
+  zaanstad.nl), de termijn liep dus tot in april.
+- **Zelfde correctie van de aanvraagtermijn op de overige pagina's** (aparte commit):
+  `/rekentools/zorgtoeslag/`, `/diensten/toeslagen/`, `/diensten/eerste-baan/`,
+  `/en/services/first-job/`. De bron staat in `data/datums.json` (`_bronnen.toeslag_aanvragen`);
+  de bron bij `correctie` wees naar een adres dat een foutpagina gaf en is vervangen.
+
+## 2026-11-26 — SEO-gaten uit Search Console, fase 3: nieuwe pagina's (branch `seo-content-gaps`)
+
+1. **`/en/blog/tax-return-deadline/`** en **`/en/blog/tax-return-extension/`**: Engelse versies
+   van `/blog/einddatum-belastingaangifte/` en `/blog/uitstel-belastingaangifte-aanvragen/`, met
+   hreflang-paren en de taalknop in beide richtingen. Adressen zonder jaartal; de jaartallen komen
+   uit `data/datums.json` (`data-jaar`, en `tpl` voor title en description). Met een eigen stuk over
+   aangifte en uitstel vanuit het buitenland (buitenlands belastingplichtigen). De 301's van
+   `-2025` wijzen nu hierheen in plaats van naar `late-tax-return` (ook de vangnetbestanden).
+   Bronnen: "Uitstel aanvragen voor de belastingaangifte", "Uitstel aanvragen belastingaangifte
+   buitenland", "Belastingrente betalen bij inkomstenbelasting" (belastingdienst.nl, 26-11-2026).
+   *Let op:* `/blog/uitstel-belastingaangifte-aanvragen/` zegt dat uitstel voor de aangifte "los
+   staat van" toeslagen; volgens Dienst Toeslagen kunt u met uitstel ook toeslag aanvragen tot het
+   einde daarvan. Niet aangepast (Nederlandse pagina buiten deze opdracht), wel gemeld.
+2. **`/blog/gemeentelijke-belastingen-zaanstad/`**: OZB, afvalstoffenheffing en rioolheffing 2026
+   (tarieven uit de drie verordeningen Zaanstad 2026, nu ook in `fiscale-cijfers.json`),
+   rekenvoorbeeld eigenaar/huurder, wanneer de aanslag komt, betalen in termijnen (incasso,
+   betalingsregeling), bezwaar, kwijtschelding, en bovenaan een duidelijke link "Inloggen bij Mijn
+   Zaanstad" en de digitale belastingbalie voor wie de gemeente zoekt. Links van en naar het
+   kwijtscheldingsartikel (titel en adres ongewijzigd), het WOZ-artikel, het blok "OZB, WOZ en
+   kwijtschelding in Zaandam" op `/zaandam/`, het blogoverzicht en `llms.txt`.
+   *Gecorrigeerd:* `/zaandam/` noemde de OZB bij kwijtschelding; in Zaanstad kan kwijtschelding
+   alleen voor afvalstoffenheffing en rioolheffing (zaanstad.nl, en ons eigen kwijtscheldingsartikel).
+3. **`/blog/huurtoeslag-student/`**: huurtoeslag als student of jongere: vanaf 18, kamer of
+   studio (zelfstandige woning, uitzondering voor kamers aangewezen vóór 1 juli 1997), samen een
+   woning huren, studiefinanciering telt niet mee, drie rekenvoorbeelden via `rekentabellen.js`
+   (`huurtoeslag-student-*`), link naar de rekentool. *Let op:* de lagere huurgrens (€498,20)
+   geldt sinds 2026 tot 21 jaar, niet meer tot 23; de pagina legt dat uit voor wie op "onder 23"
+   zoekt. Links vanaf huurtoeslag-berekenen, -aanvragen, -grens, het blogoverzicht en `llms.txt`.
+4. **`/blog/loonheffing-berekenen/`**: wat loonheffing is (loonbelasting + premie
+   volksverzekeringen, voorheffing), hoe het wordt berekend (tarieven en loonheffingskorting 2026),
+   **de rekentool van `/rekentools/belastingteruggave/` ingebouwd** (zelfde `rekenhulp.js` en
+   `rekenregels.js`, geen nieuwe code) plus de bestaande tabel `inkomstenbelasting-loon`, te veel
+   ingehouden loonheffing terugvragen met rekenvoorbeeld (`ib-loon-*` in `rekentabellen.js`), en de
+   H2 "Loonheffingskorting bij AOW en pensioen" (SVB online, pensioenfonds via het Model opgaaf; waarom
+   senioren bijbetalen; voorlopige aanslag). Bronnen: Belastingdienst, "Wat zijn loonheffingen",
+   "Loonheffingskorting met AOW en pensioen", "Loonheffingskorting toepassen of stoppen"
+   (26-11-2026). svb.nl weigert geautomatiseerde aanvragen; de SVB-route staat ook op de
+   Belastingdienst-pagina. Links vanaf aow-en-belasting, pensioen-belastingaangifte,
+   belastingteruggave, `/diensten/eerste-baan/`, het blogoverzicht en `llms.txt`.
+   `nieuwe_pagina`-sjabloon: de og-afbeelding is nu altijd de standaardafbeelding.
+5. **`/rekentools/kinderopvangtoeslag/`**: rekentool zoals de andere (`rekenhulp.js` +
+   `rekenregels.js`), tot 3 kinderen, met de 7 stappen uit de "Berekening kinderopvangtoeslag
+   2026" van Dienst Toeslagen. **De percentagetabel 2026** (69 rijen) is gecontroleerd: de tabel op
+   rijksoverheid.nl en bijlage I in Staatscourant 2025, 32215 zijn rij voor rij gelijk, en gelijk
+   aan de brochure; hij staat als `KOT_TABEL` in `rekenregels.js`. De **vier rekenvoorbeelden** uit
+   de brochure staan in `check-rekenregels.js` en kloppen op de cent. Maximumuurtarieven uit
+   `fiscale-cijfers.json`, hoogstens 230 uur per maand per kind (belastingdienst.nl). Tabel voor
+   wie geen JavaScript heeft via `rekentabellen.js` (`kinderopvangtoeslag-percentages`).
+   `data/aanvraag.json` kent de rekentool nu (anders stuurt het formulier hem niet mee); **de app
+   leest dat bestand bij het starten: na de uitrol `sudo systemctl restart belastinghulp-app`**.
+   Op de hub (twaalf → dertien rekentools), in `llms.txt` en in `docs/jaarlijkse-update.md`.
+   *Gecorrigeerd:* `/blog/kinderopvangtoeslag/` en `/en/blog/childcare-benefit/` hadden een
+   "indicatieve" tabel die niet klopte (bij €25.000–€40.000 "85–94%", minimum "33%", en in het
+   rekenvoorbeeld 75% bij €55.000). In 2026 is het 96% tot €56.412 en minimaal 36,5%; het voorbeeld
+   is nu 130 uur dagopvang à €10 bij €55.000: €1.248 per maand.
+6. **`/blog/zorgtoeslag-arbeidsmigranten/`** en **`/en/blog/healthcare-allowance-labour-migrants/`**
+   (hreflang-paar): voorwaarden (Nederlandse basisverzekering, rechtmatig verblijf, inschrijving en
+   BSN), verzekering via de werkgever of het uitzendbureau (inhouden mag met polis en volmacht; 2026
+   hoogstens €2.098,80 per jaar op het minimumloon, rijksoverheid.nl), partner in het buitenland
+   (helft van de toeslag zonder Nederlandse verzekering, inkomen telt mee, allebei een BSN), stoppen
+   bij vertrek, en een rekenvoorbeeld via `rekentabellen.js`. Geen Poolse versie: de site heeft geen
+   Pools. Links vanaf zorgtoeslag-aanvragen, zorgtoeslag-grens, `/rekentools/zorgtoeslag/`,
+   `/en/blog/healthcare-benefit/`, beide blogoverzichten en `llms.txt`. De voorwaarde "Nederlandse
+   nationaliteit of een geldige verblijfsvergunning" op zorgtoeslag-aanvragen en de rekentool is
+   preciezer gemaakt (EU-burgers hebben een geldige verblijfsstatus nodig, geen vergunning).
+7. **`/blog/aow-2026/`**: AOW-bedragen 2026 (per 1 januari en per 1 juli, alleenstaand en
+   samenwonend, met vakantie-uitkering), vakantiegeld (meestal in mei, rijksoverheid.nl), en wat er
+   netto overblijft (alleen AOW: geen inkomstenbelasting, wel 4,85% bijdrage Zvw; met pensioen naar
+   loonheffing-berekenen en de rekentool AOW en pensioen). Met "Laatst bijgewerkt". De bedragen komen
+   uit de documenten "Uitkeringsbedragen per 1 januari 2026" en "per 1 juli 2026" van SZW
+   (open.overheid.nl), staan nu in `fiscale-cijfers.json` (`aow_*_2026`, `zvw_bijdrage_uitkering`)
+   en de afgeleide bedragen komen uit `rekentabellen.js`. **`TODO: verify`: de betaaldata** staan
+   alleen op svb.nl, en die site was vanuit deze omgeving niet bereikbaar; de pagina zegt dat
+   zichtbaar. Links vanaf aow-en-belasting, de rekentool AOW en pensioen, `/senioren/`, het
+   blogoverzicht en `llms.txt`.
+8. **`/blog/alleenstaande-ouderkorting/`**: afgeschaft per 1 januari 2015 (Wet hervorming
+   kindregelingen, Kamerstuk 33716 nr. 3), in de plaats de alleenstaande-ouderkop in het
+   kindgebonden budget (2026, 1 kind: €5.996 tegenover €2.580, verschil €3.416) en voor werkende
+   ouders de IACK; rekenvoorbeeld via `rekentabellen.js` (`alo-*`). Bovenaan een verwijzing voor
+   senioren naar `/blog/ouderenkorting/` (de alleenstaande ouderenkorting is iets anders). Links vanaf
+   kindgebonden-budget, ouderenkorting, heffingskortingen, het blogoverzicht en `llms.txt`.
+
+Sitemap: `node scripts/build-sitemap.js` na het committen; de nieuwe adressen staan in
+`sitemap-kennisbank.xml` (blog) en `sitemap-overig.xml` (rekentool).

@@ -135,6 +135,12 @@ function belastingBijLoon(id) {
     ['Loon per jaar', 'Belasting', 'Heffingskortingen', 'U betaalt', 'Per maand'], rijen);
 }
 
+/* Wat u echt betaalt bij alleen loon: dezelfde afronding als de tabel hierboven */
+function ibBijLoon(loon) {
+  const r = R.belastingteruggave(C, { loon });
+  return Math.max(0, Math.round(r.heffing) - Math.round(r.kortingen));
+}
+
 /* Tot welk loon betaalt u niets? Afgerond op €100 omlaag. */
 function belastingvrijLoon() {
   let laag = 0, hoog = 40000;
@@ -276,7 +282,24 @@ function box3Tabel(id, partner) {
     ['Vermogen op 1 januari', 'Alleen spaargeld', 'Alleen beleggingen'], rijen);
 }
 
+/* ---------- kinderopvangtoeslag: de percentagetabel uit rekenregels.js ----------
+   Rijen met dezelfde percentages naast elkaar worden één rij (de eerste 20 zijn allemaal 96%). */
+function kinderopvangTabel(id) {
+  const T = R.KOT_TABEL, rijen = [];
+  let van = 0;
+  for (let i = 0; i < T.length; i++) {
+    const [tot, p1, p2] = T[i];
+    const volgende = T[i + 1];
+    if (volgende && volgende[1] === p1 && volgende[2] === p2) continue;
+    const vanaf = euro(van);
+    rijen.push([tot === Infinity ? vanaf + ' en hoger' : vanaf + ' &ndash; ' + euro(tot), pct(p1 / 100), pct(p2 / 100)]);
+    van = tot + 1;
+  }
+  return tabel(id, 'Kinderopvangtoeslag ' + JAAR + ': percentage van de opvangkosten', ['Toetsingsinkomen (samen)', '1e kind', '2e en volgende kind'], rijen);
+}
+
 const TABELLEN = {
+  'kinderopvangtoeslag-percentages': kinderopvangTabel,
   'giften-drempel': giftenTabel,
   'aow-belasting': aowTabel,
   'kindgebonden-budget-alleen': (id) => kgbTabel(id, false, [35000, 40000, 45000, 50000, 60000, 70000, 80000, 100000]),
@@ -316,9 +339,21 @@ const WAARDEN = {
   'aow-belastingvrij-alleen': () => aowBelastingvrij(true),
   'aow-belastingvrij-samen': () => aowBelastingvrij(false),
   'aow-30k-alleen': () => euro(aowVerschuldigd(30000, true)),
+  // /blog/aow-2026/: AOW zonder pensioen, per maand vanaf 1 juli 2026, min 4,85% bijdrage Zvw (geen inkomstenbelasting over alleen AOW)
+  'aow-netto-alleen-jul2026': () => euro(C.aow_bruto_alleenstaand_jul2026 * (1 - C.zvw_bijdrage_uitkering)),
+  'aow-netto-gehuwd-jul2026': () => euro(C.aow_bruto_gehuwd_jul2026 * (1 - C.zvw_bijdrage_uitkering)),
+  // AOW over heel 2026, met vakantie-uitkering (6 maanden januaribedrag, 6 maanden julibedrag)
+  'aow-jaar-alleen-2026': () => euro(6 * (C.aow_bruto_alleenstaand_jan2026 + C.aow_vakantie_alleenstaand_jan2026 + C.aow_bruto_alleenstaand_jul2026 + C.aow_vakantie_alleenstaand_jul2026)),
+  'aow-jaar-gehuwd-2026': () => euro(6 * (C.aow_bruto_gehuwd_jan2026 + C.aow_vakantie_gehuwd_jan2026 + C.aow_bruto_gehuwd_jul2026 + C.aow_vakantie_gehuwd_jul2026)),
+  'aow-ib-alleen-2026': () => euro(R.aowBelasting(C, { aow: 6 * (C.aow_bruto_alleenstaand_jan2026 + C.aow_vakantie_alleenstaand_jan2026 + C.aow_bruto_alleenstaand_jul2026 + C.aow_vakantie_alleenstaand_jul2026), alleenstaand: true }).verschuldigd),
   'aow-belastingvrij-alleen-en': () => euroEn(Number(aowBelastingvrij(true).replace(/\D/g, ''))),
   'aow-belastingvrij-samen-en': () => euroEn(Number(aowBelastingvrij(false).replace(/\D/g, ''))),
   'kgb-max-maand-alleen-1': () => kgbMaand({ jong: 1 }),
+  // /blog/alleenstaande-ouderkorting/: alleenstaande ouder, 1 kind van 6, inkomen €28.000; de kop is het verschil tussen alleen en met partner bij 1 kind
+  'alo-kop-1-kind': () => euro(C.kindgebonden_budget_1_kind_alleen - C.kindgebonden_budget_1_kind_partner),
+  'alo-kgb-28k-jaar': () => euro(R.kindgebondenBudget(C, { inkomen: 28000, jong: 1 }).maand * 12),
+  'alo-kgb-28k-maand': () => kgbMaand({ inkomen: 28000, jong: 1 }),
+  'alo-iack-28k': () => euro(Math.min(C.iack_max, Math.max(0, 28000 - C.iack_drempel) * C.iack_pct)),
   'kgb-max-maand-partners-1': () => kgbMaand({ partner: true, jong: 1 }),
   'kgb-max-maand-partners-2': () => kgbMaand({ partner: true, jong: 2 }),
   // de rekenvoorbeelden 1 en 3 van Dienst Toeslagen
@@ -344,14 +379,40 @@ const WAARDEN = {
   'erf-100k-overig': () => erfschenk('erf', 'overig', 100000),
   'schenk-10k-kind': () => erfschenk('schenk', 'kind', 10000),
   'inkomstenbelasting-vrij-tot': () => euro(belastingvrijLoon()),
+  // /blog/loonheffing-berekenen/: wat u echt betaalt bij alleen loon, afgerond zoals in tabel:inkomstenbelasting-loon
+  'ib-loon-30000': () => euro(ibBijLoon(30000)),
+  'ib-loon-30000-maand': () => euro(ibBijLoon(30000) / 12),
+  'ib-loon-15000': () => euro(ibBijLoon(15000)),
+  'ib-loon-30000-half-teveel': () => euro(ibBijLoon(30000) / 2 - ibBijLoon(15000)),
   'zorgtoeslag-max-maand': () => euro(R.zorgtoeslag(C, { inkomen: 0 }).maand),
+  // /blog/kinderopvangtoeslag/: dagopvang 130 uur à €10, inkomen samen €55.000
+  'kot-artikel-55k': () => euro(R.kinderopvangtoeslag(C, { inkomen: 55000, kinderen: [{ soort: 'dagopvang', uren: 130, uurprijs: 10 }] }).maand),
+  // /rekentools/kinderopvangtoeslag/: de rekenvoorbeelden 1 en 2 van Dienst Toeslagen
+  'kot-vb1-maand': () => euro(R.kinderopvangtoeslag(C, { inkomen: 60000, kinderen: [{ soort: 'dagopvang', uren: 122, uurprijs: 10.50 }] }).maand),
+  'kot-vb2-maand': () => euro(R.kinderopvangtoeslag(C, { inkomen: 120000, kinderen: [{ soort: 'bso', uren: 65, uurprijs: 10.10 }, { soort: 'dagopvang', uren: 87, uurprijs: 12.45 }] }).maand),
   'zorgtoeslag-max-maand-partners': () => euro(R.zorgtoeslag(C, { partner: true, inkomen: 0 }).maand),
+  // /blog/zorgtoeslag-aanvragen/ (terugwerkende kracht): alleenstaand, inkomen €32.000; het jaar is twaalf maandbedragen
+  'zorgtoeslag-32k-maand': () => euro(R.zorgtoeslag(C, { inkomen: 32000 }).maand),
+  'zorgtoeslag-32k-jaar': () => euro(R.zorgtoeslag(C, { inkomen: 32000 }).maand * 12),
+  // /blog/zorgtoeslag-arbeidsmigranten/ en de Engelse versie: alleen €28.000; met partner samen €34.000, partner wel of niet in Nederland verzekerd
+  'zorgtoeslag-28k-maand': () => euro(R.zorgtoeslag(C, { inkomen: 28000 }).maand),
+  'zorgtoeslag-partners-34k-maand': () => euro(R.zorgtoeslag(C, { partner: true, inkomen: 34000 }).maand),
+  'zorgtoeslag-partner-buitenland-34k-maand': () => euro(R.zorgtoeslag(C, { partner: true, inkomen: 34000, partnerVerzekerd: false }).maand),
+  // /blog/zorgtoeslag-grens/ (toeslagpartner): samen €45.000 tegenover alleen €30.000
+  'zorgtoeslag-partners-45k-maand': () => euro(R.zorgtoeslag(C, { partner: true, inkomen: 45000 }).maand),
+  'zorgtoeslag-30k-maand': () => euro(R.zorgtoeslag(C, { inkomen: 30000 }).maand),
   'huurtoeslag-max-maand-1': () => euro(R.huurtoeslag(C, { kaleHuur: 9999, personen: 1, iemand21: true, inkomen: 0 }).maand),
   'huurtoeslag-max-maand-2': () => euro(R.huurtoeslag(C, { kaleHuur: 9999, personen: 2, iemand21: true, inkomen: 0 }).maand),
   'huurtoeslag-max-maand-3': () => euro(R.huurtoeslag(C, { kaleHuur: 9999, personen: 3, iemand21: true, inkomen: 0 }).maand),
   'huurtoeslag-max-maand-jongeren': () => euro(R.huurtoeslag(C, { kaleHuur: 9999, personen: 1, iemand21: false, inkomen: 0 }).maand),
   // het rekenvoorbeeld op en/blog/rent-benefit/: kale huur €680, alleen, inkomen €22.000
   'huurtoeslag-voorbeeld-680': () => euro(R.huurtoeslag(C, { kaleHuur: 680, personen: 1, iemand21: true, inkomen: 22000 }).maand),
+  // /blog/huurtoeslag-student/: studio €600, inkomen €9.000, alleen, 20 tegenover 22 jaar; studentenhuis met 3, €1.200, samen €29.000
+  'huurtoeslag-student-20-600': () => euro(R.huurtoeslag(C, { kaleHuur: 600, personen: 1, iemand21: false, inkomen: 9000 }).maand),
+  'huurtoeslag-student-22-600': () => euro(R.huurtoeslag(C, { kaleHuur: 600, personen: 1, iemand21: true, inkomen: 9000 }).maand),
+  'huurtoeslag-studentenhuis-3': () => euro(R.huurtoeslag(C, { kaleHuur: 1200, personen: 3, iemand21: true, inkomen: 29000 }).maand),
+  // het vrije-sectorvoorbeeld op /blog/huurtoeslag-aanvragen/: kale huur €1.150, alleen, inkomen €26.000
+  'huurtoeslag-vrije-sector-1150': () => euro(R.huurtoeslag(C, { kaleHuur: 1150, personen: 1, iemand21: true, inkomen: 26000 }).maand),
   'huurtoeslag-nulpunt-max-1': () => euro(nulpunt(9999, 1)),
   'huurtoeslag-nulpunt-max-2': () => euro(nulpunt(9999, 2)),
   'huurtoeslag-nulpunt-max-3': () => euro(nulpunt(9999, 3))

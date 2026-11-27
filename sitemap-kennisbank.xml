@@ -7,6 +7,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://belastinghulpzaanstad.nl/blog/alleenstaande-ouderkorting/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://belastinghulpzaanstad.nl/blog/aow-2026/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://belastinghulpzaanstad.nl/blog/aow-en-belasting/</loc>
     <lastmod>2026-10-31</lastmod>
     <changefreq>monthly</changefreq>
@@ -32,7 +44,7 @@
   </url>
   <url>
     <loc>https://belastinghulpzaanstad.nl/blog/belastingteruggave/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -55,6 +67,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://belastinghulpzaanstad.nl/blog/gemeentelijke-belastingen-zaanstad/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://belastinghulpzaanstad.nl/blog/giften-aftrekken/</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -62,7 +80,7 @@
   </url>
   <url>
     <loc>https://belastinghulpzaanstad.nl/blog/heffingskortingen/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -74,19 +92,25 @@
   </url>
   <url>
     <loc>https://belastinghulpzaanstad.nl/blog/huurtoeslag-aanvragen/</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://belastinghulpzaanstad.nl/blog/huurtoeslag-berekenen/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://belastinghulpzaanstad.nl/blog/huurtoeslag-grens/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://belastinghulpzaanstad.nl/blog/huurtoeslag-student/</loc>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -104,7 +128,7 @@
   </url>
   <url>
     <loc>https://belastinghulpzaanstad.nl/blog/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -116,7 +140,7 @@
   </url>
   <url>
     <loc>https://belastinghulpzaanstad.nl/blog/kinderopvangtoeslag/</loc>
-    <lastmod>2026-07-27</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -129,6 +153,12 @@
   <url>
     <loc>https://belastinghulpzaanstad.nl/blog/kwijtschelding-gemeentelijke-belasting/</loc>
     <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://belastinghulpzaanstad.nl/blog/loonheffing-berekenen/</loc>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -164,7 +194,7 @@
   </url>
   <url>
     <loc>https://belastinghulpzaanstad.nl/blog/woz-bezwaar-zaanstad/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -176,13 +206,19 @@
   </url>
   <url>
     <loc>https://belastinghulpzaanstad.nl/blog/zorgtoeslag-aanvragen/</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://belastinghulpzaanstad.nl/blog/zorgtoeslag-arbeidsmigranten/</loc>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://belastinghulpzaanstad.nl/blog/zorgtoeslag-grens/</loc>
-    <lastmod>2026-07-27</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -200,7 +236,7 @@
   </url>
   <url>
     <loc>https://belastinghulpzaanstad.nl/en/blog/childcare-benefit/</loc>
-    <lastmod>2026-07-27</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -217,20 +253,26 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://belastinghulpzaanstad.nl/en/blog/healthcare-allowance-labour-migrants/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://belastinghulpzaanstad.nl/en/blog/healthcare-benefit/</loc>
-    <lastmod>2026-07-27</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://belastinghulpzaanstad.nl/en/blog/healthcare-costs-deduction/</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://belastinghulpzaanstad.nl/en/blog/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -260,7 +302,7 @@
   </url>
   <url>
     <loc>https://belastinghulpzaanstad.nl/en/blog/rent-benefit/</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -273,6 +315,18 @@
   <url>
     <loc>https://belastinghulpzaanstad.nl/en/blog/tax-refund/</loc>
     <lastmod>2026-10-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://belastinghulpzaanstad.nl/en/blog/tax-return-deadline/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://belastinghulpzaanstad.nl/en/blog/tax-return-extension/</loc>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
