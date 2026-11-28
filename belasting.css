@@ -1825,6 +1825,8 @@ body:has(.mobile-toggle[aria-expanded="true"]) .ts-switch{display:none}
 /* een bedrag in de uitkomst van een rekentool niet over twee regels; de
    uitkomstteksten (data-rh-out) zetten alleen een bedrag in <strong> */
 .rh-regels strong,[data-rh-out] strong{white-space:nowrap}
+/* Een uitkomst met tekst (percentages per kind) mag afbreken; anders is de pagina op mobiel breder dan het scherm. */
+.rh-regels strong[data-rh-out="percentage"]{white-space:normal;text-align:right}
 /* De tekst "geen" voor schermlezers (.sr-only) staat absoluut. Zonder een
    gepositioneerd kader ontsnapt hij aan het schuifkader en maakt hij op een
    telefoon de hele pagina breder. */
