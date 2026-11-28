@@ -1339,6 +1339,93 @@ body:has(.mobile-toggle[aria-expanded="true"]) .ts-switch{display:none}.mobile-t
 }
 </script>
 <style id="knoppen-css">.cta-paar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.boa{display:inline-flex;align-items:stretch;max-width:100%;border-radius:100px;box-shadow:0 4px 20px rgba(26,138,125,0.18);font-family:var(--font-body);font-weight:700;font-size:0.95rem;line-height:1.2}.boa a{display:inline-flex;align-items:center;gap:7px;min-height:52px;color:#fff!important;text-decoration:none!important;white-space:nowrap;transition:filter 0.2s}.boa a:hover{filter:brightness(0.92)}.boa-bel{background:var(--clr-teal);border-radius:100px 0 0 100px;padding:0 24px 0 22px}.boa-app{background:#188741;border-radius:0 100px 100px 0;padding:0 22px 0 24px}.boa-of{align-self:center;position:relative;z-index:1;margin:0 -11px;padding:3px 6px;border-radius:100px;background:#fff;color:var(--clr-deep);font-size:0.72rem;font-weight:800;line-height:1;box-shadow:0 1px 4px rgba(44,37,32,0.2)}.boa-nr{font-weight:600}.bmt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:100px;background:#fff;color:var(--clr-deep)!important;border:2px solid var(--clr-sand);font-family:var(--font-body);font-weight:700;font-size:0.95rem;text-decoration:none!important;white-space:nowrap;transition:border-color 0.2s,color 0.2s}.bmt:hover{border-color:var(--clr-teal);color:var(--clr-teal)!important}.tekstlink{color:var(--clr-teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}.tekstlink:hover{color:var(--clr-teal-dark)}.cta .cta-paar{justify-content:center}.cta .boa-bel{background:#fff;color:var(--clr-teal-dark)!important}.cta .bmt{background:transparent;color:#fff!important;border-color:rgba(255,255,255,0.6)}.cta .bmt:hover{border-color:#fff}.cta-mail{margin-top:18px;position:relative;font-size:0.95rem;color:rgba(255,255,255,0.92)}.cta-mail a{color:#fff;text-decoration:underline;text-underline-offset:3px}.blog-cta-box .cta-paar{flex-direction:column;align-items:stretch}.blog-cta-box .boa{width:100%}.blog-cta-box .boa a{flex:1;justify-content:center}.blog-cta-box .boa-nr{display:none}.nav-links .boa{box-shadow:none;font-size:0.85rem}.nav-links .boa a{min-height:40px}.nav-links .boa a::after{display:none!important}.nav-links .boa-bel{padding:0 18px 0 14px}.nav-links .boa-app{padding:0 14px 0 18px}.nav-links .boa-nr{display:none}/* zelfde als belasting.css: menu met Bel mij terug, [hidden] */.nav-links .bmt{min-height:40px;padding:0 16px;font-size:0.85rem;border-width:2px}.nav-links .bmt::after{display:none !important}@media (min-width:1321px){.nav-inner{max-width:1320px}}@media (min-width:901px) and (max-width:1320px){.nav-logo{font-size:0;gap:0}.nav-logo-icon{font-size:1.1rem}}@media (min-width:901px) and (max-width:1180px){.nav-links .nav-extra{display:none}.nav-links{gap:14px}}[hidden]{display:none !important}.boa-zweef{position:fixed;right:24px;bottom:24px;z-index:9999}@media (max-width:768px){.boa-zweef{display:none!important}}@media (max-width:479px){.boa-nr{display:none}.cta-paar{flex-direction:column;align-items:stretch}.cta-paar .boa{width:100%}.cta-paar .boa a{flex:1;justify-content:center}}</style>
+    <style>
+      @media(max-width:900px){
+        #huurbenefit-strip > .container > div{grid-template-columns:1fr !important;}
+      }
+    </style>
+    <style>
+      .blog-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;}
+      .blog-card{display:block;background:#fff;border-radius:12px;padding:26px;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(44,37,32,0.07);transition:transform 0.2s ease,box-shadow 0.2s ease;border:1px solid rgba(44,37,32,0.05);}
+      .blog-card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(44,37,32,0.12);}
+      .blog-card-tag{font-size:0.85rem;font-weight:700;color:var(--clr-teal);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;}
+      .blog-card h3{font-size:1rem;font-family:var(--font-display);font-weight:600;color:var(--clr-deep);margin-bottom:10px;line-height:1.45;}
+      .blog-card p{font-size:1rem;color:var(--clr-bark);line-height:1.6;margin-bottom:16px;}
+      .blog-card-link{font-size:1rem;color:var(--clr-teal);font-weight:700;}
+      @media(max-width:900px){.blog-cards{grid-template-columns:repeat(2,1fr);}}
+      @media(max-width:600px){.blog-cards{grid-template-columns:1fr;}}
+    </style>
+<style>
+.wa-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  height: 52px;
+  padding: 0 20px 0 14px;
+  gap: 10px;
+  background: #188741;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.wa-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 28px rgba(37,211,102,0.6);
+}
+/* Tooltip */
+.wa-float::before {
+  content: "Send us a message";
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: #1a1614;
+  color: #fff;
+  font-size: 13px;
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 7px 13px;
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+}
+/* Tooltip pijltje */
+.wa-float::after {
+  content: "";
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-left-color: #1a1614;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+.wa-float:hover::before,
+.wa-float:hover::after { opacity: 1; }
+/* Mobiel: groter, no tooltip */
+@media (max-width: 600px) {
+  .wa-float {
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    bottom: 20px;
+    right: 16px;
+    border-radius: 50%;
+  }
+  .wa-float::before,
+  .wa-float::after { display: none; }
+}
+</style>
 </head>
 
 <body>
@@ -1566,11 +1653,6 @@ body:has(.mobile-toggle[aria-expanded="true"]) .ts-switch{display:none}.mobile-t
         <div style="margin-top:14px;font-size:0.9rem;color:rgba(255,255,255,0.6);line-height:1.5;">Indicative. Actual amount depends on your situation.</div>
       </div>
     </div>
-    <style>
-      @media(max-width:900px){
-        #huurbenefit-strip > .container > div{grid-template-columns:1fr !important;}
-      }
-    </style>
   </div>
 </section>
 
@@ -1971,17 +2053,6 @@ body:has(.mobile-toggle[aria-expanded="true"]) .ts-switch{display:none}.mobile-t
       <h2 class="section-title">Useful articles for you</h2>
       <p class="section-desc">Everything about tax returns, benefits and credits, especially for seniors and homeowners in Zaanstad.</p>
     </div>
-    <style>
-      .blog-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;}
-      .blog-card{display:block;background:#fff;border-radius:12px;padding:26px;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(44,37,32,0.07);transition:transform 0.2s ease,box-shadow 0.2s ease;border:1px solid rgba(44,37,32,0.05);}
-      .blog-card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(44,37,32,0.12);}
-      .blog-card-tag{font-size:0.85rem;font-weight:700;color:var(--clr-teal);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;}
-      .blog-card h3{font-size:1rem;font-family:var(--font-display);font-weight:600;color:var(--clr-deep);margin-bottom:10px;line-height:1.45;}
-      .blog-card p{font-size:1rem;color:var(--clr-bark);line-height:1.6;margin-bottom:16px;}
-      .blog-card-link{font-size:1rem;color:var(--clr-teal);font-weight:700;}
-      @media(max-width:900px){.blog-cards{grid-template-columns:repeat(2,1fr);}}
-      @media(max-width:600px){.blog-cards{grid-template-columns:1fr;}}
-    </style>
     <div class="blog-cards">
       <a href="/en/blog/rent-benefit/" class="blog-card" style="border:2px solid #15756A;box-shadow:0 8px 28px rgba(26,138,125,0.18);position:relative;">
         <div style="position:absolute;top:-10px;right:16px;background:#A85E17;color:#fff;font-size:11px;font-weight:800;letter-spacing:0.5px;padding:4px 10px;border-radius:4px;">POPULAR</div>
@@ -2246,77 +2317,6 @@ document.querySelectorAll('.audience-card, .tarief-card, .step, .faq-item, .scro
 </script>
 
 <!-- WhatsApp sticky button -->
-<style>
-.wa-float {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 9999;
-  height: 52px;
-  padding: 0 20px 0 14px;
-  gap: 10px;
-  background: #188741;
-  border-radius: 100px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 20px rgba(37,211,102,0.45);
-  text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.wa-float:hover {
-  transform: scale(1.1);
-  box-shadow: 0 6px 28px rgba(37,211,102,0.6);
-}
-/* Tooltip */
-.wa-float::before {
-  content: "Send us a message";
-  position: absolute;
-  right: calc(100% + 14px);
-  top: 50%;
-  transform: translateY(-50%);
-  background: #1a1614;
-  color: #fff;
-  font-size: 13px;
-  font-family: 'Nunito Sans', sans-serif;
-  font-weight: 500;
-  white-space: nowrap;
-  padding: 7px 13px;
-  border-radius: 8px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.18s ease;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.18);
-}
-/* Tooltip pijltje */
-.wa-float::after {
-  content: "";
-  position: absolute;
-  right: calc(100% + 8px);
-  top: 50%;
-  transform: translateY(-50%);
-  border: 6px solid transparent;
-  border-left-color: #1a1614;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.18s ease;
-}
-.wa-float:hover::before,
-.wa-float:hover::after { opacity: 1; }
-/* Mobiel: groter, no tooltip */
-@media (max-width: 600px) {
-  .wa-float {
-    width: 60px;
-    height: 60px;
-    padding: 0;
-    bottom: 20px;
-    right: 16px;
-    border-radius: 50%;
-  }
-  .wa-float::before,
-  .wa-float::after { display: none; }
-}
-</style>
 <aside class="boa-zweef" aria-label="Contact"><span class="boa" role="group" aria-label="Call or WhatsApp"><a href="tel:+31619711848" class="boa-bel" rel="nofollow"><span aria-hidden="true">&#128222;</span> Call<span class="boa-nr"> 06&nbsp;&ndash;&nbsp;19&nbsp;71&nbsp;18&nbsp;48</span></a><span class="boa-of" aria-hidden="true">or</span><a href="https://wa.me/31619711848" class="boa-app" rel="nofollow" aria-label="WhatsApp"><span aria-hidden="true">&#128172;</span> WhatsApp</a></span></aside>
 <!-- cfg:verberger --><script>(function(){var n=Date.now();[].forEach.call(document.querySelectorAll('[data-van],[data-tot]'),function(e){var v=e.getAttribute('data-van'),t=e.getAttribute('data-tot');e.hidden=!!(v&&n<Date.parse(v))||!!(t&&n>=Date.parse(t));});})();</script><!-- /cfg:verberger -->
 </body>

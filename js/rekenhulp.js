@@ -63,7 +63,10 @@
   function bedrag(box, naam) {
     var el = veld(box, naam);
     var v = el ? parseFloat(String(el.value).replace(',', '.')) : NaN;
-    return isNaN(v) || v < 0 ? 0 : v;
+    if (isNaN(v) || v < 0) return 0;
+    // Houd het veld aan zijn max (bijvoorbeeld 12 kinderen), anders geeft een tikfout een absurde uitkomst.
+    var max = el && el.max !== '' ? parseFloat(el.max) : NaN;
+    return !isNaN(max) && v > max ? max : v;
   }
   function keuze(box, naam) {
     var el = veld(box, naam);
