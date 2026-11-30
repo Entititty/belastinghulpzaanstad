@@ -21,14 +21,11 @@ Dezelfde regel als op functioneelbeheer247.nl, bij de andere `add_header`-regels
 add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
 ```
 
-## 3. /index.html naar / (Low)
+## 3. /index.html en /review/ naar het juiste adres — TOEGEPAST in de config (30-11-2026)
 
-`https://belastinghulpzaanstad.nl/index.html` geeft nu een 200 (de canonical wijst wel naar `/`).
-functioneelbeheer247.nl geeft hier een 301:
-
-```nginx
-location = /index.html { return 301 https://belastinghulpzaanstad.nl/; }
-```
+Staat nu in `nginx-belastinghulpzaanstad.conf` (lokaal getest met `nginx -t` en alle 134 pagina's).
+Actief na `sudo bash server-setup/nginx-bijwerken.sh`. `/index.html` gaat via een `if` op `$request_uri`,
+niet als location, anders stuurt nginx ook `/` door (lus via `index index.html`).
 
 ## 4. Content-Security-Policy (Low, eerst alleen rapporteren)
 

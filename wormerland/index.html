@@ -17,14 +17,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://belastinghulpzaanstad.nl/wormerland/">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:image" content="https://belastinghulpzaanstad.nl/og/og-default.png">
-<meta property="og:image:secure_url" content="https://belastinghulpzaanstad.nl/og/og-default.png">
+<meta property="og:image" content="https://belastinghulpzaanstad.nl/og/og-plaats-wormerland.png">
+<meta property="og:image:secure_url" content="https://belastinghulpzaanstad.nl/og/og-plaats-wormerland.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <!-- tpl: Belastinghulp Zaanstad: vaste prijs €{prijs:aangifte}, persoonlijke belastinghulp aan huis in Zaanstad -->
 <meta property="og:image:alt" content="Belastinghulp Zaanstad: vaste prijs €59, persoonlijke belastinghulp aan huis in Zaanstad">
-<meta name="twitter:image" content="https://belastinghulpzaanstad.nl/og/og-default.png">
+<meta name="twitter:image" content="https://belastinghulpzaanstad.nl/og/og-plaats-wormerland.png">
 <!-- tpl: Belastingadviseur Wormerland | aangifte laten doen vanaf €{prijs:aangifte} -->
 <meta name="twitter:title" content="Belastingadviseur Wormerland | aangifte laten doen vanaf €59">
 <!-- tpl: Belastingaangifte laten doen in Wormerland? Vaste prijs vanaf €{prijs:aangifte} incl. btw. Wij komen bij u thuis, ook ’s avonds en in het weekend. Bel of app. -->
@@ -338,6 +338,10 @@
     <div class="section-header"><div class="section-eyebrow">◆ Veelgestelde vragen</div><h2 class="section-title">Vragen over uw belastingzaken in Wormerland</h2></div>
     <div class="faq-grid">
       <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Ik kan mijn gemeentebelasting in Wormerland niet betalen. Wat nu?<span class="faq-arrow">+</span></button>
+        <div class="faq-answer"><p>Wormerland is een eigen gemeente, dus u vraagt geen kwijtschelding aan bij Zaanstad. De gemeente Wormerland laat dit regelen door Cocensus: volgens de gemeente neemt u daarvoor binnen 6 weken contact op met Cocensus. Komt u niet in aanmerking voor kwijtschelding, dan kunt u een betalingsregeling vragen. Tegen de beslissing kunt u binnen 10 dagen in beroep. Bron: <a href="https://wormerland.nl/node/224" target="_blank" rel="noopener">gemeente Wormerland, kwijtschelding belastingen en heffingen</a>.</p></div>
+      </div>
+      <div class="faq-item">
         <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Kan ik nu nog voorlopige teruggave aanvragen?<span class="faq-arrow">+</span></button>
         <div class="faq-answer"><p>Ja, u kunt het hele jaar door een voorlopige teruggave aanvragen. Het hele jaar door. Bij een Wormerland-woning van €340.000 ontvangt u circa €339 tot €357 per maand belastingvoordeel op uw rekening, afhankelijk van uw inkomen. Wij regelen het binnen 1 week voor u.</p></div>
       </div>
@@ -469,6 +473,14 @@ document.querySelectorAll('.audience-card,.tarief-card,.step,.faq-item').forEach
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ik kan mijn gemeentebelasting in Wormerland niet betalen. Wat nu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wormerland is een eigen gemeente, dus u vraagt geen kwijtschelding aan bij Zaanstad. De gemeente Wormerland laat dit regelen door Cocensus: volgens de gemeente neemt u daarvoor binnen 6 weken contact op met Cocensus. Komt u niet in aanmerking voor kwijtschelding, dan kunt u een betalingsregeling vragen. Tegen de beslissing kunt u binnen 10 dagen in beroep. Bron: gemeente Wormerland, kwijtschelding belastingen en heffingen."
+      }
+    },
     {
       "@type": "Question",
       "name": "Kan ik nu nog voorlopige teruggave aanvragen?",

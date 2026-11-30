@@ -17,14 +17,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://belastinghulpzaanstad.nl/zaandijk/">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:image" content="https://belastinghulpzaanstad.nl/og/og-default.png">
-<meta property="og:image:secure_url" content="https://belastinghulpzaanstad.nl/og/og-default.png">
+<meta property="og:image" content="https://belastinghulpzaanstad.nl/og/og-plaats-zaandijk.png">
+<meta property="og:image:secure_url" content="https://belastinghulpzaanstad.nl/og/og-plaats-zaandijk.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <!-- tpl: Belastinghulp Zaanstad: vaste prijs €{prijs:aangifte}, persoonlijke belastinghulp aan huis in Zaanstad -->
 <meta property="og:image:alt" content="Belastinghulp Zaanstad: vaste prijs €59, persoonlijke belastinghulp aan huis in Zaanstad">
-<meta name="twitter:image" content="https://belastinghulpzaanstad.nl/og/og-default.png">
+<meta name="twitter:image" content="https://belastinghulpzaanstad.nl/og/og-plaats-zaandijk.png">
 <!-- tpl: Belastingadviseur Zaandijk | aangifte laten doen vanaf €{prijs:aangifte} -->
 <meta name="twitter:title" content="Belastingadviseur Zaandijk | aangifte laten doen vanaf €59">
 <!-- tpl: Belastingaangifte laten doen in Zaandijk? Vaste prijs vanaf €{prijs:aangifte} incl. btw. Wij komen bij u thuis, ook ’s avonds en in het weekend. Bel of app. -->
@@ -344,6 +344,10 @@
      - WOZ-bezwaar 6 weken: blog/woz-bezwaar-zaanstad/ -->
     <div class="faq-grid">
       <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Waar vraag ik in Zaandijk kwijtschelding van gemeentebelasting aan?<span class="faq-arrow">+</span></button>
+        <div class="faq-answer"><p>Bij de gemeente Zaanstad, want Zaandijk hoort bij Zaanstad. In ons artikel over <a href="/blog/kwijtschelding-gemeentelijke-belasting/">kwijtschelding in Zaanstad</a> leest u wie er recht op heeft en hoe u het aanvraagt. Wat u aan OZB, afvalstoffenheffing en rioolheffing betaalt, staat bij <a href="/blog/gemeentelijke-belastingen-zaanstad/">gemeentelijke belastingen Zaanstad</a>.</p></div>
+      </div>
+      <div class="faq-item">
         <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Mijn huis in Zaandijk is een rijksmonument. Kan ik het onderhoud aftrekken?<span class="faq-arrow">+</span></button>
         <div class="faq-answer"><p>Nee, sinds 2019 niet meer. In de plaats daarvan kwam een subsidie: de instandhoudingssubsidie voor woonhuisrijksmonumenten. Die vraagt u aan bij de Rijksdienst voor het Cultureel Erfgoed, niet bij de Belastingdienst.</p></div>
       </div>
@@ -476,6 +480,14 @@ document.querySelectorAll('.audience-card,.tarief-card,.step,.faq-item').forEach
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Waar vraag ik in Zaandijk kwijtschelding van gemeentebelasting aan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bij de gemeente Zaanstad, want Zaandijk hoort bij Zaanstad. In ons artikel over kwijtschelding in Zaanstad leest u wie er recht op heeft en hoe u het aanvraagt. Wat u aan OZB, afvalstoffenheffing en rioolheffing betaalt, staat bij gemeentelijke belastingen Zaanstad."
+      }
+    },
     {
       "@type": "Question",
       "name": "Mijn huis in Zaandijk is een rijksmonument. Kan ik het onderhoud aftrekken?",

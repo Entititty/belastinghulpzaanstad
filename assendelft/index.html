@@ -17,14 +17,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://belastinghulpzaanstad.nl/assendelft/">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:image" content="https://belastinghulpzaanstad.nl/og/og-default.png">
-<meta property="og:image:secure_url" content="https://belastinghulpzaanstad.nl/og/og-default.png">
+<meta property="og:image" content="https://belastinghulpzaanstad.nl/og/og-plaats-assendelft.png">
+<meta property="og:image:secure_url" content="https://belastinghulpzaanstad.nl/og/og-plaats-assendelft.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <!-- tpl: Belastinghulp Zaanstad: vaste prijs €{prijs:aangifte}, persoonlijke belastinghulp aan huis in Zaanstad -->
 <meta property="og:image:alt" content="Belastinghulp Zaanstad: vaste prijs €59, persoonlijke belastinghulp aan huis in Zaanstad">
-<meta name="twitter:image" content="https://belastinghulpzaanstad.nl/og/og-default.png">
+<meta name="twitter:image" content="https://belastinghulpzaanstad.nl/og/og-plaats-assendelft.png">
 <!-- tpl: Belastingadviseur Assendelft | aangifte laten doen vanaf €{prijs:aangifte} -->
 <meta name="twitter:title" content="Belastingadviseur Assendelft | aangifte laten doen vanaf €59">
 <!-- tpl: Belastingaangifte laten doen in Assendelft? Vaste prijs vanaf €{prijs:aangifte} incl. btw. Wij komen bij u thuis, ook ’s avonds en in het weekend. Bel of app. -->
@@ -349,6 +349,10 @@
      - WOZ-bezwaar 6 weken: blog/woz-bezwaar-zaanstad/ -->
     <div class="faq-grid">
       <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Waar vraag ik in Assendelft kwijtschelding van gemeentebelasting aan?<span class="faq-arrow">+</span></button>
+        <div class="faq-answer"><p>Bij de gemeente Zaanstad, want Assendelft hoort bij Zaanstad. In ons artikel over <a href="/blog/kwijtschelding-gemeentelijke-belasting/">kwijtschelding in Zaanstad</a> leest u wie er recht op heeft en hoe u het aanvraagt. Wat u aan OZB, afvalstoffenheffing en rioolheffing betaalt, staat bij <a href="/blog/gemeentelijke-belastingen-zaanstad/">gemeentelijke belastingen Zaanstad</a>.</p></div>
+      </div>
+      <div class="faq-item">
         <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Ik heb een nieuwbouwwoning in Saendelft gekocht. Wat moet ik regelen?<span class="faq-arrow">+</span></button>
         <div class="faq-answer"><p>Vraag een <a href="/diensten/voorlopige-teruggave/">voorlopige teruggave</a> aan. Dan krijgt u uw hypotheekrenteaftrek elke maand, en niet pas na uw aangifte. In het jaar van aankoop zijn ook kosten van uw hypotheek aftrekbaar, zoals het hypotheekadvies en de notariskosten voor de hypotheekakte. Wij zetten het voor u op een rij.</p></div>
       </div>
@@ -481,6 +485,14 @@ document.querySelectorAll('.audience-card,.tarief-card,.step,.faq-item').forEach
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Waar vraag ik in Assendelft kwijtschelding van gemeentebelasting aan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bij de gemeente Zaanstad, want Assendelft hoort bij Zaanstad. In ons artikel over kwijtschelding in Zaanstad leest u wie er recht op heeft en hoe u het aanvraagt. Wat u aan OZB, afvalstoffenheffing en rioolheffing betaalt, staat bij gemeentelijke belastingen Zaanstad."
+      }
+    },
     {
       "@type": "Question",
       "name": "Ik heb een nieuwbouwwoning in Saendelft gekocht. Wat moet ik regelen?",

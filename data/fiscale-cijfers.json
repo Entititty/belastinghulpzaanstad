@@ -1784,6 +1784,54 @@
       "context": [
         "rente"
       ]
+    },
+    "zorgtoeslag_2027_inkomensgrens_alleenstaand": {
+      "waarde": "€43.017",
+      "geverifieerd": true,
+      "bron": "Dienst Toeslagen: maximaal inkomen zorgtoeslag 2027, zonder toeslagpartner",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-30",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-inkomen-voor-zorgtoeslag"
+    },
+    "zorgtoeslag_2027_inkomensgrens_partners": {
+      "waarde": "€54.290",
+      "geverifieerd": true,
+      "bron": "Dienst Toeslagen: maximaal inkomen zorgtoeslag 2027, met toeslagpartner",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-30",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-inkomen-voor-zorgtoeslag"
+    },
+    "zorgtoeslag_2027_max_alleenstaand": {
+      "waarde": "€140",
+      "geverifieerd": true,
+      "bron": "Dienst Toeslagen: tabel zorgtoeslag per maand 2027, zonder toeslagpartner",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-30",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag"
+    },
+    "zorgtoeslag_2027_max_partners": {
+      "waarde": "€270",
+      "geverifieerd": true,
+      "bron": "Dienst Toeslagen: tabel zorgtoeslag per maand 2027, met toeslagpartner",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-30",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag"
+    },
+    "toeslagen_2027_vermogensgrens_alleenstaand": {
+      "waarde": "€119.122",
+      "geverifieerd": true,
+      "bron": "Dienst Toeslagen: vermogensgrens 2027 zorgtoeslag en kindgebonden budget, zonder toeslagpartner",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-30",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/berichten/nieuws/toeslagen/lagere-vermogensgrenzen-zorgtoeslag-kindgebonden-budget-vanaf-1-januari-2027"
+    },
+    "toeslagen_2027_vermogensgrens_partners": {
+      "waarde": "€158.748",
+      "geverifieerd": true,
+      "bron": "Dienst Toeslagen: vermogensgrens 2027 zorgtoeslag en kindgebonden budget, met toeslagpartner",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-11-30",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/berichten/nieuws/toeslagen/lagere-vermogensgrenzen-zorgtoeslag-kindgebonden-budget-vanaf-1-januari-2027"
     }
   }
 }
