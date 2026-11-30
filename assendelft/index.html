@@ -349,6 +349,10 @@
      - WOZ-bezwaar 6 weken: blog/woz-bezwaar-zaanstad/ -->
     <div class="faq-grid">
       <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Waar vraag ik in Assendelft kwijtschelding van gemeentebelasting aan?<span class="faq-arrow">+</span></button>
+        <div class="faq-answer"><p>Bij de gemeente Zaanstad, want Assendelft hoort bij Zaanstad. In ons artikel over <a href="/blog/kwijtschelding-gemeentelijke-belasting/">kwijtschelding in Zaanstad</a> leest u wie er recht op heeft en hoe u het aanvraagt. Wat u aan OZB, afvalstoffenheffing en rioolheffing betaalt, staat bij <a href="/blog/gemeentelijke-belastingen-zaanstad/">gemeentelijke belastingen Zaanstad</a>.</p></div>
+      </div>
+      <div class="faq-item">
         <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Ik heb een nieuwbouwwoning in Saendelft gekocht. Wat moet ik regelen?<span class="faq-arrow">+</span></button>
         <div class="faq-answer"><p>Vraag een <a href="/diensten/voorlopige-teruggave/">voorlopige teruggave</a> aan. Dan krijgt u uw hypotheekrenteaftrek elke maand, en niet pas na uw aangifte. In het jaar van aankoop zijn ook kosten van uw hypotheek aftrekbaar, zoals het hypotheekadvies en de notariskosten voor de hypotheekakte. Wij zetten het voor u op een rij.</p></div>
       </div>
@@ -481,6 +485,14 @@ document.querySelectorAll('.audience-card,.tarief-card,.step,.faq-item').forEach
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Waar vraag ik in Assendelft kwijtschelding van gemeentebelasting aan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bij de gemeente Zaanstad, want Assendelft hoort bij Zaanstad. In ons artikel over kwijtschelding in Zaanstad leest u wie er recht op heeft en hoe u het aanvraagt. Wat u aan OZB, afvalstoffenheffing en rioolheffing betaalt, staat bij gemeentelijke belastingen Zaanstad."
+      }
+    },
     {
       "@type": "Question",
       "name": "Ik heb een nieuwbouwwoning in Saendelft gekocht. Wat moet ik regelen?",

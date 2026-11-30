@@ -338,6 +338,10 @@
     <div class="section-header"><div class="section-eyebrow">◆ Veelgestelde vragen</div><h2 class="section-title">Vragen over uw belastingzaken in Oostzaan</h2></div>
     <div class="faq-grid">
       <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Ik kan mijn gemeentebelasting in Oostzaan niet betalen. Wat nu?<span class="faq-arrow">+</span></button>
+        <div class="faq-answer"><p>Oostzaan is een eigen gemeente, dus u vraagt geen kwijtschelding aan bij Zaanstad. De gemeente Oostzaan laat dit regelen door Cocensus: volgens de gemeente neemt u daarvoor binnen 6 weken contact op met Cocensus. Komt u niet in aanmerking voor kwijtschelding, dan kunt u een betalingsregeling vragen. Tegen de beslissing kunt u binnen 10 dagen in beroep. Bron: <a href="https://oostzaan.nl/node/318" target="_blank" rel="noopener">gemeente Oostzaan, kwijtschelding belastingen en heffingen</a>.</p></div>
+      </div>
+      <div class="faq-item">
         <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Kan ik het hele jaar door een voorlopige teruggave aanvragen?<span class="faq-arrow">+</span></button>
         <div class="faq-answer"><p>Jazeker. Een voorlopige teruggave kunt u het hele jaar door aanvragen en aanpassen. Heeft u een koopwoning in Oostzaan? Dan ontvangt u bij een woning van €375.000 circa €374 tot €393 per maand, afhankelijk van uw inkomen, ook als u pas later in het jaar start.</p></div>
       </div>
@@ -469,6 +473,14 @@ document.querySelectorAll('.audience-card,.tarief-card,.step,.faq-item').forEach
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ik kan mijn gemeentebelasting in Oostzaan niet betalen. Wat nu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oostzaan is een eigen gemeente, dus u vraagt geen kwijtschelding aan bij Zaanstad. De gemeente Oostzaan laat dit regelen door Cocensus: volgens de gemeente neemt u daarvoor binnen 6 weken contact op met Cocensus. Komt u niet in aanmerking voor kwijtschelding, dan kunt u een betalingsregeling vragen. Tegen de beslissing kunt u binnen 10 dagen in beroep. Bron: gemeente Oostzaan, kwijtschelding belastingen en heffingen."
+      }
+    },
     {
       "@type": "Question",
       "name": "Kan ik het hele jaar door een voorlopige teruggave aanvragen?",

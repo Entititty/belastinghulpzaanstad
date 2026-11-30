@@ -344,6 +344,10 @@
      - WOZ-bezwaar 6 weken: blog/woz-bezwaar-zaanstad/ -->
     <div class="faq-grid">
       <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Waar vraag ik in Zaandijk kwijtschelding van gemeentebelasting aan?<span class="faq-arrow">+</span></button>
+        <div class="faq-answer"><p>Bij de gemeente Zaanstad, want Zaandijk hoort bij Zaanstad. In ons artikel over <a href="/blog/kwijtschelding-gemeentelijke-belasting/">kwijtschelding in Zaanstad</a> leest u wie er recht op heeft en hoe u het aanvraagt. Wat u aan OZB, afvalstoffenheffing en rioolheffing betaalt, staat bij <a href="/blog/gemeentelijke-belastingen-zaanstad/">gemeentelijke belastingen Zaanstad</a>.</p></div>
+      </div>
+      <div class="faq-item">
         <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Mijn huis in Zaandijk is een rijksmonument. Kan ik het onderhoud aftrekken?<span class="faq-arrow">+</span></button>
         <div class="faq-answer"><p>Nee, sinds 2019 niet meer. In de plaats daarvan kwam een subsidie: de instandhoudingssubsidie voor woonhuisrijksmonumenten. Die vraagt u aan bij de Rijksdienst voor het Cultureel Erfgoed, niet bij de Belastingdienst.</p></div>
       </div>
@@ -476,6 +480,14 @@ document.querySelectorAll('.audience-card,.tarief-card,.step,.faq-item').forEach
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Waar vraag ik in Zaandijk kwijtschelding van gemeentebelasting aan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bij de gemeente Zaanstad, want Zaandijk hoort bij Zaanstad. In ons artikel over kwijtschelding in Zaanstad leest u wie er recht op heeft en hoe u het aanvraagt. Wat u aan OZB, afvalstoffenheffing en rioolheffing betaalt, staat bij gemeentelijke belastingen Zaanstad."
+      }
+    },
     {
       "@type": "Question",
       "name": "Mijn huis in Zaandijk is een rijksmonument. Kan ik het onderhoud aftrekken?",

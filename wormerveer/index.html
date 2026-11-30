@@ -338,6 +338,10 @@
     <div class="section-header"><div class="section-eyebrow">◆ Veelgestelde vragen</div><h2 class="section-title">Vragen over uw belastingzaken in Wormerveer</h2></div>
     <div class="faq-grid">
       <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Waar vraag ik in Wormerveer kwijtschelding van gemeentebelasting aan?<span class="faq-arrow">+</span></button>
+        <div class="faq-answer"><p>Bij de gemeente Zaanstad, want Wormerveer hoort bij Zaanstad. In ons artikel over <a href="/blog/kwijtschelding-gemeentelijke-belasting/">kwijtschelding in Zaanstad</a> leest u wie er recht op heeft en hoe u het aanvraagt. Wat u aan OZB, afvalstoffenheffing en rioolheffing betaalt, staat bij <a href="/blog/gemeentelijke-belastingen-zaanstad/">gemeentelijke belastingen Zaanstad</a>.</p></div>
+      </div>
+      <div class="faq-item">
         <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">Kan ik het hele jaar door belastingvoordeel terugkrijgen?<span class="faq-arrow">+</span></button>
         <div class="faq-answer"><p>Jazeker. Een voorlopige teruggave kunt u het hele jaar door aanvragen of wijzigen. Ook correcties op eerdere aangiften (tot 5 jaar terug) en de opgaaf van uw werkelijk rendement in box 3 zijn niet gebonden aan de aangiftetermijn van 1 mei. Wij kijken vrijblijvend met u mee wat er in uw situatie nog mogelijk is.</p></div>
       </div>
@@ -469,6 +473,14 @@ document.querySelectorAll('.audience-card,.tarief-card,.step,.faq-item').forEach
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Waar vraag ik in Wormerveer kwijtschelding van gemeentebelasting aan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bij de gemeente Zaanstad, want Wormerveer hoort bij Zaanstad. In ons artikel over kwijtschelding in Zaanstad leest u wie er recht op heeft en hoe u het aanvraagt. Wat u aan OZB, afvalstoffenheffing en rioolheffing betaalt, staat bij gemeentelijke belastingen Zaanstad."
+      }
+    },
     {
       "@type": "Question",
       "name": "Kan ik het hele jaar door belastingvoordeel terugkrijgen?",
