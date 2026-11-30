@@ -212,3 +212,11 @@ sitebreed doorgevoerd (NL + EN). Gebruik ze als ijkpunt bij de volgende jaarupda
 - **data/plaatsen.json** — inwoners (2026), gemiddelde WOZ-waarde (2025) en % koop/huur per kern (bron CBS/AlleCijfers.nl); gelijk aan de statistiekblokken op de NL- en EN-plaatspagina's.
 - **scripts/check-fiscale-cijfers.js** — `node scripts/check-fiscale-cijfers.js`; faalt (exit 1) als een verouderde waarde weer in de HTML staat. Draai vóór elke push `node scripts/bouw.js`; dat draait dit script mee.
 - Let op: de site is statische HTML zonder build, dus cijfers worden NIET automatisch uit de JSON gegenereerd. Wijzig je een cijfer: pas het aan in de JSON én in de HTML, en zet de oude waarde in 'verouderd'.
+
+## 8. Deelafbeeldingen met een jaartal (og/) — HANDMATIG, januari 2027
+
+Sinds 30-11-2026 hebben 45 pagina's een eigen deelafbeelding in `og/`. Op een paar staat een jaar:
+`og-rekentool-*.png` en `og-rekentools.png` ("Gratis rekentool 2026", "officiële 2026-cijfers"),
+`og-zorgtoeslag.png` ("2026 en 2027"), `og-huurtoeslag.png` ("2026"), `og-gemeentelijke-belastingen.png` ("Tarieven 2026").
+- **Actie — 2027-01**, als de rekentools op 2027 staan: de afbeeldingen opnieuw maken met het nieuwe jaar.
+  Het script en de teksten staan in de sessie-scratch (`og-bhz.js`, `og-specs.json`); vraag Claude ze opnieuw te draaien.
