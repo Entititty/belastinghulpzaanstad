@@ -219,4 +219,4 @@ Sinds 30-11-2026 hebben 45 pagina's een eigen deelafbeelding in `og/`. Op een pa
 `og-rekentool-*.png` en `og-rekentools.png` ("Gratis rekentool 2026", "officiële 2026-cijfers"),
 `og-zorgtoeslag.png` ("2026 en 2027"), `og-huurtoeslag.png` ("2026"), `og-gemeentelijke-belastingen.png` ("Tarieven 2026").
 - **Actie — 2027-01**, als de rekentools op 2027 staan: de afbeeldingen opnieuw maken met het nieuwe jaar.
-  Het script en de teksten staan in de sessie-scratch (`og-bhz.js`, `og-specs.json`); vraag Claude ze opnieuw te draaien.
+  Script en teksten: `scripts/og/og-maken.js` en `scripts/og/og-specs.json` (Playwright nodig, buiten de repo).

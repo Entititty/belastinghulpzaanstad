@@ -1,0 +1,482 @@
+[
+ {
+  "bestand": "og-senioren.png",
+  "eyebrow": "Belastingaangifte voor senioren",
+  "titel": "Aangifte met AOW,",
+  "accent": "bij u thuis",
+  "sub": "Wij letten op ouderenkorting, zorgkosten en toeslagen.",
+  "pills": [
+   "Aan huis in Zaanstad",
+   "Vaste prijs",
+   "Ouderenkorting gecontroleerd"
+  ],
+  "badge": null,
+  "klein": false,
+  "alt": "Belastingaangifte voor senioren, bij u thuis in Zaanstad"
+ },
+ {
+  "bestand": "og-eerste-baan.png",
+  "eyebrow": "Eerste baan, eerste aangifte",
+  "titel": "Eerste aangifte:",
+  "accent": "geld terug",
+  "sub": "Te veel loonheffing betaald? Die krijgt u vaak terug.",
+  "pills": [
+   "Via WhatsApp of beeldbellen",
+   "Vaste prijs",
+   "Wij rekenen het na"
+  ],
+  "badge": null,
+  "klein": false,
+  "alt": "Eerste baan: te veel loonheffing terugkrijgen met uw eerste aangifte"
+ },
+ {
+  "bestand": "og-aangifte-na-overlijden.png",
+  "eyebrow": "Aangifte na overlijden",
+  "titel": "Aangifte voor wie",
+  "accent": "is overleden",
+  "sub": "Wij doen de F-aangifte, rustig bij u thuis. U weet vooraf wat het kost.",
+  "pills": [
+   "Aan huis",
+   "Vaste prijs",
+   "Persoonlijk"
+  ],
+  "badge": null,
+  "klein": false,
+  "alt": "Aangifte na overlijden (F-aangifte), bij u thuis in Zaanstad"
+ },
+ {
+  "bestand": "og-tarieven.png",
+  "eyebrow": "Tarieven",
+  "titel": "Vaste prijzen,",
+  "accent": "vooraf bekend",
+  "sub": "Geen uurtarief en geen verrassingen achteraf. U weet vooraf wat u betaalt.",
+  "pills": [
+   "Geen uurtarief",
+   "Geen verrassingen",
+   "Aan huis in Zaanstad"
+  ],
+  "badge": null,
+  "klein": false,
+  "alt": "Tarieven van Belastinghulp Zaanstad: vaste prijzen, vooraf bekend"
+ },
+ {
+  "bestand": "og-rekentool-zorgtoeslag.png",
+  "eyebrow": "Gratis rekentool 2026",
+  "titel": "Zorgtoeslag",
+  "accent": "berekenen",
+  "sub": "Bereken zorgtoeslag in 1 minuut, met de officiële cijfers van 2026.",
+  "pills": [
+   "Officiële 2026-cijfers",
+   "Direct resultaat",
+   "Geen account"
+  ],
+  "badge": "gratis",
+  "klein": false,
+  "alt": "Zorgtoeslag berekenen: gratis rekentool 2026"
+ },
+ {
+  "bestand": "og-rekentool-kindgebonden-budget.png",
+  "eyebrow": "Gratis rekentool 2026",
+  "titel": "Kindgebonden budget",
+  "accent": "berekenen",
+  "sub": "Bereken kindgebonden budget in 1 minuut, met de officiële cijfers van 2026.",
+  "pills": [
+   "Officiële 2026-cijfers",
+   "Direct resultaat",
+   "Geen account"
+  ],
+  "badge": "gratis",
+  "klein": false,
+  "alt": "Kindgebonden budget berekenen: gratis rekentool 2026"
+ },
+ {
+  "bestand": "og-rekentool-kinderopvangtoeslag.png",
+  "eyebrow": "Gratis rekentool 2026",
+  "titel": "Kinderopvangtoeslag",
+  "accent": "berekenen",
+  "sub": "Bereken kinderopvangtoeslag in 1 minuut, met de officiële cijfers van 2026.",
+  "pills": [
+   "Officiële 2026-cijfers",
+   "Direct resultaat",
+   "Geen account"
+  ],
+  "badge": "gratis",
+  "klein": false,
+  "alt": "Kinderopvangtoeslag berekenen: gratis rekentool 2026"
+ },
+ {
+  "bestand": "og-rekentool-box-3.png",
+  "eyebrow": "Gratis rekentool 2026",
+  "titel": "Box 3-belasting",
+  "accent": "berekenen",
+  "sub": "Bereken uw box 3-belasting in 1 minuut, met de officiële cijfers van 2026.",
+  "pills": [
+   "Officiële 2026-cijfers",
+   "Direct resultaat",
+   "Geen account"
+  ],
+  "badge": "gratis",
+  "klein": false,
+  "alt": "Box 3-belasting berekenen: gratis rekentool 2026"
+ },
+ {
+  "bestand": "og-rekentool-aow-pensioen.png",
+  "eyebrow": "Gratis rekentool 2026",
+  "titel": "Belasting op AOW",
+  "accent": "berekenen",
+  "sub": "Bereken belasting op AOW en pensioen in 1 minuut, met de officiële cijfers van 2026.",
+  "pills": [
+   "Officiële 2026-cijfers",
+   "Direct resultaat",
+   "Geen account"
+  ],
+  "badge": "gratis",
+  "klein": false,
+  "alt": "Belasting op AOW berekenen: gratis rekentool 2026"
+ },
+ {
+  "bestand": "og-rekentool-belastingteruggave.png",
+  "eyebrow": "Gratis rekentool 2026",
+  "titel": "Belastingteruggave",
+  "accent": "berekenen",
+  "sub": "Bereken uw belastingteruggave in 1 minuut, met de officiële cijfers van 2026.",
+  "pills": [
+   "Officiële 2026-cijfers",
+   "Direct resultaat",
+   "Geen account"
+  ],
+  "badge": "gratis",
+  "klein": false,
+  "alt": "Belastingteruggave berekenen: gratis rekentool 2026"
+ },
+ {
+  "bestand": "og-rekentool-voorlopige-teruggave.png",
+  "eyebrow": "Gratis rekentool 2026",
+  "titel": "Voorlopige teruggave",
+  "accent": "berekenen",
+  "sub": "Bereken uw voorlopige teruggave in 1 minuut, met de officiële cijfers van 2026.",
+  "pills": [
+   "Officiële 2026-cijfers",
+   "Direct resultaat",
+   "Geen account"
+  ],
+  "badge": "gratis",
+  "klein": false,
+  "alt": "Voorlopige teruggave berekenen: gratis rekentool 2026"
+ },
+ {
+  "bestand": "og-rekentool-zorgkosten.png",
+  "eyebrow": "Gratis rekentool 2026",
+  "titel": "Zorgkostenaftrek",
+  "accent": "berekenen",
+  "sub": "Bereken uw zorgkostenaftrek in 1 minuut, met de officiële cijfers van 2026.",
+  "pills": [
+   "Officiële 2026-cijfers",
+   "Direct resultaat",
+   "Geen account"
+  ],
+  "badge": "gratis",
+  "klein": false,
+  "alt": "Zorgkostenaftrek berekenen: gratis rekentool 2026"
+ },
+ {
+  "bestand": "og-rekentool-erfbelasting.png",
+  "eyebrow": "Gratis rekentool 2026",
+  "titel": "Erfbelasting",
+  "accent": "berekenen",
+  "sub": "Bereken erfbelasting in 1 minuut, met de officiële cijfers van 2026.",
+  "pills": [
+   "Officiële 2026-cijfers",
+   "Direct resultaat",
+   "Geen account"
+  ],
+  "badge": "gratis",
+  "klein": false,
+  "alt": "Erfbelasting berekenen: gratis rekentool 2026"
+ },
+ {
+  "bestand": "og-rekentool-schenkbelasting.png",
+  "eyebrow": "Gratis rekentool 2026",
+  "titel": "Schenkbelasting",
+  "accent": "berekenen",
+  "sub": "Bereken schenkbelasting in 1 minuut, met de officiële cijfers van 2026.",
+  "pills": [
+   "Officiële 2026-cijfers",
+   "Direct resultaat",
+   "Geen account"
+  ],
+  "badge": "gratis",
+  "klein": false,
+  "alt": "Schenkbelasting berekenen: gratis rekentool 2026"
+ },
+ {
+  "bestand": "og-rekentool-giftenaftrek.png",
+  "eyebrow": "Gratis rekentool 2026",
+  "titel": "Giftenaftrek",
+  "accent": "berekenen",
+  "sub": "Bereken uw giftenaftrek in 1 minuut, met de officiële cijfers van 2026.",
+  "pills": [
+   "Officiële 2026-cijfers",
+   "Direct resultaat",
+   "Geen account"
+  ],
+  "badge": "gratis",
+  "klein": false,
+  "alt": "Giftenaftrek berekenen: gratis rekentool 2026"
+ },
+ {
+  "bestand": "og-rekentool-ouderenkorting.png",
+  "eyebrow": "Gratis rekentool 2026",
+  "titel": "Ouderenkorting",
+  "accent": "berekenen",
+  "sub": "Bereken uw ouderenkorting in 1 minuut, met de officiële cijfers van 2026.",
+  "pills": [
+   "Officiële 2026-cijfers",
+   "Direct resultaat",
+   "Geen account"
+  ],
+  "badge": "gratis",
+  "klein": false,
+  "alt": "Ouderenkorting berekenen: gratis rekentool 2026"
+ },
+ {
+  "bestand": "og-rekentools.png",
+  "eyebrow": "Gratis rekentools 2026",
+  "titel": "Belasting en toeslagen",
+  "accent": "berekenen",
+  "sub": "Zorgtoeslag, huurtoeslag, box 3, AOW en meer, met de officiële cijfers.",
+  "pills": [
+   "Officiële 2026-cijfers",
+   "Direct resultaat",
+   "Geen account"
+  ],
+  "badge": "gratis",
+  "klein": false,
+  "alt": "Gratis rekentools voor belasting en toeslagen 2026"
+ },
+ {
+  "bestand": "og-zorgtoeslag.png",
+  "eyebrow": "Zorgtoeslag 2026 en 2027",
+  "titel": "Zorgtoeslag:",
+  "accent": "grenzen en bedragen",
+  "sub": "Inkomensgrens, vermogensgrens en wat u krijgt, met de officiële cijfers.",
+  "pills": [
+   "Officiële cijfers",
+   "2027 al bekend",
+   "Gratis rekentool"
+  ],
+  "badge": null,
+  "klein": false,
+  "alt": "Zorgtoeslag: inkomensgrens, vermogensgrens en bedragen 2026 en 2027"
+ },
+ {
+  "bestand": "og-kindgebonden-budget.png",
+  "eyebrow": "Toeslagen voor ouders",
+  "titel": "Kindgebonden budget:",
+  "accent": "wat krijgt u?",
+  "sub": "Hoeveel u krijgt, de vermogensgrens en wat alleenstaande ouders extra krijgen.",
+  "pills": [
+   "Officiële cijfers",
+   "Gratis rekentool",
+   "Aan huis in Zaanstad"
+  ],
+  "badge": null,
+  "klein": false,
+  "alt": "Kindgebonden budget: bedragen, vermogensgrens en de alleenstaande-ouderkop"
+ },
+ {
+  "bestand": "og-aow.png",
+  "eyebrow": "AOW en pensioen",
+  "titel": "AOW en belasting:",
+  "accent": "wat blijft er over?",
+  "sub": "Bedragen, betaaldata, ouderenkorting en uw aangifte met AOW en pensioen.",
+  "pills": [
+   "Officiële cijfers",
+   "Betaaldata 2027",
+   "Hulp aan huis"
+  ],
+  "badge": null,
+  "klein": false,
+  "alt": "AOW en belasting: bedragen, betaaldata en ouderenkorting"
+ },
+ {
+  "bestand": "og-deadline.png",
+  "eyebrow": "Belastingaangifte",
+  "titel": "Deadline, uitstel",
+  "accent": "en te laat",
+  "sub": "Tot wanneer kunt u aangifte doen, hoe vraagt u uitstel aan en wat als u te laat bent?",
+  "pills": [
+   "Alle data op een rij",
+   "Uitstel aanvragen",
+   "Hulp als het te laat is"
+  ],
+  "badge": null,
+  "klein": false,
+  "alt": "Belastingaangifte: deadline, uitstel en te laat"
+ },
+ {
+  "bestand": "og-gemeentelijke-belastingen.png",
+  "eyebrow": "Zaanstad",
+  "titel": "Gemeentelijke belastingen",
+  "accent": "Zaanstad",
+  "sub": "OZB, afvalstoffenheffing, rioolheffing, WOZ-bezwaar en kwijtschelding.",
+  "pills": [
+   "Tarieven 2026",
+   "WOZ-bezwaar",
+   "Kwijtschelding"
+  ],
+  "badge": null,
+  "klein": true,
+  "alt": "Gemeentelijke belastingen in Zaanstad: OZB, afval, riool, WOZ en kwijtschelding"
+ },
+ {
+  "bestand": "og-huurtoeslag.png",
+  "eyebrow": "Huurtoeslag 2026",
+  "titel": "Huurtoeslag:",
+  "accent": "aanvragen en grens",
+  "sub": "Wie heeft recht, hoeveel krijgt u en hoe vraagt u het aan?",
+  "pills": [
+   "Officiële cijfers",
+   "Gratis rekentool",
+   "Hulp bij aanvragen"
+  ],
+  "badge": null,
+  "klein": false,
+  "alt": "Huurtoeslag 2026: aanvragen, grens en bedragen"
+ },
+ {
+  "bestand": "og-plaats-zaandam.png",
+  "eyebrow": "Belastinghulp aan huis",
+  "titel": "Belastinghulp in",
+  "accent": "Zaandam",
+  "sub": "Aangifte, voorlopige teruggave en toeslagen, persoonlijk bij u thuis.",
+  "pills": [
+   "Aan huis",
+   "Vaste prijzen",
+   "Zelfde dag reactie"
+  ],
+  "badge": null,
+  "klein": false,
+  "alt": "Belastinghulp aan huis in Zaandam"
+ },
+ {
+  "bestand": "og-plaats-zaandijk.png",
+  "eyebrow": "Belastinghulp aan huis",
+  "titel": "Belastinghulp in",
+  "accent": "Zaandijk",
+  "sub": "Aangifte, voorlopige teruggave en toeslagen, persoonlijk bij u thuis.",
+  "pills": [
+   "Aan huis",
+   "Vaste prijzen",
+   "Zelfde dag reactie"
+  ],
+  "badge": null,
+  "klein": false,
+  "alt": "Belastinghulp aan huis in Zaandijk"
+ },
+ {
+  "bestand": "og-plaats-krommenie.png",
+  "eyebrow": "Belastinghulp aan huis",
+  "titel": "Belastinghulp in",
+  "accent": "Krommenie",
+  "sub": "Aangifte, voorlopige teruggave en toeslagen, persoonlijk bij u thuis.",
+  "pills": [
+   "Aan huis",
+   "Vaste prijzen",
+   "Zelfde dag reactie"
+  ],
+  "badge": null,
+  "klein": false,
+  "alt": "Belastinghulp aan huis in Krommenie"
+ },
+ {
+  "bestand": "og-plaats-assendelft.png",
+  "eyebrow": "Belastinghulp aan huis",
+  "titel": "Belastinghulp in",
+  "accent": "Assendelft",
+  "sub": "Aangifte, voorlopige teruggave en toeslagen, persoonlijk bij u thuis.",
+  "pills": [
+   "Aan huis",
+   "Vaste prijzen",
+   "Zelfde dag reactie"
+  ],
+  "badge": null,
+  "klein": false,
+  "alt": "Belastinghulp aan huis in Assendelft"
+ },
+ {
+  "bestand": "og-plaats-wormerveer.png",
+  "eyebrow": "Belastinghulp aan huis",
+  "titel": "Belastinghulp in",
+  "accent": "Wormerveer",
+  "sub": "Aangifte, voorlopige teruggave en toeslagen, persoonlijk bij u thuis.",
+  "pills": [
+   "Aan huis",
+   "Vaste prijzen",
+   "Zelfde dag reactie"
+  ],
+  "badge": null,
+  "klein": false,
+  "alt": "Belastinghulp aan huis in Wormerveer"
+ },
+ {
+  "bestand": "og-plaats-koog-aan-de-zaan.png",
+  "eyebrow": "Belastinghulp aan huis",
+  "titel": "Belastinghulp in",
+  "accent": "Koog aan de Zaan",
+  "sub": "Aangifte, voorlopige teruggave en toeslagen, persoonlijk bij u thuis.",
+  "pills": [
+   "Aan huis",
+   "Vaste prijzen",
+   "Zelfde dag reactie"
+  ],
+  "badge": null,
+  "klein": true,
+  "alt": "Belastinghulp aan huis in Koog aan de Zaan"
+ },
+ {
+  "bestand": "og-plaats-oostzaan.png",
+  "eyebrow": "Belastinghulp aan huis",
+  "titel": "Belastinghulp in",
+  "accent": "Oostzaan",
+  "sub": "Aangifte, voorlopige teruggave en toeslagen, persoonlijk bij u thuis.",
+  "pills": [
+   "Aan huis",
+   "Vaste prijzen",
+   "Zelfde dag reactie"
+  ],
+  "badge": null,
+  "klein": false,
+  "alt": "Belastinghulp aan huis in Oostzaan"
+ },
+ {
+  "bestand": "og-plaats-westzaan.png",
+  "eyebrow": "Belastinghulp aan huis",
+  "titel": "Belastinghulp in",
+  "accent": "Westzaan",
+  "sub": "Aangifte, voorlopige teruggave en toeslagen, persoonlijk bij u thuis.",
+  "pills": [
+   "Aan huis",
+   "Vaste prijzen",
+   "Zelfde dag reactie"
+  ],
+  "badge": null,
+  "klein": false,
+  "alt": "Belastinghulp aan huis in Westzaan"
+ },
+ {
+  "bestand": "og-plaats-wormerland.png",
+  "eyebrow": "Belastinghulp aan huis",
+  "titel": "Belastinghulp in",
+  "accent": "Wormerland",
+  "sub": "Aangifte, voorlopige teruggave en toeslagen, persoonlijk bij u thuis.",
+  "pills": [
+   "Aan huis",
+   "Vaste prijzen",
+   "Zelfde dag reactie"
+  ],
+  "badge": null,
+  "klein": false,
+  "alt": "Belastinghulp aan huis in Wormerland"
+ }
+]
