@@ -18,8 +18,9 @@
  *   node scripts/bouw.js           schrijft (config-sync, blog-kaarten-sync, rekentabellen, minify-css, hash-css) en controleert
  *   node scripts/bouw.js --check   schrijft niets; faalt als de HTML afwijkt
  *
- * Exit 1 zodra een stap faalt. De sitemap (scripts/build-sitemap.js) hoort
- * hier niet bij: die leest de commitdatums en draait na het committen.
+ * Exit 1 zodra een stap faalt. De laatste stap bouwt de sitemap
+ * (scripts/build-sitemap.js); lastmod volgt de zichtbare tekst, dus dat kan
+ * vóór het committen. Met --check wordt de sitemap niet geschreven.
  */
 const { spawnSync } = require('child_process');
 const path = require('path');
@@ -37,6 +38,7 @@ const STAPPEN = [
   ['check-knoppen', []],
   ['check-formulieren', []],
   ['check-fiscale-cijfers', []],
+  ['check-titelprijzen', []],
   ['check-rekenvoorbeelden', []],
   ['check-rekenregels', []],
   ['check-jsonld', []],
@@ -45,6 +47,9 @@ const STAPPEN = [
   ['check-contrast', []],
   ['crawl-audit', []]
 ];
+/* De sitemap als laatste: lastmod volgt de zichtbare tekst (zie build-sitemap.js),
+   dus dit kan vóór het committen. */
+if (!CHECK) STAPPEN.push(['build-sitemap', []]);
 /* blog-kaarten-sync werkt het sjabloon van llms.txt bij; config-sync bouwt daar
    llms.txt uit. Bij schrijven daarom config-sync nog een keer erna. */
 if (!CHECK) STAPPEN.splice(2, 0, ['config-sync', []]);
@@ -67,5 +72,5 @@ if (placeholders.length) {
   console.log('\nWAARSCHUWING: ' + placeholders.length + ' open punt(en) in data/bedrijf.json:');
   placeholders.forEach((l) => console.log(l));
 }
-if (!CHECK && !mislukt.length) console.log('\nCommit de wijzigingen en draai daarna: node scripts/build-sitemap.js');
+if (!CHECK && !mislukt.length) console.log('\nKlaar. De sitemap is bijgewerkt; commit de wijzigingen.');
 process.exit(mislukt.length ? 1 : 0);
