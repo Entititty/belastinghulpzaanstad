@@ -32,7 +32,7 @@ stap() { echo; echo "=== $1"; }
 [ "$(id -u)" -eq 0 ] || { fout "Draai dit met sudo."; exit 1; }
 [ -f "$REPO_SITE" ] || { fout "$REPO_SITE ontbreekt."; exit 1; }
 if ! grep -qE '^\s*listen 443 ssl http2;' "$REPO_SITE"; then
-  fout "De repo op de server heeft de nieuwe config nog niet. Is de uitrol al langs geweest? (tail /tmp/belasting-deploy.log)"
+  fout "De repo op de server heeft de nieuwe config nog niet. Is de uitrol al langs geweest? (sudo tail /var/log/uitrol/belasting-deploy.log, of /tmp/belasting-deploy.log)"
   exit 1
 fi
 
@@ -66,8 +66,9 @@ if diff -q "$SITE" "$REPO_SITE" >/dev/null; then
   ok "het server-blok is al gelijk aan de repo"
 else
   echo "Verschil tussen het draaiende server-blok (<) en de repo (>)."
-  echo "Verwacht bij de uitrol van oktober 2026: http2 bij de twee listen-regels,"
-  echo "charset utf-8, de regels voor /.git/ en .md, en wat commentaar."
+  echo "Verwacht bij de uitrol van december 2026 (security-check): server_tokens off,"
+  echo "Permissions-Policy, Cross-Origin-Opener-Policy, Content-Security-Policy-Report-Only,"
+  echo "/seo-data/ dicht, een limiet op /t, en commentaar."
   echo "Ziet u gewijzigde ssl_-regels, antwoord dan n: dan heeft certbot iets"
   echo "verplaatst. Zie DEPLOY.md 2.4."
   echo
@@ -116,6 +117,15 @@ verwacht 404 /AUDIT.md "werkdocumenten dicht"
 verwacht 404 /scripts/bouw.js "scripts dicht"
 type=$(curl -s -o /dev/null -w "%{content_type}" "$URL/llms.txt" || true)
 if echo "$type" | grep -qi 'charset=utf-8'; then ok "llms.txt als UTF-8 ($type)"; else let_op "llms.txt zonder charset: $type"; fi
+verwacht 404 /seo-data/ "zoekdata dicht"
+# "monitor" in de user-agent: de botfilter houdt deze controle uit de telling
+tcode=$(code -X POST -A "nginx-bijwerken monitor" "$URL/t?e=controle&p=/")
+if [ "$tcode" = "204" ]; then ok "meetpunt /t antwoordt 204"; else let_op "/t geeft $tcode, verwacht 204"; fi
+koppen=$(curl -sI "$URL/" || true)
+if echo "$koppen" | grep -qi '^server: nginx/'; then let_op "de Server-kop noemt nog de nginx-versie (server_tokens)"; else ok "geen nginx-versie in de Server-kop"; fi
+for kop in Permissions-Policy Cross-Origin-Opener-Policy Content-Security-Policy-Report-Only; do
+  if echo "$koppen" | grep -qi "^$kop:"; then ok "$kop staat aan"; else let_op "$kop ontbreekt. Is het server-blok vervangen?"; fi
+done
 hsts=$(curl -sI "$URL/fonts/bhz-serif-2026-10.woff2" | grep -ci '^strict-transport-security' || true)
 if [ "$hsts" -ge 1 ]; then ok "security headers komen mee"; else let_op "Strict-Transport-Security ontbreekt bij de lettertypen"; fi
 

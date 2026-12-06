@@ -1,0 +1,7 @@
+# Een beveiligingsprobleem gevonden op belastinghulpzaanstad.nl? Laat het ons weten.
+# Found a security issue on belastinghulpzaanstad.nl? Please let us know.
+# Formaat: RFC 9116 (securitytxt.org). Vóór de datum bij Expires vernieuwen.
+Contact: mailto:info@belastinghulpzaanstad.nl
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: nl, en
+Canonical: https://belastinghulpzaanstad.nl/.well-known/security.txt
