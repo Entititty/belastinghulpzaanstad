@@ -38,6 +38,7 @@ const STAPPEN = [
   ['check-knoppen', []],
   ['check-formulieren', []],
   ['check-fiscale-cijfers', []],
+  ['check-titelprijzen', []],
   ['check-rekenvoorbeelden', []],
   ['check-rekenregels', []],
   ['check-jsonld', []],
