@@ -1,5 +1,9 @@
 # Auto-deploy instellen (eenmalig, op de VPS)
 
+> **Sinds december 2026 draait de uitrol als de gebruiker `deploy`, niet als root.**
+> Zie `SECURITY.md` en `uitrol-zonder-root.sh`. De stappen hieronder beschrijven de
+> oorspronkelijke opzet; de cron-regel staat nu in `sudo crontab -u deploy -e`.
+
 Doel: na een `git push` naar GitHub wordt de live site **automatisch** bijgewerkt,
 zonder handmatig `git pull`. Een cron-job op de server checkt periodiek of er
 nieuwe commits zijn en spiegelt dan `/var/www/belastinghulpzaanstad.nl/html` aan GitHub.
@@ -21,7 +25,7 @@ chmod +x server-setup/auto-deploy.sh
 
 ```bash
 ./server-setup/auto-deploy.sh
-cat /tmp/belasting-deploy.log   # bij een update zie je hier een regel; anders leeg = ok
+cat /var/log/uitrol/belasting-deploy.log   # (vóór december 2026: /tmp/...) bij een update zie je hier een regel; anders leeg = ok
 ```
 
 Geen foutmelding? Dan werkt het.
@@ -62,7 +66,7 @@ check haalt de server het automatisch op.
 
 ```bash
 crontab -l                       # toont de regel
-tail -n 5 /tmp/belasting-deploy.log   # toont de laatste deploys
+sudo tail -n 5 /var/log/uitrol/belasting-deploy.log   # toont de laatste deploys
 ```
 
 ## Handig om te weten

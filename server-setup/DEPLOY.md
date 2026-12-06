@@ -85,8 +85,8 @@ De cron-job pakt dit binnen een uur op. Handmatig forceren op de server:
 
 ```bash
 ssh <user>@<server>
-/var/www/belastinghulpzaanstad.nl/html/server-setup/auto-deploy.sh
-cat /tmp/belasting-deploy.log | tail -3
+sudo -u deploy /var/www/belastinghulpzaanstad.nl/html/server-setup/auto-deploy.sh   # als deploy, niet als root
+sudo tail -3 /var/log/uitrol/belasting-deploy.log
 ```
 
 Controleer dat de nieuwe CSS er staat en de oude weg is:
@@ -412,7 +412,8 @@ met `sudo crontab -e`; het script waarschuwt daarvoor.
 IndexNow gaat sinds oktober 2026 vanzelf. `auto-deploy.sh` meldt na elke
 uitrol de gewijzigde pagina's die in de sitemap staan
 (`node scripts/indexnow.js --sinds <vorige versie>`). Het resultaat staat in
-`/tmp/belasting-deploy.log`. Een nieuwe versie van `auto-deploy.sh` geldt pas
+`/var/log/uitrol/belasting-deploy.log` (tot december 2026 `/tmp/belasting-deploy.log`;
+als root slaat het script IndexNow over, zie `SECURITY.md`). Een nieuwe versie van `auto-deploy.sh` geldt pas
 vanaf de uitrol erna.
 
 Met de hand is het alleen nodig als de log "indexnow mislukt" toont, of na

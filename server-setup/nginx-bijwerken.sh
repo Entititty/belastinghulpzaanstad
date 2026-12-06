@@ -32,7 +32,7 @@ stap() { echo; echo "=== $1"; }
 [ "$(id -u)" -eq 0 ] || { fout "Draai dit met sudo."; exit 1; }
 [ -f "$REPO_SITE" ] || { fout "$REPO_SITE ontbreekt."; exit 1; }
 if ! grep -qE '^\s*listen 443 ssl http2;' "$REPO_SITE"; then
-  fout "De repo op de server heeft de nieuwe config nog niet. Is de uitrol al langs geweest? (tail /tmp/belasting-deploy.log)"
+  fout "De repo op de server heeft de nieuwe config nog niet. Is de uitrol al langs geweest? (sudo tail /var/log/uitrol/belasting-deploy.log, of /tmp/belasting-deploy.log)"
   exit 1
 fi
 
