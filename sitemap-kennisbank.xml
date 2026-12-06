@@ -31,6 +31,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://belastinghulpzaanstad.nl/blog/belastingaangifte-machtigen/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://belastinghulpzaanstad.nl/blog/belastingaangifte-senioren/</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -45,6 +51,12 @@
   <url>
     <loc>https://belastinghulpzaanstad.nl/blog/belastingteruggave/</loc>
     <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://belastinghulpzaanstad.nl/blog/bezwaar-aanslag-inkomstenbelasting/</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -165,6 +177,12 @@
   <url>
     <loc>https://belastinghulpzaanstad.nl/blog/uitstel-belastingaangifte-aanvragen/</loc>
     <lastmod>2026-07-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://belastinghulpzaanstad.nl/blog/vooraf-ingevulde-aangifte-controleren/</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
