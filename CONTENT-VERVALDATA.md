@@ -220,3 +220,9 @@ Sinds 30-11-2026 hebben 45 pagina's een eigen deelafbeelding in `og/`. Op een pa
 `og-zorgtoeslag.png` ("2026 en 2027"), `og-huurtoeslag.png` ("2026"), `og-gemeentelijke-belastingen.png` ("Tarieven 2026").
 - **Actie — 2027-01**, als de rekentools op 2027 staan: de afbeeldingen opnieuw maken met het nieuwe jaar.
   Script en teksten: `scripts/og/og-maken.js` en `scripts/og/og-specs.json` (Playwright nodig, buiten de repo).
+
+## 9. `/.well-known/security.txt` — HANDMATIG, verloopt **2027-12-01**
+
+Het bestand (RFC 9116) zegt waar iemand een beveiligingsprobleem kan melden. Na de datum bij `Expires`
+geldt het als verouderd. Het staat in beide repo's (ook functioneelbeheer247.nl).
+- **Actie — 2027-11:** `Expires` een jaar vooruitzetten, in beide repo's.
