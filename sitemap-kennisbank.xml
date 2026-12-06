@@ -103,12 +103,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://belastinghulpzaanstad.nl/blog/huurtoeslag-grens/</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://belastinghulpzaanstad.nl/blog/huurtoeslag-student/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -117,12 +111,6 @@
   <url>
     <loc>https://belastinghulpzaanstad.nl/blog/hypotheekrenteaftrek-berekenen/</loc>
     <lastmod>2026-10-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://belastinghulpzaanstad.nl/blog/hypotheekrenteaftrek/</loc>
-    <lastmod>2026-07-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -159,18 +147,6 @@
   <url>
     <loc>https://belastinghulpzaanstad.nl/blog/loonheffing-berekenen/</loc>
     <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://belastinghulpzaanstad.nl/blog/ouderenkorting/</loc>
-    <lastmod>2026-10-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://belastinghulpzaanstad.nl/blog/pensioen-belastingaangifte/</loc>
-    <lastmod>2026-07-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
