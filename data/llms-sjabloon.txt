@@ -158,7 +158,6 @@ Alle rekentools rekenen met de cijfers van 2026. De berekening gebeurt in de bro
 
 ### Toeslagen
 - [Huurtoeslag 2026: heeft u recht en hoeveel krijgt u?](https://belastinghulpzaanstad.nl/blog/huurtoeslag-aanvragen/)
-- [Huurtoeslag grens 2026: inkomen, huur en vermogen](https://belastinghulpzaanstad.nl/blog/huurtoeslag-grens/)
 - [Huurtoeslag als student of jongere: hoeveel krijgt u?](https://belastinghulpzaanstad.nl/blog/huurtoeslag-student/), vanaf 18 jaar; sinds 2026 een lagere huurgrens (€498,20) tot 21 jaar in plaats van 23; studiefinanciering telt niet mee
 - [Maximaal inkomen zorgtoeslag 2027 en 2026: €43.017 / €40.857](https://belastinghulpzaanstad.nl/blog/zorgtoeslag-grens/)
 - [Zorgtoeslag vanaf 18 jaar: zo vraagt u het aan (ook 2027)](https://belastinghulpzaanstad.nl/blog/zorgtoeslag-aanvragen/)
@@ -173,6 +172,9 @@ Alle rekentools rekenen met de cijfers van 2026. De berekening gebeurt in de bro
 ### Aangifte & deadlines
 - [Wat kost belastingaangifte laten doen? Prijzen 2026](https://belastinghulpzaanstad.nl/blog/belastingaangifte-laten-doen-kosten/)
 - [Aangifte inkomstenbelasting doen: stap voor stap uitgelegd](https://belastinghulpzaanstad.nl/blog/aangifte-inkomstenbelasting/)
+- [Vooraf ingevulde aangifte controleren: waar let u op?](https://belastinghulpzaanstad.nl/blog/vooraf-ingevulde-aangifte-controleren/)
+- [Iemand machtigen voor uw belastingaangifte: zo werkt het](https://belastinghulpzaanstad.nl/blog/belastingaangifte-machtigen/)
+- [Bezwaar maken tegen uw aanslag inkomstenbelasting](https://belastinghulpzaanstad.nl/blog/bezwaar-aanslag-inkomstenbelasting/)
 - [Belastingaangifte 2026: deadline 1 mei 2027 (+ uitstel)](https://belastinghulpzaanstad.nl/blog/einddatum-belastingaangifte/), alle data (1 maart, 1 april, 1 mei en 1 september {lopende_deadline_jaar}), waarom vóór 1 april, uitstel en boetes
 - [Uitstel belastingaangifte aanvragen: gratis, tot 1 september](https://belastinghulpzaanstad.nl/blog/uitstel-belastingaangifte-aanvragen/)
 - [Te laat met uw aangifte? Verzuimboete en wat u nu doet](https://belastinghulpzaanstad.nl/blog/te-laat-belastingaangifte/)
@@ -182,11 +184,9 @@ Alle rekentools rekenen met de cijfers van 2026. De berekening gebeurt in de bro
 - [Hoeveel spaargeld mag u belastingvrij hebben in 2026?](https://belastinghulpzaanstad.nl/blog/hoeveel-spaargeld-belastingvrij/)
 - [Box 3 bezwaar 2026: wat de Hoge Raad wel en niet betekent](https://belastinghulpzaanstad.nl/blog/box-3-bezwaar-2026/)
 - [Box 3 spaargeld 2026: hoeveel belasting betaalt u?](https://belastinghulpzaanstad.nl/blog/box-3-sparen/)
-- [Hypotheekrenteaftrek 2026: zo werkt het, met rekenvoorbeeld](https://belastinghulpzaanstad.nl/blog/hypotheekrenteaftrek/)
 - [WOZ-waarde Zaanstad te hoog? Zo maakt u bezwaar](https://belastinghulpzaanstad.nl/blog/woz-bezwaar-zaanstad/)
 
 ### Senioren & kortingen
-- [Ouderenkorting 2026: €2.067 + €540 alleenstaand, uitgelegd](https://belastinghulpzaanstad.nl/blog/ouderenkorting/)
 - [Heffingskortingen 2026: welke krijgt u en hoeveel?](https://belastinghulpzaanstad.nl/blog/heffingskortingen/)
 - [AOW 2026: bruto per maand en per jaar, netto en betaaldata](https://belastinghulpzaanstad.nl/blog/aow-2026/), bruto per maand vanaf 1 juli 2026: €1.662,16 alleenstaand, €1.139,39 per persoon samenwonend (januari: €1.637,57 en €1.122,12), vakantiegeld meestal in mei, met alleen AOW geen inkomstenbelasting maar wel 4,85% bijdrage Zvw
 - [AOW en belasting 2026: hoeveel belasting betaalt u?](https://belastinghulpzaanstad.nl/blog/aow-en-belasting/)
