@@ -9,14 +9,17 @@
  * Die datum gaat alleen omhoog bij een inhoudelijke wijziging. Een commit die
  * op alle pagina's tegelijk het menu, de footer of de JSON-LD van het bedrijf
  * aanpaste, gaf voorheen elke pagina dezelfde lastmod; zo'n sitemap gelooft
- * Google niet. Noemt de pagina geen datum, dan geldt de laatste commit die
- * het bestand raakte, of vandaag als het nog niet-gecommitte wijzigingen
- * heeft (die versie gaat zo de deur uit).
+ * Google niet. Noemt de pagina geen datum, dan geldt de laatste commit waarin
+ * de ZICHTBARE TEKST in <main> veranderde (de git-geschiedenis wordt
+ * teruggelopen; wijzigingen in kop, menu, scripts of opmaak tellen niet), of
+ * vandaag als die tekst nog niet-gecommitte wijzigingen heeft.
+ * Daardoor kan dit script ook vóór het committen draaien; scripts/bouw.js
+ * doet dat als laatste stap.
  *
  * Na het schrijven controleert het script de XML: namespace, één <loc> en één
  * <lastmod> per <url>, absolute https-adressen, geen dubbele adressen.
  *
- * Draai dit NA het committen en VOOR het uitrollen.
+ * Draait als laatste stap van scripts/bouw.js; los kan ook.
  * Gebruik: node scripts/build-sitemap.js [--dry]
  */
 const fs = require('fs');
@@ -87,9 +90,28 @@ function lastmod(file, html) {
     return p;
   }
   herkomst.git++;
-  if (gewijzigd.has(rel)) return VANDAAG;
-  const d = git(['log', '-1', '--format=%cs', '--', rel]);
-  return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : VANDAAG;
+  return tekstDatum(rel, html);
+}
+
+/* De zichtbare tekst van <main>: zonder scripts, stijlen, commentaar en tags. */
+function zichtbareTekst(html) {
+  const i = html.indexOf('<main'); const j = html.indexOf('</main>');
+  let m = i !== -1 && j !== -1 ? html.slice(i, j) : html;
+  m = m.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ');
+  return m.replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+}
+/* Datum van de laatste commit waarin de zichtbare tekst veranderde. */
+function tekstDatum(rel, html) {
+  const nu = zichtbareTekst(html);
+  const log = git(['log', '--format=%H %cs', '--', rel]).split(/\r?\n/).filter(Boolean).map(function (l) { return l.split(' '); });
+  if (!log.length) return VANDAAG;                                   // nog nooit gecommit
+  const inHead = git(['show', 'HEAD:' + rel]);
+  if (!inHead || zichtbareTekst(inHead) !== nu) return VANDAAG;       // tekst gewijzigd, nog niet gecommit
+  for (let k = 0; k < log.length; k++) {
+    const vorige = git(['show', log[k][0] + '~1:' + rel]);
+    if (!vorige || zichtbareTekst(vorige) !== nu) return log[k][1];  // in deze commit veranderde de tekst
+  }
+  return log[log.length - 1][1];
 }
 
 /* ---------- groepen ---------- */
