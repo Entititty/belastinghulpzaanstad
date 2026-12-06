@@ -56,24 +56,13 @@ Daarna: `node scripts/seo-data.js` en `node scripts/seo-analyse.js`. Het quotum 
 
 ## Conversies meten
 
-**Nu:** GA4 (`G-KCQDYVY2M6`, alleen na "Accepteren") meet paginaweergaven en de automatische events.
-Er gaan **geen eigen events** naar GA4 voor WhatsApp, telefoon of formulier. Die worden wel geteld door
-`js/tellingen.js` op de eigen server, zonder cookies en voor iedereen (rapport: `scripts/tellingen-rapport.js`
-op de server). Dat blijft de betrouwbaarste telling; GA4 ziet alleen wie cookies accepteert.
-
-**Voorstel (fase 3, na akkoord):** in `stuur()` van `js/tellingen.js` hetzelfde moment ook naar GA4 sturen,
-alleen als GA4 na toestemming geladen is:
-
-```js
-var GA_EVENT = { whatsapp: 'whatsapp_klik', tel: 'telefoon_klik', mail: 'mail_klik', rekentool: 'rekentool_gebruikt' };
-// in stuur(), na de beacon:
-if (window.__bhzGaLoaded && window.gtag) {
-  var naam = gebeurtenis === 'form_submit' ? (knop === 'herinnering' ? 'herinnering_aanmelding' : 'generate_lead') : GA_EVENT[gebeurtenis];
-  if (naam) window.gtag('event', naam, { knop: knop || '', pagina: pad() });
-}
-```
-
-Daarna in GA4 → Beheer → Gebeurtenissen: `generate_lead`, `whatsapp_klik` en `telefoon_klik` als **key event** markeren.
+- **Eigen telling** (`js/tellingen.js`): WhatsApp, telefoon, mail, formulier, afhaken, rekentool; zonder cookies,
+  voor iedereen. Rapport op de server: `scripts/tellingen-rapport.js`. Dit blijft de betrouwbaarste bron.
+- **GA4** (`G-KCQDYVY2M6`, alleen na "Accepteren"): sinds 6 december 2026 dezelfde momenten als event:
+  `generate_lead` (formulier), `whatsapp_klik`, `telefoon_klik`, `mail_klik`, `herinnering_aanmelding`, `rekentool_gebruikt`.
+  Tot 6 december stuurde functioneelbeheer247.nl ook naar dit ID; oudere GA4-cijfers bevatten daardoor AFAS-pagina's.
+- **Zelf doen in GA4:** Beheer → Gebeurtenissen → `generate_lead`, `whatsapp_klik` en `telefoon_klik` als key event
+  markeren zodra ze een keer binnen zijn.
 
 ## Schrijfregels voor content
 
