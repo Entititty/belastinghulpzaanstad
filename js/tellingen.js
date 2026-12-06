@@ -1,7 +1,8 @@
 /*
  * tellingen.js — conversiemeting zonder cookies.
  *
- * Meet acht dingen: een paginaweergave, een klik op WhatsApp, op een
+ * Meet acht dingen (de conversies gaan na toestemming ook als event naar GA4,
+ * zie naarGa()): een paginaweergave, een klik op WhatsApp, op een
  * telefoonnummer, op een e-mailadres, het versturen van een formulier, het
  * afhaken halverwege een formulier, een binnenkomst via een flyer of partner
  * ("bezoek"), en het gebruik van een rekentool.
@@ -200,8 +201,21 @@
   /* ---------------- versturen ---------------- */
   var laatsteKlik = 0;
 
+  /* Dezelfde conversies ook naar GA4, maar alleen als GA4 na "Accepteren" in de
+     cookiebalk geladen is (consent.js zet dan window.__bhzGaLoaded). Zonder
+     toestemming gaat er niets naar Google; de eigen telling hierboven telt wel. */
+  var GA_EVENT = { whatsapp: 'whatsapp_klik', tel: 'telefoon_klik', mail: 'mail_klik', rekentool: 'rekentool_gebruikt' };
+  function naarGa(gebeurtenis, knop) {
+    try {
+      if (!window.__bhzGaLoaded || typeof window.gtag !== 'function') return;
+      var naam = gebeurtenis === 'form_submit' ? (knop === 'herinnering' ? 'herinnering_aanmelding' : 'generate_lead') : GA_EVENT[gebeurtenis];
+      if (naam) window.gtag('event', naam, { knop: knop || '', pagina: pad() });
+    } catch (e) { /* meten mag nooit iets breken */ }
+  }
+
   function stuur(gebeurtenis, veld, knop) {
     if (uit()) return;
+    naarGa(gebeurtenis, knop);
     var q = ENDPOINT + '?e=' + encodeURIComponent(gebeurtenis) +
             '&p=' + encodeURIComponent(pad());
     if (veld) q += '&v=' + encodeURIComponent(veld);
