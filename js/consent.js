@@ -126,16 +126,16 @@
     wrap.setAttribute('aria-label', en ? 'Cookie notice' : 'Cookiemelding');
     wrap.innerHTML = en
       ? '<h2>Cookies on this site</h2>' +
-        '<p>We use anonymous statistics (Google Analytics and Microsoft Clarity) to improve the site. ' +
-        'We only place these with your consent. Read more in our ' +
+        '<p>We would like to use cookies for statistics (Google Analytics and Microsoft Clarity) to improve the site. ' +
+        'We only do so with your consent. Read more in our ' +
         '<a href="/en/privacy/">privacy policy</a>.</p>' +
         '<div class="bhz-btns">' +
         '<button id="bhz-accept" type="button">Accept</button>' +
         '<button id="bhz-reject" type="button">Decline</button>' +
         '</div>'
       : '<h2>Cookies op deze site</h2>' +
-        '<p>Wij gebruiken anonieme statistieken (Google Analytics en Microsoft Clarity) om de site te ' +
-        'verbeteren. Die plaatsen we alleen met uw toestemming. Meer weten? Lees ons ' +
+        '<p>Wij willen graag cookies plaatsen voor statistieken (Google Analytics en Microsoft Clarity) om de site te ' +
+        'verbeteren. Dat doen we alleen met uw toestemming. Meer weten? Lees ons ' +
         '<a href="/privacy/">privacybeleid</a>.</p>' +
         '<div class="bhz-btns">' +
         '<button id="bhz-accept" type="button">Accepteren</button>' +

@@ -91,6 +91,7 @@ for (const f of walk(ROOT, [])) {
   const vormen = [...html.matchAll(/(<form\b[^>]*>)([\s\S]*?)<\/form>/g)];
   if (!vormen.length) continue;
   paginas++;
+  if (!/<script src="\/js\/formulier\.js/.test(ruw)) fout('formulier zonder js/formulier.js: de bezoeker ziet geen melding na versturen');
   for (const [, open, binnen] of vormen) {
     formulieren++;
     const actie = attr(open, 'action');
