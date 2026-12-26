@@ -24,6 +24,7 @@ const h = require('./lib/http');
 const { laadConfig, laadEnv } = require('./lib/config');
 const { maakMailer } = require('./lib/mail');
 const { maakAanvraag } = require('./lib/aanvraag');
+const { maakAkkoord } = require('./lib/akkoord');
 const { maakHerinnering } = require('./lib/herinnering');
 const { maakPlanner, opruimen } = require('./lib/taken');
 const { maakStatisch } = require('./lib/statisch');
@@ -74,7 +75,9 @@ function maakApp(o) {
   const aanvraag = maakAanvraag(ctx);
   const herinnering = maakHerinnering(ctx);
   ctx.herinnering = herinnering;
+  ctx.akkoord = maakAkkoord(ctx);
   ctx.beheer = maakBeheer(ctx);
+  ctx.akkoord.registreer();
   require('./lib/overzicht').registreer(ctx);
   require('./lib/partners').registreer(ctx);
   const statisch = dev ? maakStatisch(root, log) : null;
@@ -92,7 +95,9 @@ function maakApp(o) {
     'POST /api/herinnering': herinnering.aanmelden,
     'POST /api/herinnering/bevestig': herinnering.bevestig,
     'POST /api/herinnering/afmelden': herinnering.afmelden,
-    'GET /api/herinnering/afmelden': herinnering.afmeldenGet
+    'GET /api/herinnering/afmelden': herinnering.afmeldenGet,
+    'GET /api/akkoord': ctx.akkoord.bekijk,
+    'POST /api/akkoord': ctx.akkoord.verwerk
   };
   ctx.routes = routes;
 

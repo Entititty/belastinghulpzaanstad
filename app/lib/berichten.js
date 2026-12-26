@@ -265,4 +265,4 @@ function signaal(onderwerp, regels) {
   return { onderwerp: '[Belastinghulp] ' + onderwerp, tekst: regels.join('\n') + '\n\nAutomatisch bericht van belastinghulpzaanstad.nl' };
 }
 
-module.exports = { meldingAanvraag, bevestigHerinnering, alAangemeld, herinneringRonde, dagoverzicht, signaal, vulPrijzen, terugbelLink, esc, waLink, label, omhulsel, knop, alinea, KLEUR, TELEFOON };
+module.exports = { meldingAanvraag, bevestigHerinnering, alAangemeld, herinneringRonde, dagoverzicht, signaal, vulPrijzen, terugbelLink, esc, waLink, label, omhulsel, knop, alinea, afzender, KLEUR, TELEFOON };

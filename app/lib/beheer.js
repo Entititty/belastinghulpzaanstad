@@ -35,7 +35,8 @@ const MELDINGEN = {
   status: 'Status opgeslagen.', notitie: 'Notitie opgeslagen.', omzet: 'Omzet opgeslagen.', verwijderd: 'De aanvraag is verwijderd.',
   nieuw: 'Aanvraag toegevoegd.', goedgekeurd: 'De herinneringstekst is goedgekeurd. Hij gaat op de ingestelde datum uit.',
   testmail: 'Proefmail staat in de wachtrij. Kijk over een minuut in uw mailbox.', persoonweg: 'Alle gegevens van deze persoon zijn verwijderd.',
-  uitgelogd: 'U bent uitgelogd.'
+  uitgelogd: 'U bent uitgelogd.',
+  akkoordlink: 'De akkoordlink is gemaakt. Stuur hem naar de klant.', akkoordmail: 'De mail met de link staat in de wachtrij.', akkoordweg: 'De akkoordlink is ingetrokken.'
 };
 const FOUTEN = { omzet: 'Dat bedrag begrijp ik niet. Typ bijvoorbeeld 89 of 89,50.' };
 const CSP = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'";
@@ -266,6 +267,7 @@ function maakBeheer(ctx) {
       ${a.status === 'klant' ? h`<form method="post" action="/beheer/aanvraag/${a.id}/omzet" class="kaart">${csrfVeld(sessie)}
         <label for="omzet">Omzet in euro's</label><div class="rij"><input type="text" id="omzet" name="omzet" inputmode="decimal" value="${a.omzet_centen !== null ? (a.omzet_centen / 100).toFixed(2).replace('.', ',') : ''}"><button type="submit">Opslaan</button></div>
       </form>` : ''}
+      ${ctx.akkoord.blok(a, sessie)}
       <section class="kaart"><h2>Notities</h2>
         ${notities.length ? h`<ul class="notities">${notities.map((n) => h`<li><time>${leesbaar(n.tijd)}</time>${n.tekst}</li>`)}</ul>` : ''}
         <form method="post" action="/beheer/aanvraag/${a.id}/notitie">${csrfVeld(sessie)}
@@ -385,7 +387,7 @@ function maakBeheer(ctx) {
     const e = v.email(s);
     if (t.waarde) {
       return {
-        wat: v.telefoonWeergave(t.waarde), sleutel: t.waarde, aanvragen: db.prepare('SELECT * FROM aanvragen WHERE telefoon = ? ORDER BY aangemaakt').all(t.waarde), herinneringen: [],
+        wat: v.telefoonWeergave(t.waarde), sleutel: t.waarde, aanvragen: db.prepare('SELECT * FROM aanvragen WHERE telefoon = ? ORDER BY aangemaakt').all(t.waarde), herinneringen: [], akkoorden: [],
         partners: db.prepare('SELECT * FROM partners WHERE telefoon = ?').all(t.waarde)
       };
     }
@@ -393,6 +395,9 @@ function maakBeheer(ctx) {
       return {
         wat: e.waarde, sleutel: e.waarde,
         aanvragen: db.prepare('SELECT * FROM aanvragen WHERE email = ? ORDER BY aangemaakt').all(e.waarde),
+        /* akkoord met dit adres bij de aanvraag van iemand anders, meestal als partner */
+        akkoorden: db.prepare(`SELECT k.* FROM akkoorden k JOIN aanvragen a ON a.id = k.aanvraag_id
+          WHERE k.email = ? AND (a.email IS NULL OR a.email != ?) ORDER BY k.id`).all(e.waarde, e.waarde),
         herinneringen: db.prepare('SELECT * FROM herinneringen WHERE email = ?').all(e.waarde),
         partners: db.prepare('SELECT * FROM partners WHERE email = ?').all(e.waarde)
       };
@@ -437,9 +442,10 @@ function maakBeheer(ctx) {
           <a href="/beheer/persoon?q=${encodeURIComponent(x.k)}">Zoek ook op ${x.weergave}</a>; dat exporteert of verwijdert u apart.</p>`)}
         ${r.aanvragen.length ? h`<ul>${r.aanvragen.map((a) => h`<li><a href="/beheer/aanvraag/${a.id}">${a.naam}</a>, ${leesbaar(a.aangemaakt)}, ${STATUS_NAAM[a.status]}</li>`)}</ul>` : ''}
         ${r.herinneringen.length ? h`<ul>${r.herinneringen.map((x) => h`<li>Herinneringslijst: ${x.status === 'bevestigd' ? 'bevestigd' : 'nog niet bevestigd'}, aangemeld ${leesbaar(x.aangemaakt)}</li>`)}</ul>` : ''}
+        ${r.akkoorden.length ? h`<ul>${r.akkoorden.map((k) => h`<li>Akkoord op een opdracht: <a href="/beheer/aanvraag/${k.aanvraag_id}">nummer ${k.id}</a></li>`)}</ul>` : ''}
         ${r.partners.length ? h`<ul>${r.partners.map((p) => h`<li>Contactpersoon bij partner <a href="/beheer/partner/${p.id}">${p.naam}</a>${p.contactpersoon ? ' (' + p.contactpersoon + ')' : ''}</li>`)}</ul>
           <p class="klein">Bij een partner wist "Alles verwijderen" de contactpersoon, het nummer, het e-mailadres en de notities; de organisatie zelf blijft.</p>` : ''}
-        ${r.aanvragen.length + r.herinneringen.length + r.partners.length ? h`<div class="rij">
+        ${r.aanvragen.length + r.herinneringen.length + r.partners.length + r.akkoorden.length ? h`<div class="rij">
           <a class="knop licht" href="/beheer/persoon.json?q=${encodeURIComponent(q)}">Exporteer (JSON)</a>
           <a class="knop licht" href="/beheer/persoon.csv?q=${encodeURIComponent(q)}">Exporteer (CSV)</a>
           <form method="post" action="/beheer/persoon/verwijderen" data-bevestig="Alle gegevens van deze persoon verwijderen? Dat kan niet ongedaan worden. Klanten met een lopende bewaarplicht: eerst nagaan!">${csrfVeld(sessie)}
@@ -459,8 +465,10 @@ function maakBeheer(ctx) {
         gemaakt: ctx.klok().toISOString(), door: 'Belastinghulp Zaanstad', gezocht_op: r.wat,
         aanvragen: r.aanvragen.map((a) => Object.assign({}, a, {
           berekening: a.berekening ? JSON.parse(a.berekening) : null,
-          notities: db.prepare('SELECT tijd, tekst FROM notities WHERE aanvraag_id = ? ORDER BY tijd').all(a.id)
+          notities: db.prepare('SELECT tijd, tekst FROM notities WHERE aanvraag_id = ? ORDER BY tijd').all(a.id),
+          akkoorden: ctx.akkoord.lijst(a.id)
         })),
+        akkoorden_bij_een_ander: r.akkoorden,
         herinneringslijst: r.herinneringen,
         contactpersoon_bij_partner: r.partners.map((p) => ({ organisatie: p.naam, contactpersoon: p.contactpersoon, telefoon: p.telefoon, email: p.email,
           notities: p.notities, status: p.status, sinds: p.aangemaakt }))
@@ -476,6 +484,7 @@ function maakBeheer(ctx) {
     if (!r) return terug(res, '/beheer/persoon');
     dbm.transactie(db, () => {
       for (const a of r.aanvragen) db.prepare('DELETE FROM aanvragen WHERE id = ?').run(a.id);
+      for (const k of r.akkoorden) db.prepare('DELETE FROM akkoorden WHERE id = ?').run(k.id);
       for (const x of r.herinneringen) db.prepare('DELETE FROM herinneringen WHERE id = ?').run(x.id);
       for (const p of r.partners) {
         db.prepare('UPDATE partners SET contactpersoon = NULL, telefoon = NULL, email = NULL, notities = NULL, gewijzigd = ? WHERE id = ?').run(ctx.klok().toISOString(), p.id);

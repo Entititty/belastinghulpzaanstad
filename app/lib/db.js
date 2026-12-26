@@ -164,6 +164,39 @@ const MIGRATIES = [
     actie TEXT NOT NULL,
     details TEXT
   );
+  `,
+
+  /* 2: de akkoordlink. De tekst van de voorwaarden en van de vinkjes staat er
+   * letterlijk in: dat is het bewijs van wat de klant toen zag. */
+  `
+  CREATE TABLE akkoorden (
+    id INTEGER PRIMARY KEY,
+    aanvraag_id INTEGER NOT NULL REFERENCES aanvragen(id) ON DELETE CASCADE,
+    hoofd_id INTEGER REFERENCES akkoorden(id) ON DELETE CASCADE,
+    rol TEXT NOT NULL,
+    naam TEXT NOT NULL,
+    email TEXT,
+    opdracht TEXT NOT NULL,
+    prijs_centen INTEGER NOT NULL,
+    vraag_gezondheid INTEGER NOT NULL,
+    vraag_geloof INTEGER NOT NULL,
+    status TEXT NOT NULL DEFAULT 'open',
+    aangemaakt TEXT NOT NULL,
+    verloopt TEXT NOT NULL,
+    akkoord_tijd TEXT,
+    start_direct INTEGER NOT NULL DEFAULT 0,
+    gezondheid INTEGER NOT NULL DEFAULT 0,
+    geloof INTEGER NOT NULL DEFAULT 0,
+    teksten TEXT,
+    voorwaarden_versie TEXT,
+    voorwaarden_tekst TEXT,
+    gezondheid_ingetrokken TEXT,
+    geloof_ingetrokken TEXT,
+    herroepen_tijd TEXT,
+    herroepen_naam TEXT
+  );
+  CREATE INDEX akkoorden_aanvraag ON akkoorden(aanvraag_id);
+  CREATE INDEX akkoorden_email ON akkoorden(email);
   `
 ];
 

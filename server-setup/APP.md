@@ -408,3 +408,15 @@ sudo nginx -t && sudo systemctl reload nginx
 
 Haal het server-blok en `belastinghulp-app.conf` samen terug. Het server-blok
 zonder dat bestand geeft `zero size shared memory zone "bhz_formulier"`.
+
+## De akkoordlink
+
+Een klant geeft online akkoord op de opdracht, de prijs en de voorwaarden.
+
+1. Open de aanvraag in `/beheer` en kies **Akkoordlink maken**. Belde de klant zonder formulier? Voeg eerst een aanvraag toe met **+ Nieuw**.
+2. Controleer de opdracht (ook het jaar) en de prijs. Vul de partner in als u ook voor die persoon werkt.
+3. Stuur de link met WhatsApp of mail. Hij werkt 30 dagen.
+4. Na akkoord krijgt u een mail. In `/beheer` staat het bewijs en of u meteen mag beginnen of pas na de bedenktijd.
+
+De code staat in `app/lib/akkoord.js`, de tabel is `akkoorden`. De pagina is `/api/akkoord?t=...`; nginx hoeft daarvoor niet te veranderen. De voorwaarden komen rechtstreeks uit `/algemene-voorwaarden/`; pas ze alleen daar aan.
+Verandert `BHZ_GEHEIM`, dan werken alle eerder verstuurde links niet meer.
