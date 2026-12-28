@@ -135,9 +135,9 @@ function banners(soort) {
   const html = DATUMS.banners.map(function (b) {
     const t = b[soort];
     if (!t) return '';
-    return tijdelijk(b.van, b.tot, '<div class="dl-banner" style="max-width:860px;margin:0 auto 22px;background:#FFF8E1;border:2px solid #F5B947;border-radius:14px;padding:12px 18px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;">' +
+    return tijdelijk(b.van, b.tot, '<div class="warning-box dl-banner" style="max-width:860px;margin:0 auto var(--r-5);display:flex;flex-wrap:wrap;gap:var(--r-1) var(--r-3);align-items:center">' +
       '<span style="color:var(--clr-deep);font-weight:700;line-height:1.5;">' + esc(t.tekst) + '</span>' +
-      '<a href="' + esc(t.link) + '" style="color:var(--clr-teal);font-weight:700;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px;">' + esc(t.linktekst) + ' &rarr;</a></div>');
+      '<a href="' + esc(t.link) + '" style="color:var(--clr-teal);font-weight:700;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px;">' + esc(t.linktekst) + '&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></a></div>');
   }).join('');
   return html ? html + VERBERGER : '';
 }
@@ -269,22 +269,22 @@ function footerRegel(taal) {
   if (!leeg(P.BTW_ID)) delen.push((nl ? 'btw: ' : 'VAT: ') + esc(P.BTW_ID));
   if (P.KOR === true) delen.push(nl ? 'kleineondernemersregeling: wij rekenen geen btw' : 'small business scheme (KOR): no VAT charged');
   /* De afspraakregel apart en met punt: anders loopt hij door in de regel met het © eronder */
-  return '<span class="footer-gegevens" style="display:block;margin-bottom:6px;color:rgba(255,255,255,0.72);">' +
+  return '<span class="footer-gegevens" style="display:block;margin-bottom:var(--r-1);color:rgba(255,255,255,0.72);">' +
     delen.join(' &middot; ') + '</span>' +
-    '<span class="footer-afspraak" style="display:block;margin-bottom:14px;color:rgba(255,255,255,0.72);">' +
+    '<span class="footer-afspraak" style="display:block;margin-bottom:var(--r-3);color:rgba(255,255,255,0.72);">' +
     (nl ? 'Bezoek uitsluitend op afspraak. Wij komen bij u thuis.' : 'By appointment only. We come to your home.') + '</span>';
 }
 
 function ervaringen(taal) {
   if (leeg(P.GOOGLE_REVIEWS_URL)) return '';
   const nl = taal === 'nl';
-  return '<section id="ervaringen-google" style="padding:56px 0;"><div class="container" style="max-width:860px;">' +
-    '<h2 style="font-family:var(--font-display);font-size:1.6rem;color:var(--clr-deep);margin:0 0 12px;">' + (nl ? 'Ervaringen van klanten' : 'What clients say') + '</h2>' +
-    '<p style="line-height:1.7;color:var(--clr-bark);font-size:1.05rem;margin:0 0 8px;">' +
+  return '<section id="ervaringen-google" style="padding:var(--sectie) 0;"><div class="container" style="max-width:860px;">' +
+    '<h2 style="font-family:var(--font-display);font-size:var(--fs-2xl);color:var(--clr-deep);margin:0 0 var(--r-3);">' + (nl ? 'Ervaringen van klanten' : 'What clients say') + '</h2>' +
+    '<p style="line-height:1.7;color:var(--clr-bark);font-size:var(--fs-m);margin:0 0 var(--r-2);">' +
     (nl ? 'Wat klanten van Belastinghulp Zaanstad vinden, leest u op Google. Daar staan alleen echte reviews, en wij kunnen ze niet aanpassen.'
       : 'You can read what clients think of Belastinghulp Zaanstad on Google. Only genuine reviews appear there, and we cannot edit them.') + '</p>' +
-    '<a href="' + esc(P.GOOGLE_REVIEWS_URL) + '" class="tekstlink" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:48px;font-size:1.05rem;">' +
-    (nl ? 'Lees de reviews op Google' : 'Read the reviews on Google') + ' &rarr;</a></div></section>';
+    '<a href="' + esc(P.GOOGLE_REVIEWS_URL) + '" class="tekstlink" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:48px;font-size:var(--fs-m);">' +
+    (nl ? 'Lees de reviews op Google' : 'Read the reviews on Google') + '&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></a></div></section>';
 }
 
 const SJABLONEN = {
@@ -297,7 +297,7 @@ const SJABLONEN = {
   'box3-tarief-kort-en': function () { return feeKort('en'); },
   'box3-tarief-cel': function () {
     if (leeg(P.FEE_BOX3)) return 'no cure no pay';
-    return String(P.FEE_BOX3).replace('.', ',') + '%<br><span style="font-size:0.8rem;font-weight:600;color:var(--clr-bark);">no cure no pay' +
+    return String(P.FEE_BOX3).replace('.', ',') + '%<br><span style="font-size:var(--fs-s);font-weight:600;color:var(--clr-bark);">no cure no pay' +
       (leeg(P.FEE_BOX3_MAX) ? '' : ', max. ' + euro(P.FEE_BOX3_MAX)) + '</span>';
   },
   /* kort, voor de dienstentegel op de homepage en de plaatspagina's */
@@ -306,12 +306,12 @@ const SJABLONEN = {
     return 'check gratis &middot; daarna ' + String(P.FEE_BOX3).replace('.', ',') + '%' + (leeg(P.FEE_BOX3_MAX) ? '' : ', max. ' + euro(P.FEE_BOX3_MAX));
   },
   'btw-vermelding': function () {
-    return leeg(P.VAT_NOTE) ? '' : '<p class="btw-vermelding" style="font-size:0.95rem;color:var(--clr-bark);margin:10px 0 0;line-height:1.6;">' + esc(P.VAT_NOTE) + '</p>';
+    return leeg(P.VAT_NOTE) ? '' : '<p class="btw-vermelding" style="font-size:var(--fs-m);color:var(--clr-bark);margin:var(--r-2) 0 0;line-height:1.5;">' + esc(P.VAT_NOTE) + '</p>';
   },
   /* De startkorting verdwijnt in de browser vanzelf na geldig_tot, en bij de eerstvolgende build ook uit de HTML */
   'startkorting-tarieven': function () {
     if (!startkortingLoopt) return '';
-    return tijdelijk(null, SK_TOT, '<p class="startkorting" style="font-size:1rem;color:var(--clr-deep);margin:14px 0 0;line-height:1.6;background:#FFF8E1;border:1px solid #F5B947;border-radius:10px;padding:12px 16px;">' +
+    return tijdelijk(null, SK_TOT, '<p class="warning-box startkorting" style="font-size:var(--fs-m);color:var(--clr-deep);margin:var(--r-3) 0 0;line-height:1.5">' +
       '<strong>Startkorting:</strong> bent u een nieuwe klant, dan krijgt u ' + euro(sk.bedrag) +
       ' korting op een aangifte of voorlopige teruggave, tot en met ' + datumTekst(sk.geldig_tot, 'nl') + '. Dat gaat automatisch, u heeft geen code nodig.</p>') + VERBERGER;
   },
@@ -332,7 +332,7 @@ const SJABLONEN = {
       return '<p style="line-height:1.7;color:var(--clr-bark);margin:0;">Wilt u ons laten weten hoe het ging? Stuur een <a href="https://wa.me/31619711848" rel="nofollow" style="color:var(--clr-teal);font-weight:700;">WhatsApp</a> of een <a href="mailto:' + esc(B.email) + '" style="color:var(--clr-teal);font-weight:700;">e-mail</a>. Wij lezen alles.</p>';
     }
     /* een tekstlink, geen knop: knoppen zijn alleen "Bel of app" en "Bel mij terug" (check-knoppen.js) */
-    return '<a href="' + esc(P.GOOGLE_REVIEW_URL) + '" class="tekstlink" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:48px;font-size:1.05rem;">Schrijf een review op Google &rarr;</a>';
+    return '<a href="' + esc(P.GOOGLE_REVIEW_URL) + '" class="tekstlink" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:48px;font-size:var(--fs-m);">Schrijf een review op Google&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></a>';
   },
   /* Ervaringen op de homepages: alleen een link naar de echte reviews op Google, geen
      citaten of sterren op de site zelf. Leeg tot GOOGLE_REVIEWS_URL is ingevuld. */
@@ -346,13 +346,13 @@ const SJABLONEN = {
   },
   'review-doorsturen-link': function () {
     var doel = leeg(P.GOOGLE_REVIEW_URL) ? 'https://belastinghulpzaanstad.nl/beoordeling/' : P.GOOGLE_REVIEW_URL;
-    return '<a href="' + esc(doel) + '">Verder naar de reviewpagina &rarr;</a>';
+    return '<a href="' + esc(doel) + '">Verder naar de reviewpagina</a>';
   },
   'achtergrond-stan': function () {
-    return leeg(P.ACHTERGROND_STAN) ? '' : '<p style="line-height:1.75;color:var(--clr-bark);font-size:1.02rem;margin-bottom:12px;">' + esc(P.ACHTERGROND_STAN) + '</p>';
+    return leeg(P.ACHTERGROND_STAN) ? '' : '<p style="line-height:1.7;color:var(--clr-bark);font-size:var(--fs-m);margin-bottom:var(--r-3);">' + esc(P.ACHTERGROND_STAN) + '</p>';
   },
   'achtergrond-stan-en': function () {
-    return leeg(P.ACHTERGROND_STAN_EN) ? '' : '<p style="line-height:1.75;color:var(--clr-bark);font-size:1.02rem;margin-bottom:12px;">' + esc(P.ACHTERGROND_STAN_EN) + '</p>';
+    return leeg(P.ACHTERGROND_STAN_EN) ? '' : '<p style="line-height:1.7;color:var(--clr-bark);font-size:var(--fs-m);margin-bottom:var(--r-3);">' + esc(P.ACHTERGROND_STAN_EN) + '</p>';
   },
   'correctie-2021-einddatum': function () {
     return leeg(P.EINDDATUM_CORRECTIE_2021) ? '' : ' De uiterste datum is ' + esc(P.EINDDATUM_CORRECTIE_2021) + ': dan moet uw verzoek over 2021 bij de Belastingdienst binnen zijn. Wacht daarom niet tot de laatste week.';
@@ -438,7 +438,7 @@ const vervallenNu = [];
     'a{display:inline-block;background:#15756A;color:#fff;text-decoration:none;padding:12px 22px;border-radius:100px;font-weight:700;}\n</style>\n' +
     '<script type="application/ld+json">\n{"@id": "' + BASIS_URL + '/#business"}\n</script>\n' +
     '<script src="/js/consent.js" defer></script>\n<script src="/js/tellingen.js" defer></script>\n</head>\n<body>\n  <div class="box">\n' +
-    '    <h1>' + esc(v.titel) + '</h1>\n    <p>' + esc(v.tekst) + '</p>\n    <a href="' + doel + '">' + esc(v.linktekst) + ' &rarr;</a>\n  </div>\n</body>\n</html>\n';
+    '    <h1>' + esc(v.titel) + '</h1>\n    <p>' + esc(v.tekst) + '</p>\n    <a href="' + doel + '">' + esc(v.linktekst) + '</a>\n  </div>\n</body>\n</html>\n';
   vervallenNu.push(v.pad);
   if (!CHECK) fs.writeFileSync(f, html);
 });
@@ -571,7 +571,7 @@ for (const f of walk(ROOT, [])) {
         bronnen.push({ url: c.bron_url, label: label });
       });
       const getoond = bronnen.slice(0, 5).map(function (b) { return '<a href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">' + esc(b.label) + '</a>'; });
-      blok = '<p style="font-size:0.9rem;color:var(--clr-bark);margin:12px 0 0;"><strong>Gecontroleerd:</strong> de bedragen op deze pagina hebben wij op ' +
+      blok = '<p style="font-size:var(--fs-s);color:var(--clr-bark);margin:var(--r-3) 0 0;"><strong>Gecontroleerd:</strong> de bedragen op deze pagina hebben wij op ' +
         datumTekst(datum, 'nl') + ' nagekeken bij ' + (getoond.length > 1 ? getoond.slice(0, -1).join(', ') + ' en ' + getoond[getoond.length - 1] : getoond[0]) +
         (bronnen.length > 5 ? ', en nog ' + (bronnen.length - 5) + ' andere officiële bron' + (bronnen.length - 5 > 1 ? 'nen' : '') : '') + '.</p>';
     }

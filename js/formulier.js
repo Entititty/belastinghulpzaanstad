@@ -48,21 +48,11 @@
   function maakMelding(soort, tekst) {
     var gelukt = soort === 'ok';
     var box = document.createElement('div');
-    box.className = 'form-melding';
+    box.className = 'form-melding' + (gelukt ? '' : ' form-melding--fout');
     box.setAttribute('role', gelukt ? 'status' : 'alert');
     box.setAttribute('tabindex', '-1');
-    box.style.cssText = [
-      'margin:0 0 22px',
-      'padding:16px 18px',
-      'border-radius:12px',
-      'font-size:1rem',
-      'line-height:1.5',
-      'font-weight:600',
-      'background:' + (gelukt ? '#e6f5f3' : '#fff3d6'),
-      'color:' + (gelukt ? '#14695f' : '#8b5a00'),
-      'border:2px solid ' + (gelukt ? '#14695f' : '#8b5a00')
-    ].join(';');
-    box.textContent = (gelukt ? '✓ ' : '! ') + (tekst || T[soort]);
+    box.style.cssText = 'margin:0 0 var(--r-5);font-weight:600';
+    box.textContent = tekst || T[soort];
     return box;
   }
 

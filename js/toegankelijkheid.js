@@ -34,19 +34,19 @@
     var regels = [
     'html[data-fontscale="l"]{font-size:20px}',
     'html[data-fontscale="xl"]{font-size:23px}',
-    '.ts-switch{position:fixed;right:16px;bottom:88px;z-index:9998;display:flex;align-items:center;gap:5px;background:#fff;border:1px solid rgba(44,37,32,0.15);border-radius:100px;padding:5px 9px;box-shadow:0 4px 16px rgba(44,37,32,0.18)}',
-    '.ts-switch-label{font-size:0.78rem;color:#6b5e50}',
-    '.ts-switch button{min-width:48px;min-height:48px;border:1px solid rgba(44,37,32,0.18);background:#faf8f4;border-radius:8px;font-weight:700;color:#2c2520;cursor:pointer;line-height:1}',
+    '.ts-switch{position:fixed;right:16px;bottom:88px;z-index:9998;display:flex;align-items:center;gap:var(--r-1);background:#fff;border:var(--rand);border-radius:var(--radius-pill);padding:var(--r-1) var(--r-2);box-shadow:0 4px 16px rgba(44,37,32,0.18)}',
+    '.ts-switch-label{font-size:var(--fs-s);color:#6b5e50}',
+    '.ts-switch button{min-width:48px;min-height:48px;border:var(--rand);background:#faf8f4;border-radius:var(--radius-s);font-weight:700;color:#2c2520;cursor:pointer;line-height:1}',
     '.ts-switch button[aria-pressed="true"]{background:#15756a;color:#fff;border-color:#15756a}',
     '.bhz-mobilebar{display:none}',
-    '@media(max-width:600px){.ts-switch{right:8px;bottom:80px;padding:4px 6px;gap:3px}.ts-switch-label{display:none}.ts-switch button{min-width:48px;min-height:48px;font-size:0.9rem}}',
+    '@media(max-width:600px){.ts-switch{right:8px;bottom:80px;padding:var(--r-1) var(--r-1);gap:var(--r-1)}.ts-switch-label{display:none}.ts-switch button{min-width:48px;min-height:48px;font-size:var(--fs-s)}}',
     '@media(max-width:768px){',
-    '.bhz-mobilebar{display:flex;align-items:stretch;position:fixed;left:0;right:0;bottom:0;z-index:9997;background:#fff;border-top:1px solid rgba(44,37,32,0.12);box-shadow:0 -2px 12px rgba(44,37,32,0.12)}',
-    '.bhz-mobilebar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:6px 4px;text-decoration:none;color:#2c2520;font-size:0.8rem;font-weight:700}',
+    '.bhz-mobilebar{display:flex;align-items:stretch;position:fixed;left:0;right:0;bottom:0;z-index:9997;background:#fff;border-top:var(--rand);box-shadow:0 -2px 12px rgba(44,37,32,0.12)}',
+    '.bhz-mobilebar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:var(--r-1) var(--r-1);text-decoration:none;color:#2c2520;font-size:var(--fs-s);font-weight:700}',
     '.bhz-mobilebar a.bel{background:#15756a;color:#fff}',
     '.bhz-mobilebar a.wa{background:#188741;color:#fff}',
-    '.bhz-mobilebar .of{align-self:center;position:relative;z-index:1;margin:0 -10px;padding:2px 5px;border-radius:100px;background:#fff;color:#2c2520;font-size:0.7rem;font-weight:800;line-height:1;box-shadow:0 1px 4px rgba(44,37,32,0.25)}',
-    '.bhz-mobilebar .ic{font-size:1.2rem}',
+    '.bhz-mobilebar .of{align-self:center;position:relative;z-index:1;margin:0 -16px;padding:2px var(--r-1);border-radius:var(--radius-pill);background:#fff;color:#2c2520;font-size:var(--fs-s);font-weight:800;line-height:1;box-shadow:0 1px 4px rgba(44,37,32,0.25)}',
+    '.bhz-mobilebar .ic{font-size:var(--fs-l)}',
     'body{padding-bottom:56px}',
     '.wa-float,.boa-zweef{display:none !important}',
     '.ts-switch{bottom:64px}',
@@ -136,10 +136,10 @@
     bar.setAttribute('aria-label', EN ? 'Quick contact' : 'Snel contact');
     var terug = document.getElementById('terugbellen') ? '#terugbellen' : '/contact/#terugbellen';
     bar.innerHTML =
-      '<a class="bel" href="tel:+31619711848" rel="nofollow"><span class="ic" aria-hidden="true">📞</span>' + (EN ? 'Call' : 'Bel') + '</a>' +
+      '<a class="bel" href="tel:+31619711848" rel="nofollow"><i class="ic ic--tel" aria-hidden="true"></i>' + (EN ? 'Call' : 'Bel') + '</a>' +
       '<span class="of" aria-hidden="true">' + (EN ? 'or' : 'of') + '</span>' +
-      '<a class="wa" href="https://wa.me/31619711848' + (EN ? '?text=Hi!%20I%20have%20a%20question.' : '') + '" rel="nofollow" aria-label="' + (EN ? 'WhatsApp' : 'App via WhatsApp') + '"><span class="ic" aria-hidden="true">💬</span>' + (EN ? 'WhatsApp' : 'App') + '</a>' +
-      '<a href="' + terug + '"><span class="ic" aria-hidden="true">📅</span>' + (EN ? 'Call me back' : 'Bel mij terug') + '</a>';
+      '<a class="wa" href="https://wa.me/31619711848' + (EN ? '?text=Hi!%20I%20have%20a%20question.' : '') + '" rel="nofollow" aria-label="' + (EN ? 'WhatsApp' : 'App via WhatsApp') + '"><i class="ic ic--app" aria-hidden="true"></i>' + (EN ? 'WhatsApp' : 'App') + '</a>' +
+      '<a href="' + terug + '"><i class="ic ic--dag" aria-hidden="true"></i>' + (EN ? 'Call me back' : 'Bel mij terug') + '</a>';
     document.body.appendChild(bar);
     ruimteOnderBalk(bar);
   }

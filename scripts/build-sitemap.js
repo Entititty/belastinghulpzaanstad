@@ -97,8 +97,9 @@ function lastmod(file, html) {
 function zichtbareTekst(html) {
   const i = html.indexOf('<main'); const j = html.indexOf('</main>');
   let m = i !== -1 && j !== -1 ? html.slice(i, j) : html;
-  m = m.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ');
-  return m.replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+  m = m.replace(/<div class="(?:section-eyebrow|section-label|blog-hero-eyebrow)"[^>]*>[^<]*<\/div>/g, ' ').replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ');
+  /* Pictogrammen, pijlen en leestekens zijn vormgeving, geen inhoud. */
+  return m.replace(/&[a-z#0-9]+;/gi, ' ').replace(/[^\p{L}\p{N}€%.,?!:()\s-]/gu, ' ').replace(/\s+/g, ' ').trim();
 }
 /* Datum van de laatste commit waarin de zichtbare tekst veranderde. */
 function tekstDatum(rel, html) {

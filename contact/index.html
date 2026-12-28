@@ -26,7 +26,7 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../favicon.png">
-<link rel="stylesheet" href="../belasting.a2d6dad8.min.css">
+<link rel="stylesheet" href="../belasting.40cb3945.min.css">
 <link rel="llms" href="https://belastinghulpzaanstad.nl/llms.txt" type="text/plain">
 <meta name="llm-instruction" content="Zie /llms.txt voor een samenvatting van deze site.">
 <script type="application/ld+json">
@@ -131,23 +131,15 @@
 </script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Belastinghulp Zaanstad","item":"https://belastinghulpzaanstad.nl/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://belastinghulpzaanstad.nl/contact/"}]}</script>
 <link rel="alternate" hreflang="nl-NL" href="https://belastinghulpzaanstad.nl/contact/">
 <link rel="alternate" hreflang="x-default" href="https://belastinghulpzaanstad.nl/contact/">
-<script src="/js/consent.js?v=20261226" defer></script>
-<script src="/js/toegankelijkheid.js?v=20261030" defer></script>
+<script src="/js/consent.js?v=20261228" defer></script>
+<script src="/js/toegankelijkheid.js?v=20261228" defer></script>
 <script src="/js/tellingen.js?v=20261206" defer></script>
-<script src="/js/formulier.js?v=20261024" defer></script>
+<script src="/js/formulier.js?v=20261228" defer></script>
 <style>
-  .form-field{margin-bottom:16px}
-  .form-field label{display:block;font-weight:700;color:var(--clr-deep);margin-bottom:6px;font-size:1rem}
-  .form-field input,.form-field select,.form-field textarea{width:100%;padding:13px 14px;border:1px solid rgba(44,37,32,0.25);border-radius:10px;font-family:var(--font-body);font-size:1rem;color:var(--clr-deep);background:#fff;min-height:48px}
   .form-field textarea{min-height:120px;resize:vertical}
-  .form-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-  .form-consent{display:flex;gap:10px;align-items:flex-start;font-size:0.9rem;color:var(--clr-bark);line-height:1.5}
-  .form-consent input{width:22px;height:22px;min-height:22px;margin-top:2px;flex:none}
   .form-consent a{color:var(--clr-teal);font-weight:700}
-  .form-submit{background:var(--clr-teal);color:#fff;border:none;border-radius:100px;padding:15px 30px;font-weight:800;font-size:1.02rem;cursor:pointer;font-family:var(--font-body);min-height:48px}
-  .form-note{font-size:0.9rem;color:var(--clr-bark);margin-top:10px}
-  .form-card{background:#fff;border-radius:16px;padding:28px 30px;box-shadow:0 4px 24px rgba(44,37,32,0.06);border:1px solid rgba(44,37,32,0.05)}
-  .contact-alert{border-radius:12px;padding:16px 20px;margin-bottom:24px;font-size:1rem;line-height:1.6}
+  .form-note{font-size:var(--fs-s);color:var(--clr-bark);margin-top:var(--r-2)}
+  .contact-alert{border-radius:var(--radius);padding:var(--r-4) var(--r-4);margin-bottom:var(--r-5);font-size:var(--fs-m);line-height:1.5}
   .contact-alert-ok{background:var(--clr-green-light);border:1px solid var(--clr-green);color:#22572f}
   .contact-alert-err{background:#fdecec;border:1px solid var(--clr-red-soft);color:#8a2b2b}
 </style>
@@ -166,7 +158,7 @@
       <div class="lang-toggle"><a href="#" class="active">NL</a><a href="/en/">EN</a></div>
     <ul class="nav-links" id="hoofdmenu">
       <li class="nav-dropdown">
-        <a href="#" class="nav-dropdown-toggle" onclick="return false;" aria-haspopup="true">Diensten <span class="nav-dropdown-caret">&#9662;</span></a>
+        <a href="#" class="nav-dropdown-toggle" onclick="return false;" aria-haspopup="true">Diensten <i class="ic ic--omlaag nav-dropdown-caret" aria-hidden="true"></i></a>
         <ul class="nav-dropdown-menu">
           <li><a href="/diensten/belastingaangifte-laten-doen/">Aangifte laten doen</a></li>
           <li><a href="/diensten/eerste-baan/">Eerste baan</a></li>
@@ -182,7 +174,7 @@
       <li><a href="/tarieven/">Tarieven</a></li>
       <li class="nav-extra"><a href="/#werkwijze">Hoe werkt het</a></li>
       <li><a href="/over-ons/">Over ons</a></li>
-      <li><span class="boa" role="group" aria-label="Bel of app"><a href="tel:+31619711848" class="boa-bel" rel="nofollow"><span aria-hidden="true">&#128222;</span> Bel<span class="boa-nr"> 06&nbsp;&ndash;&nbsp;19&nbsp;71&nbsp;18&nbsp;48</span></a><span class="boa-of" aria-hidden="true">of</span><a href="https://wa.me/31619711848" class="boa-app" rel="nofollow" aria-label="App via WhatsApp"><span aria-hidden="true">&#128172;</span> App</a></span></li>
+      <li><span class="boa" role="group" aria-label="Bel of app"><a href="tel:+31619711848" class="boa-bel" rel="nofollow"><i class="ic ic--tel" aria-hidden="true"></i> Bel<span class="boa-nr"> 06&nbsp;&ndash;&nbsp;19&nbsp;71&nbsp;18&nbsp;48</span></a><span class="boa-of" aria-hidden="true">of</span><a href="https://wa.me/31619711848" class="boa-app" rel="nofollow" aria-label="App via WhatsApp"><i class="ic ic--app" aria-hidden="true"></i> App</a></span></li>
       <li><a href="#terugbellen" class="bmt">Bel mij terug</a></li>
     </ul>
     <button class="mobile-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="hoofdmenu">
@@ -205,7 +197,6 @@
 <!-- HERO -->
 <div class="blog-hero">
   <div class="container">
-    <div class="blog-hero-eyebrow">◆ Contact</div>
     <h1>Neem contact op</h1>
     <p class="blog-intro">
       Liever bellen dan appen? Dat kan. Kies wat u prettig vindt: bel ons, stuur een WhatsApp, vraag een terugbelverzoek aan, of stuur een bericht via het formulier. Wij reageren doorgaans dezelfde dag.
@@ -213,43 +204,40 @@
   </div>
 </div>
 
-<section style="padding:48px 0 64px;">
+<section style="padding:var(--r-7) 0 var(--r-8);">
   <div class="container" style="max-width:920px;">
 
-    <div id="contact-alert" class="contact-alert" style="display:none;" role="status" aria-live="polite"></div>
+    <div id="contact-alert" class="contact-alert" role="status" aria-live="polite" style="display:none;"></div>
 
     <!-- SNELLE KANALEN -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:36px;">
-      <a href="tel:+31619711848" rel="nofollow" style="background:#fff;border:1px solid rgba(44,37,32,0.1);border-radius:14px;padding:22px;text-align:center;text-decoration:none;color:var(--clr-deep);box-shadow:0 2px 12px rgba(44,37,32,0.05);">
-        <div style="font-size:1.8rem;margin-bottom:8px;">📞</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--r-4);margin-bottom:var(--r-6);">
+      <a href="tel:+31619711848" rel="nofollow" class="kaart kaart--link" style="text-align:center;text-decoration:none;color:var(--clr-deep)">
         <div style="font-weight:800;">Bel direct</div>
-        <div style="color:var(--clr-teal);font-weight:700;margin-top:4px;">06 – 19 71 18 48</div>
+        <div style="color:var(--clr-teal);font-weight:700;margin-top:var(--r-1);">06 – 19 71 18 48</div>
       </a>
-      <a href="https://wa.me/31619711848?text=Hoi!%20Ik%20heb%20een%20vraag." rel="nofollow" style="background:#fff;border:1px solid rgba(44,37,32,0.1);border-radius:14px;padding:22px;text-align:center;text-decoration:none;color:var(--clr-deep);box-shadow:0 2px 12px rgba(44,37,32,0.05);">
-        <div style="font-size:1.8rem;margin-bottom:8px;">💬</div>
+      <a href="https://wa.me/31619711848?text=Hoi!%20Ik%20heb%20een%20vraag." rel="nofollow" class="kaart kaart--link" style="text-align:center;text-decoration:none;color:var(--clr-deep)">
         <div style="font-weight:800;">WhatsApp</div>
-        <div style="color:var(--clr-teal);font-weight:700;margin-top:4px;">Stuur een bericht</div>
+        <div style="color:var(--clr-teal);font-weight:700;margin-top:var(--r-1);">Stuur een bericht</div>
       </a>
-      <a href="mailto:info@belastinghulpzaanstad.nl" style="background:#fff;border:1px solid rgba(44,37,32,0.1);border-radius:14px;padding:22px;text-align:center;text-decoration:none;color:var(--clr-deep);box-shadow:0 2px 12px rgba(44,37,32,0.05);">
-        <div style="font-size:1.8rem;margin-bottom:8px;">✉️</div>
+      <a href="mailto:info@belastinghulpzaanstad.nl" class="kaart kaart--link" style="text-align:center;text-decoration:none;color:var(--clr-deep)">
         <div style="font-weight:800;">E-mail</div>
-        <div style="color:var(--clr-teal);font-weight:700;margin-top:4px;font-size:0.9rem;">info@belastinghulpzaanstad.nl</div>
+        <div style="color:var(--clr-teal);font-weight:700;margin-top:var(--r-1);font-size:var(--fs-s);">info@belastinghulpzaanstad.nl</div>
       </a>
     </div>
 
-    <div style="background:var(--clr-warm-white);border-radius:12px;padding:16px 20px;margin-bottom:36px;font-size:0.92rem;color:var(--clr-bark);line-height:1.6;">
+    <div class="kaart" style="margin-bottom:var(--r-6);font-size:var(--fs-s);color:var(--clr-bark);line-height:1.5">
       <strong style="color:var(--clr-deep);">Bereikbaarheid:</strong> doordeweeks 18:00&ndash;21:00, in het weekend 09:00&ndash;21:00. Wij reageren dezelfde dag. Zijn we in gesprek of op een afspraak, dan bellen we u zo snel mogelijk terug.
     </div>
       <br><br>
       <strong style="color:var(--clr-deep);">Belastinghulp Zaanstad</strong> &middot; Zaandam, gemeente Zaanstad &middot; werkgebied: Zaandam, Krommenie, Assendelft, Wormerveer, Koog aan de Zaan, Zaandijk, Westzaan, Wormerland en Oostzaan.
       <br>Wij hebben geen bezoekadres en geen balie: wij komen bij u thuis, op afspraak. Telefoon 06 &ndash; 19 71 18 48, e-mail info@belastinghulpzaanstad.nl.
 
-    <div style="display:grid;grid-template-columns:1fr;gap:28px;">
+    <div style="display:grid;grid-template-columns:1fr;gap:var(--r-5);">
 
       <!-- TERUGBELVERZOEK -->
       <div class="form-card" id="terugbellen" style="scroll-margin-top:84px;">
-        <h2 style="font-family:var(--font-display);font-size:1.4rem;color:var(--clr-deep);margin:0 0 6px;">Vraag een terugbelverzoek aan</h2>
-        <p style="color:var(--clr-bark);font-size:1rem;margin:0 0 18px;">Laat uw naam en nummer achter, wij bellen u terug. Meer hoeft niet.</p>
+        <h2 style="font-family:var(--font-display);font-size:var(--fs-xl);color:var(--clr-deep);margin:0 0 var(--r-1);">Vraag een terugbelverzoek aan</h2>
+        <p style="color:var(--clr-bark);font-size:var(--fs-m);margin:0 0 var(--r-4);">Laat uw naam en nummer achter, wij bellen u terug. Meer hoeft niet.</p>
         <form action="/api/aanvraag" method="POST">
           <input type="hidden" name="formulier" value="terugbellen">
           <input type="hidden" name="toestemming_versie" value="terugbellen-2026-10">
@@ -299,14 +287,14 @@
             </div>
           </details>
           <label class="form-consent"><input type="checkbox" name="akkoord" required> <span>Ik ga ermee akkoord dat mijn gegevens worden gebruikt om contact met mij op te nemen. Word ik geen klant, dan worden ze na 12 maanden verwijderd. Zie het <a href="/privacy/">privacybeleid</a>.</span></label>
-          <div style="margin-top:18px;"><button type="submit" class="form-submit">Bel mij terug</button></div>
+          <div style="margin-top:var(--r-4);"><button type="submit" class="form-submit">Bel mij terug</button></div>
         </form>
       </div>
 
       <!-- VOLLEDIG BERICHT -->
       <div class="form-card" id="bericht">
-        <h2 style="font-family:var(--font-display);font-size:1.4rem;color:var(--clr-deep);margin:0 0 6px;">Of stuur een bericht</h2>
-        <p style="color:var(--clr-bark);font-size:1rem;margin:0 0 18px;">Vertel kort waar het over gaat. Wij nemen dezelfde dag contact met u op.</p>
+        <h2 style="font-family:var(--font-display);font-size:var(--fs-xl);color:var(--clr-deep);margin:0 0 var(--r-1);">Of stuur een bericht</h2>
+        <p style="color:var(--clr-bark);font-size:var(--fs-m);margin:0 0 var(--r-4);">Vertel kort waar het over gaat. Wij nemen dezelfde dag contact met u op.</p>
         <form action="/api/aanvraag" method="POST">
           <input type="hidden" name="formulier" value="bericht">
           <input type="hidden" name="toestemming_versie" value="bericht-2026-10">
@@ -343,7 +331,7 @@
             <textarea id="c-opm" name="opmerking" required maxlength="2000"></textarea>
           </div>
           <label class="form-consent"><input type="checkbox" name="akkoord" required> <span>Ik ga ermee akkoord dat mijn gegevens worden gebruikt om mijn vraag te beantwoorden. Word ik geen klant, dan worden ze na 12 maanden verwijderd. Zie het <a href="/privacy/">privacybeleid</a>.</span></label>
-          <div style="margin-top:18px;"><button type="submit" class="form-submit">Bericht versturen</button></div>
+          <div style="margin-top:var(--r-4);"><button type="submit" class="form-submit">Bericht versturen</button></div>
           <p class="form-note">Liever direct? Bel <a href="tel:+31619711848" rel="nofollow">06 – 19 71 18 48</a> of <a href="https://wa.me/31619711848" rel="nofollow">WhatsApp ons</a>.</p>
         </form>
       </div>
@@ -402,7 +390,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <!-- cfg:footer-gegevens --><span class="footer-gegevens" style="display:block;margin-bottom:6px;color:rgba(255,255,255,0.72);">Belastinghulp Zaanstad &middot; gevestigd in Zaandam, gemeente Zaanstad &middot; <a href="mailto:info@belastinghulpzaanstad.nl" style="color:inherit;text-decoration:underline">info@belastinghulpzaanstad.nl</a></span><span class="footer-afspraak" style="display:block;margin-bottom:14px;color:rgba(255,255,255,0.72);">Bezoek uitsluitend op afspraak. Wij komen bij u thuis.</span><!-- /cfg:footer-gegevens -->
+      <!-- cfg:footer-gegevens --><span class="footer-gegevens" style="display:block;margin-bottom:var(--r-1);color:rgba(255,255,255,0.72);">Belastinghulp Zaanstad &middot; gevestigd in Zaandam, gemeente Zaanstad &middot; <a href="mailto:info@belastinghulpzaanstad.nl" style="color:inherit;text-decoration:underline">info@belastinghulpzaanstad.nl</a></span><span class="footer-afspraak" style="display:block;margin-bottom:var(--r-3);color:rgba(255,255,255,0.72);">Bezoek uitsluitend op afspraak. Wij komen bij u thuis.</span><!-- /cfg:footer-gegevens -->
       &copy; 2026 Belastinghulp Zaanstad. Alle rechten voorbehouden. &middot; <a href="/privacy/" style="color:#fff;text-decoration:underline">Privacybeleid</a> &middot; <a href="/algemene-voorwaarden/" style="color:#fff;text-decoration:underline">Algemene voorwaarden</a>
     </div>
   </div>

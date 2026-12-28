@@ -30,21 +30,15 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../favicon.png">
-<link rel="stylesheet" href="../belasting.a2d6dad8.min.css">
+<link rel="stylesheet" href="../belasting.40cb3945.min.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SpeakableSpecification","cssSelector":["h1","h2",".blog-card h3"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Belastinghulp Zaanstad","item":"https://belastinghulpzaanstad.nl/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://belastinghulpzaanstad.nl/blog/"}]}</script>
 <link rel="llms" href="https://belastinghulpzaanstad.nl/llms.txt" type="text/plain">
 <meta name="llm-instruction" content="Zie /llms.txt voor een samenvatting van deze site.">
 <style>
-.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;}
-.blog-card{display:block;background:#fff;border-radius:12px;padding:26px;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(44,37,32,0.07);transition:transform 0.2s ease,box-shadow 0.2s ease;border:1px solid rgba(44,37,32,0.05);}
-.blog-card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(44,37,32,0.12);}
-.blog-card-tag{font-size:0.85rem;font-weight:700;color:var(--clr-teal);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;}
-.blog-card h3{font-size:1rem;font-family:var(--font-display);font-weight:600;color:var(--clr-deep);margin-bottom:10px;line-height:1.45;}
-.blog-card p{font-size:1rem;color:var(--clr-bark);line-height:1.6;margin-bottom:16px;}
-.blog-card-link{font-size:1rem;color:var(--clr-teal);font-weight:700;}
-@media(max-width:900px){.blog-grid{grid-template-columns:repeat(2,1fr);}}
-@media(max-width:600px){.blog-grid{grid-template-columns:1fr;}}
+.blog-card-tag{font-size:var(--fs-s);font-weight:700;color:var(--clr-teal);margin-bottom:var(--r-2);}
+
+
 </style>
 <link rel="alternate" hreflang="nl-NL" href="https://belastinghulpzaanstad.nl/blog/">
 <link rel="alternate" hreflang="en" href="https://belastinghulpzaanstad.nl/en/blog/">
@@ -149,8 +143,8 @@
   ]
 }
 </script>
-<script src="/js/consent.js?v=20261226" defer></script>
-<script src="/js/toegankelijkheid.js?v=20261030" defer></script>
+<script src="/js/consent.js?v=20261228" defer></script>
+<script src="/js/toegankelijkheid.js?v=20261228" defer></script>
 <script src="/js/tellingen.js?v=20261206" defer></script>
 </head>
 <body>
@@ -162,7 +156,7 @@
       <div class="lang-toggle"><a href="#" class="active">NL</a><a href="/en/blog/">EN</a></div>
     <ul class="nav-links" id="hoofdmenu">
       <li class="nav-dropdown">
-        <a href="#" class="nav-dropdown-toggle" onclick="return false;" aria-haspopup="true">Diensten <span class="nav-dropdown-caret">&#9662;</span></a>
+        <a href="#" class="nav-dropdown-toggle" onclick="return false;" aria-haspopup="true">Diensten <i class="ic ic--omlaag nav-dropdown-caret" aria-hidden="true"></i></a>
         <ul class="nav-dropdown-menu">
           <li><a href="/diensten/belastingaangifte-laten-doen/">Aangifte laten doen</a></li>
           <li><a href="/diensten/eerste-baan/">Eerste baan</a></li>
@@ -178,7 +172,7 @@
       <li><a href="/tarieven/">Tarieven</a></li>
       <li class="nav-extra"><a href="/#werkwijze">Hoe werkt het</a></li>
       <li><a href="/over-ons/">Over ons</a></li>
-      <li><span class="boa" role="group" aria-label="Bel of app"><a href="tel:+31619711848" class="boa-bel" rel="nofollow"><span aria-hidden="true">&#128222;</span> Bel<span class="boa-nr"> 06&nbsp;&ndash;&nbsp;19&nbsp;71&nbsp;18&nbsp;48</span></a><span class="boa-of" aria-hidden="true">of</span><a href="https://wa.me/31619711848" class="boa-app" rel="nofollow" aria-label="App via WhatsApp"><span aria-hidden="true">&#128172;</span> App</a></span></li>
+      <li><span class="boa" role="group" aria-label="Bel of app"><a href="tel:+31619711848" class="boa-bel" rel="nofollow"><i class="ic ic--tel" aria-hidden="true"></i> Bel<span class="boa-nr"> 06&nbsp;&ndash;&nbsp;19&nbsp;71&nbsp;18&nbsp;48</span></a><span class="boa-of" aria-hidden="true">of</span><a href="https://wa.me/31619711848" class="boa-app" rel="nofollow" aria-label="App via WhatsApp"><i class="ic ic--app" aria-hidden="true"></i> App</a></span></li>
       <li><a href="/contact/#terugbellen" class="bmt">Bel mij terug</a></li>
     </ul>
     <button class="mobile-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="hoofdmenu"><span></span><span></span><span></span></button>
@@ -191,247 +185,246 @@
 
 <div class="blog-hero">
   <div class="container">
-    <div class="blog-hero-eyebrow">◆ Kennisbank</div>
     <h1>Alle artikelen over belasting, toeslagen en kortingen</h1>
     <p class="blog-intro">Praktische uitleg over belastingaangifte, heffingskortingen, toeslagen en meer – speciaal geschreven voor senioren en starters in Zaanstad.</p>
   </div>
 </div>
 
-<div class="container" style="padding-top:20px;padding-bottom:80px;">
+<div class="container" style="padding-top:var(--r-4);padding-bottom:var(--r-8);">
 
-  <h2 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:8px;color:var(--clr-deep);">⏰ Deadlines &amp; uitstel</h2>
+  <h2 style="font-family:var(--font-display);font-size:var(--fs-xl);margin-bottom:var(--r-2);color:var(--clr-deep);"><i class="ic ic--klok" aria-hidden="true"></i> Deadlines &amp; uitstel</h2>
   <div class="blog-grid">
     <a href="einddatum-belastingaangifte/" class="blog-card">
-      <div class="blog-card-tag" style="color:#a85e17;">Deadline</div>
+      <div class="blog-card-tag" style="color:var(--clr-orange);">Deadline</div>
       <h3>Wanneer belastingaangifte doen in 2027? 1 maart tot 1 mei</h3>
       <p>Uiterlijk 1 mei. Vóór 1 april aangifte = vóór 1 juli bericht. Met uitstel tot 1 september, en wat te doen als u te laat bent.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="uitstel-belastingaangifte-aanvragen/" class="blog-card">
-      <div class="blog-card-tag" style="color:#a85e17;">Uitstel</div>
+      <div class="blog-card-tag" style="color:var(--clr-orange);">Uitstel</div>
       <h3>Uitstel belastingaangifte aanvragen: gratis, tot 1 september</h3>
       <p>Gratis uitstel tot 1 september, of via een adviseur nog langer. Zo regelt u het.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="te-laat-belastingaangifte/" class="blog-card">
       <div class="blog-card-tag">Boetes</div>
       <h3>Te laat met uw aangifte? Verzuimboete en wat u nu doet</h3>
       <p>Welke boetes krijgt u en hoe voorkomt u hogere kosten? Wij helpen ook bij late aangiftes.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
   </div>
 
-  <h2 style="font-family:var(--font-display);font-size:1.3rem;margin-top:56px;margin-bottom:8px;color:var(--clr-deep);">Senioren &amp; AOW</h2>
+  <h2 style="font-family:var(--font-display);font-size:var(--fs-xl);margin-top:var(--r-7);margin-bottom:var(--r-2);color:var(--clr-deep);">Senioren &amp; AOW</h2>
   <div class="blog-grid">
     <a href="belastingaangifte-senioren/" class="blog-card">
       <div class="blog-card-tag">Senioren</div>
       <h3>Belastingaangifte voor senioren 2026: gids voor AOW’ers</h3>
       <p>Wat u moet opgeven, welke kortingen u verdient en waarom aangifte loont – ook bij alleen AOW.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="aow-2026/" class="blog-card">
       <div class="blog-card-tag">Senioren</div>
       <h3>AOW 2026: bruto per maand en per jaar, netto en betaaldata</h3>
       <p>De AOW-bedragen van januari en juli 2026, het vakantiegeld, en wat u netto overhoudt.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="aow-en-belasting/" class="blog-card">
       <div class="blog-card-tag">AOW</div>
       <h3>AOW en belasting 2026: hoeveel belasting betaalt u?</h3>
       <p>Is AOW belast? Welk tarief geldt, welke kortingen zijn er en wanneer krijgt u geld terug?</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
   </div>
 
-  <h2 style="font-family:var(--font-display);font-size:1.3rem;margin-top:56px;margin-bottom:8px;color:var(--clr-deep);">Toeslagen &amp; kortingen</h2>
+  <h2 style="font-family:var(--font-display);font-size:var(--fs-xl);margin-top:var(--r-7);margin-bottom:var(--r-2);color:var(--clr-deep);">Toeslagen &amp; kortingen</h2>
   <div class="blog-grid">
     <a href="huurtoeslag-student/" class="blog-card">
       <div class="blog-card-tag">Toeslagen</div>
       <h3>Huurtoeslag als student of jongere: hoeveel krijgt u?</h3>
       <p>Vanaf 18 jaar, onder 21 met een lagere huurgrens. Kamer of studio, studiefinanciering en rekenvoorbeelden.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="alleenstaande-ouderkorting/" class="blog-card">
       <div class="blog-card-tag">Kortingen</div>
       <h3>Alleenstaande ouderkorting 2026: afgeschaft, dit krijgt u nu</h3>
       <p>Afgeschaft in 2015. Wat alleenstaande ouders nu krijgen: de alleenstaande-ouderkop en de IACK.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="kindgebonden-budget/" class="blog-card">
       <div class="blog-card-tag">Toeslagen</div>
       <h3>Kindgebonden budget 2026: wat is het en heeft u recht?</h3>
       <p>Bijdrage in de kosten van kinderen tot 18 jaar. Bedragen 2026 en voorwaarden.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="zorgtoeslag-arbeidsmigranten/" class="blog-card">
       <div class="blog-card-tag">Toeslagen</div>
       <h3>Zorgtoeslag als arbeidsmigrant: voorwaarden en aanvragen</h3>
       <p>Zorgverzekering via het uitzendbureau, een partner in het buitenland, en stoppen als u Nederland verlaat.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="zorgtoeslag-aanvragen/" class="blog-card">
       <div class="blog-card-tag">Toeslagen</div>
       <h3>Zorgtoeslag vanaf 18 jaar: zo vraagt u het aan (ook 2027)</h3>
       <p>Wanneer kunt u zorgtoeslag aanvragen en hoeveel krijgt u in 2026? Voorwaarden en bedragen.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="toeslag-terugbetalen/" class="blog-card">
       <div class="blog-card-tag">Toeslagen</div>
       <h3>Toeslag terugbetalen: betalingsregeling en wat u kunt doen</h3>
       <p>Wanneer u terugbetaalt, hoe de regeling van 24 maanden werkt en wat u doet als het niet lukt.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="box-3-bezwaar-2026/" class="blog-card">
       <div class="blog-card-tag">Box 3</div>
       <h3>Box 3 bezwaar 2026: wat de Hoge Raad wel en niet betekent</h3>
       <p>Over <span data-jaar="box3_van">2021</span>–<span data-jaar="box3_tot">2024</span> mag u uw werkelijk rendement altijd opgeven, ook zonder brief of bezwaar. Zo werkt de opgaaf.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="belastingaangifte-laten-doen-kosten/" class="blog-card">
       <div class="blog-card-tag">Aangifte</div>
       <h3>Wat kost belastingaangifte laten doen? Prijzen 2026</h3>
       <p>Wat kost het om uw aangifte te laten doen (vanaf ca. <span data-prijs="aangifte">€59</span>), wat krijgt u ervoor en waarom verdient het zich vaak terug?</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="zorgtoeslag-grens/" class="blog-card">
       <div class="blog-card-tag">Toeslagen</div>
       <h3>Maximaal inkomen zorgtoeslag 2027 en 2026: €43.017 / €40.857</h3>
       <p>Wat is de inkomensgrens voor zorgtoeslag in 2026 en hoeveel ontvangt u?</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="huurtoeslag-aanvragen/" class="blog-card">
       <div class="blog-card-tag">Toeslagen</div>
       <h3>Huurtoeslag 2026: heeft u recht en hoeveel krijgt u?</h3>
       <p>Wanneer heeft u recht op huurtoeslag en hoe vraagt u het aan?</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="kinderopvangtoeslag/" class="blog-card">
       <div class="blog-card-tag">Toeslagen</div>
       <h3>Kinderopvangtoeslag 2026: voorwaarden en hoeveel u krijgt</h3>
       <p>Alles over kinderopvangtoeslag: voorwaarden, bedragen en hoe u het aanvraagt.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="heffingskortingen/" class="blog-card">
       <div class="blog-card-tag">Kortingen</div>
       <h3>Heffingskortingen 2026: welke krijgt u en hoeveel?</h3>
       <p>Welke heffingskortingen bestaan er en hoeveel kunt u ontvangen in 2026?</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
   </div>
 
-  <h2 style="font-family:var(--font-display);font-size:1.3rem;margin-top:56px;margin-bottom:8px;color:var(--clr-deep);">Aftrekposten &amp; aangifte</h2>
+  <h2 style="font-family:var(--font-display);font-size:var(--fs-xl);margin-top:var(--r-7);margin-bottom:var(--r-2);color:var(--clr-deep);">Aftrekposten &amp; aangifte</h2>
   <div class="blog-grid">
     <a href="vooraf-ingevulde-aangifte-controleren/" class="blog-card">
       <div class="blog-card-tag">Aangifte</div>
       <h3>Vooraf ingevulde aangifte controleren: waar let u op?</h3>
       <p>Veel staat al ingevuld. Zo controleert u inkomen, woning en partner, en zo past u een fout aan.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="belastingaangifte-machtigen/" class="blog-card">
       <div class="blog-card-tag">Aangifte</div>
       <h3>Iemand machtigen voor uw belastingaangifte: zo werkt het</h3>
       <p>Laat u uw aangifte doen door een ander? Zo regelt u een machtiging, zonder uw DigiD te delen.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="bezwaar-aanslag-inkomstenbelasting/" class="blog-card">
       <div class="blog-card-tag">Aanslag</div>
       <h3>Bezwaar maken tegen uw aanslag inkomstenbelasting</h3>
       <p>Klopt uw aanslag niet? 6 weken voor bezwaar, en tot 5 jaar terug om vermindering vragen.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="aangifte-inkomstenbelasting/" class="blog-card">
       <div class="blog-card-tag">Aangifte</div>
       <h3>Aangifte inkomstenbelasting doen: stap voor stap uitgelegd</h3>
       <p>Wie moet aangifte doen, hoe werkt het stap voor stap en wat zijn box 1, 2 en 3?</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="jaaropgave-loonstrook-nodig-voor-aangifte/" class="blog-card">
       <div class="blog-card-tag">Aangifte</div>
       <h3>Jaaropgave kwijt? Zo vindt u hem terug voor uw aangifte</h3>
       <p>Waar vindt u uw jaaropgave en loonstrook, en waarom heeft u ze nodig voor aangifte of toeslag?</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="hypotheekrenteaftrek-berekenen/" class="blog-card">
       <div class="blog-card-tag">Voorlopige teruggave</div>
       <h3>Hypotheekrenteaftrek berekenen: uw voordeel per maand</h3>
       <p>Hoeveel hypotheekrenteaftrek krijgt u en hoe claimt u het bij uw aangifte?</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="huurtoeslag-berekenen/" class="blog-card">
-      <div class="blog-card-tag" style="color:#15756A;">🧮 Rekentool</div>
+      <div class="blog-card-tag" style="color:#15756A;">Rekentool</div>
       <h3>Huurtoeslag berekenen 2026: hoeveel krijgt u per maand?</h3>
       <p>Check snel of u recht heeft op huurtoeslag en hoeveel u ongeveer per maand krijgt.</p>
-      <span class="blog-card-link">Naar de tool →</span>
+      <span class="blog-card-link">Naar de tool&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="/diensten/voorlopige-teruggave/" class="blog-card">
       <div class="blog-card-tag">Voorlopige teruggave</div>
       <h3>Voorlopige aanslag aanvragen: elke maand geld terug | €109</h3>
       <p>Hypotheekrenteaftrek maandelijks uitbetaald. Wanneer het geld komt en waar de hoogte van afhangt.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="zorgkosten-aftrekken/" class="blog-card">
       <div class="blog-card-tag">Aftrekposten</div>
       <h3>Zorgkosten aftrekken en terugvragen: wat mag in 2026?</h3>
       <p>Welke zorgkosten mag u aftrekken en hoeveel levert het op?</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="giften-aftrekken/" class="blog-card">
       <div class="blog-card-tag">Aftrekposten</div>
       <h3>Giften aftrekken 2026: drempel, maximum en rekenvoorbeeld</h3>
       <p>Wanneer zijn giften aftrekbaar en hoe geeft u ze op in uw aangifte?</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="belastingaangifte-tips/" class="blog-card">
       <div class="blog-card-tag">Tips</div>
       <h3>10 tips om meer belasting terug te krijgen in 2026</h3>
       <p>De beste tips om meer terug te krijgen en veelgemaakte fouten te voorkomen.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="box-3-sparen/" class="blog-card">
       <div class="blog-card-tag">Box 3</div>
       <h3>Box 3 spaargeld 2026: hoeveel belasting betaalt u?</h3>
       <p>Hoe werkt vermogensbelasting in box 3 en wanneer is het heffingsvrije vermogen van toepassing?</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="hoeveel-spaargeld-belastingvrij/" class="blog-card">
       <div class="blog-card-tag">Box 3</div>
       <h3>Hoeveel spaargeld mag u belastingvrij hebben in 2026?</h3>
       <p>Tot €59.357 (alleenstaand) of €118.714 (partners) betaalt u geen box 3-belasting. Uitleg en rekenvoorbeelden.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
   </div>
 
-  <h2 style="font-family:var(--font-display);font-size:1.3rem;margin-top:56px;margin-bottom:8px;color:var(--clr-deep);">Overig &amp; gemeentelijk</h2>
+  <h2 style="font-family:var(--font-display);font-size:var(--fs-xl);margin-top:var(--r-7);margin-bottom:var(--r-2);color:var(--clr-deep);">Overig &amp; gemeentelijk</h2>
   <div class="blog-grid">
     <a href="loonheffing-berekenen/" class="blog-card">
       <div class="blog-card-tag">Rekentool</div>
       <h3>Loonheffing berekenen 2026: zo werkt het, met rekentool</h3>
       <p>Hoe uw werkgever de loonheffing berekent, hoe u te veel ingehouden loonheffing terugvraagt, en de korting bij AOW en pensioen.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="belastingteruggave/" class="blog-card">
       <div class="blog-card-tag">Teruggave</div>
       <h3>Belastingteruggave 2026: wanneer en hoeveel krijgt u terug?</h3>
       <p>Wanneer kunt u belasting terugverwachten en hoeveel krijgt u terug?</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="woz-bezwaar-zaanstad/" class="blog-card">
       <div class="blog-card-tag">Zaanstad</div>
       <h3>WOZ-waarde Zaanstad te hoog? Zo maakt u bezwaar</h3>
       <p>WOZ te hoog? Maak bezwaar binnen 6 weken en bespaar op OZB.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="gemeentelijke-belastingen-zaanstad/" class="blog-card">
       <div class="blog-card-tag">Zaanstad</div>
       <h3>Gemeentelijke belastingen Zaanstad 2026: OZB, afval, riool</h3>
       <p>De tarieven voor 2026, wanneer de aanslag komt, betalen in termijnen, bezwaar en kwijtschelding.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
     <a href="kwijtschelding-gemeentelijke-belasting/" class="blog-card">
       <div class="blog-card-tag">Zaanstad</div>
       <h3>Kwijtschelding gemeentelijke belastingen Zaanstad 2026</h3>
       <p>Weinig inkomen? U kunt afvalstoffenheffing en rioolheffing mogelijk niet hoeven betalen.</p>
-      <span class="blog-card-link">Lees meer →</span>
+      <span class="blog-card-link">Lees meer&nbsp;<i class="ic ic--pijl" aria-hidden="true"></i></span>
     </a>
   </div>
 </div>
@@ -440,7 +433,7 @@
   <div class="container">
     <h2>Aangifte laten doen in Zaanstad?</h2>
     <p>Wij komen bij u thuis. Vaste prijs <span data-prijs="aangifte">€59</span>, alle toeslagen en kortingen worden gecontroleerd.</p>
-    <div class="cta-buttons cta-paar"><span class="boa" role="group" aria-label="Bel of app"><a href="tel:+31619711848" class="boa-bel" rel="nofollow"><span aria-hidden="true">&#128222;</span> Bel<span class="boa-nr"> 06&nbsp;&ndash;&nbsp;19&nbsp;71&nbsp;18&nbsp;48</span></a><span class="boa-of" aria-hidden="true">of</span><a href="https://wa.me/31619711848" class="boa-app" rel="nofollow" aria-label="App via WhatsApp"><span aria-hidden="true">&#128172;</span> App</a></span><a href="/contact/#terugbellen" class="bmt">Bel mij terug</a></div>
+    <div class="cta-buttons cta-paar"><span class="boa" role="group" aria-label="Bel of app"><a href="tel:+31619711848" class="boa-bel" rel="nofollow"><i class="ic ic--tel" aria-hidden="true"></i> Bel<span class="boa-nr"> 06&nbsp;&ndash;&nbsp;19&nbsp;71&nbsp;18&nbsp;48</span></a><span class="boa-of" aria-hidden="true">of</span><a href="https://wa.me/31619711848" class="boa-app" rel="nofollow" aria-label="App via WhatsApp"><i class="ic ic--app" aria-hidden="true"></i> App</a></span><a href="/contact/#terugbellen" class="bmt">Bel mij terug</a></div>
     <p class="cta-mail">Liever mailen? <a href="mailto:info@belastinghulpzaanstad.nl">info@belastinghulpzaanstad.nl</a></p>
   </div>
 </section>
@@ -494,7 +487,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <!-- cfg:footer-gegevens --><span class="footer-gegevens" style="display:block;margin-bottom:6px;color:rgba(255,255,255,0.72);">Belastinghulp Zaanstad &middot; gevestigd in Zaandam, gemeente Zaanstad &middot; <a href="mailto:info@belastinghulpzaanstad.nl" style="color:inherit;text-decoration:underline">info@belastinghulpzaanstad.nl</a></span><span class="footer-afspraak" style="display:block;margin-bottom:14px;color:rgba(255,255,255,0.72);">Bezoek uitsluitend op afspraak. Wij komen bij u thuis.</span><!-- /cfg:footer-gegevens -->
+      <!-- cfg:footer-gegevens --><span class="footer-gegevens" style="display:block;margin-bottom:var(--r-1);color:rgba(255,255,255,0.72);">Belastinghulp Zaanstad &middot; gevestigd in Zaandam, gemeente Zaanstad &middot; <a href="mailto:info@belastinghulpzaanstad.nl" style="color:inherit;text-decoration:underline">info@belastinghulpzaanstad.nl</a></span><span class="footer-afspraak" style="display:block;margin-bottom:var(--r-3);color:rgba(255,255,255,0.72);">Bezoek uitsluitend op afspraak. Wij komen bij u thuis.</span><!-- /cfg:footer-gegevens -->
       &copy; 2026 Belastinghulp Zaanstad. Alle rechten voorbehouden. &middot; <a href="/privacy/" style="color:#fff;text-decoration:underline">Privacybeleid</a> &middot; <a href="/algemene-voorwaarden/" style="color:#fff;text-decoration:underline">Algemene voorwaarden</a>
     </div>
   </div>
@@ -505,7 +498,7 @@ function toggleMenu(){const links=document.querySelector('.nav-links');const kno
 window.addEventListener('scroll',()=>{document.getElementById('nav').style.boxShadow=window.scrollY>60?'0 2px 16px rgba(44,37,32,0.08)':'none';});
 </script>
 
-<aside class="boa-zweef" aria-label="Contact"><span class="boa" role="group" aria-label="Bel of app"><a href="tel:+31619711848" class="boa-bel" rel="nofollow"><span aria-hidden="true">&#128222;</span> Bel<span class="boa-nr"> 06&nbsp;&ndash;&nbsp;19&nbsp;71&nbsp;18&nbsp;48</span></a><span class="boa-of" aria-hidden="true">of</span><a href="https://wa.me/31619711848" class="boa-app" rel="nofollow" aria-label="App via WhatsApp"><span aria-hidden="true">&#128172;</span> App</a></span></aside>
+<aside class="boa-zweef" aria-label="Contact"><span class="boa" role="group" aria-label="Bel of app"><a href="tel:+31619711848" class="boa-bel" rel="nofollow"><i class="ic ic--tel" aria-hidden="true"></i> Bel<span class="boa-nr"> 06&nbsp;&ndash;&nbsp;19&nbsp;71&nbsp;18&nbsp;48</span></a><span class="boa-of" aria-hidden="true">of</span><a href="https://wa.me/31619711848" class="boa-app" rel="nofollow" aria-label="App via WhatsApp"><i class="ic ic--app" aria-hidden="true"></i> App</a></span></aside>
 
 </body>
 </html>

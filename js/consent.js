@@ -89,21 +89,21 @@
   function injectStyles() {
     if (document.getElementById('bhz-consent-style')) return;
     var css =
-      '#bhz-consent{position:fixed;left:16px;bottom:16px;z-index:9998;max-width:440px;' +
-      'background:#fff;color:#2c2520;border:1px solid rgba(44,37,32,0.12);border-radius:14px;' +
-      'box-shadow:0 10px 40px rgba(44,37,32,0.18);padding:20px 22px;font-size:0.92rem;line-height:1.55;' +
-      'font-family:inherit;}' +
-      '#bhz-consent h2{font-size:1.02rem;margin:0 0 8px;color:#15756A;font-weight:700;}' +
-      '#bhz-consent p{margin:0 0 14px;color:#4a3f35;}' +
-      '#bhz-consent a{color:#15756A;text-decoration:underline;}' +
-      '#bhz-consent .bhz-btns{display:flex;gap:10px;flex-wrap:wrap;}' +
-      '#bhz-consent button{cursor:pointer;border-radius:100px;font-weight:700;font-size:0.9rem;' +
-      'padding:10px 20px;min-height:48px;border:2px solid #15756A;font-family:inherit;}' +
-      '#bhz-accept{background:#15756A;color:#fff;}' +
-      '#bhz-accept:hover{background:#146B61;border-color:#146B61;}' +
-      '#bhz-reject{background:transparent;color:#15756A;}' +
-      '#bhz-reject:hover{background:rgba(26,138,125,0.08);}' +
-      '@media(max-width:560px){#bhz-consent{left:12px;right:12px;bottom:12px;max-width:none;}}';
+      '#bhz-consent{position:fixed;left:var(--r-4);bottom:var(--r-4);z-index:9998;max-width:440px;' +
+      'background:#fff;color:var(--clr-deep);border:var(--rand);border-radius:var(--radius);' +
+      'box-shadow:var(--schaduw-l);padding:var(--r-5);font-size:var(--fs-s);line-height:1.5;font-family:inherit;}' +
+      '#bhz-consent h2{font-size:var(--fs-m);line-height:1.25;margin:0 0 var(--r-2);font-weight:700;}' +
+      '#bhz-consent p{margin:0 0 var(--r-4);color:var(--clr-bark);}' +
+      '#bhz-consent a{color:var(--clr-teal);text-decoration:underline;}' +
+      '#bhz-consent .bhz-btns{display:flex;gap:var(--r-2);flex-wrap:wrap;}' +
+      '#bhz-consent button{cursor:pointer;border-radius:var(--radius-pill);font-weight:700;font-size:var(--fs-s);' +
+      'padding:0 var(--r-5);min-height:48px;border:2px solid var(--clr-teal);font-family:inherit;}' +
+      '#bhz-accept{background:var(--clr-teal);color:#fff;}' +
+      '#bhz-accept:hover{background:var(--clr-teal-dark);border-color:var(--clr-teal-dark);}' +
+      '#bhz-reject{background:transparent;color:var(--clr-teal);}' +
+      '#bhz-reject:hover{background:var(--clr-teal-light);}' +
+      /* op een telefoon boven de vaste balk, niet eroverheen */
+      '@media(max-width:768px){#bhz-consent{left:var(--r-3);right:var(--r-3);bottom:80px;max-width:none;padding:var(--r-4);}}';
     var s = document.createElement('style');
     s.id = 'bhz-consent-style';
     s.textContent = css;
