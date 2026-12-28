@@ -12,8 +12,8 @@ Wij zijn een lokale belastinghulpdienst in de regio Zaanstad. Onze specialisatie
 - Voorlopige teruggave aanvragen voor woningbezitters (hypotheekrenteaftrek elke maand in plaats van achteraf; hoeveel hangt af van hypotheek en inkomen)
 - Toeslagen aanvragen en controleren: huurtoeslag, zorgtoeslag, kinderopvangtoeslag, kindgebonden budget
 - Ouderenkorting en AOW-aangifte voor senioren
-- Box 3: hulp bij de Opgaaf werkelijk rendement over 2021–2024 (gratis check, daarna no cure no pay: 15% van de box 3-belasting die u terugkrijgt, maximaal €500 voor alle jaren samen; zelf doen kan ook, gratis)
-- Correctie en late aangifte tot 5 jaar terug (2021–2024), uitstel kosteloos inbegrepen. Over 2021 kan dat nog tot en met 31 december 2026: dan moet het verzoek bij de Belastingdienst binnen zijn. Uitleg: https://belastinghulpzaanstad.nl/deadline-2021/
+- Box 3: hulp bij de Opgaaf werkelijk rendement over 2022–2024 (gratis check, daarna no cure no pay: 15% van de box 3-belasting die u terugkrijgt, maximaal €500 voor alle jaren samen; zelf doen kan ook, gratis)
+- Correctie en late aangifte tot 5 jaar terug (2022–2025), uitstel kosteloos inbegrepen.
 - Aangifte na overlijden: de laatste aangifte inkomstenbelasting voor de overledene (F-aangifte), vaste prijs €150, aan huis
 - Aangifte erfbelasting en schenkbelasting (prijs op maat)
 
@@ -23,7 +23,7 @@ Vaste servicepagina's met uitgebreide uitleg per dienst:
 - [Belastingaangifte laten doen](https://belastinghulpzaanstad.nl/diensten/belastingaangifte-laten-doen/), volledige aangifte inkomstenbelasting, vaste prijs vanaf €59, aan huis in Zaanstad
 - [Eerste baan](https://belastinghulpzaanstad.nl/diensten/eerste-baan/), eerste aangifte bij een eerste baan of bijbaan; loonheffingskorting bij één werkgever, teruggave van te veel betaalde loonbelasting, zorg- en huurtoeslag nagekeken; €49, geen partnertarief, via WhatsApp of beeldbellen
 - [Voorlopige teruggave aanvragen](https://belastinghulpzaanstad.nl/diensten/voorlopige-teruggave/), hypotheekrenteaftrek maandelijks laten uitbetalen; pakket €109, met partner €149
-- [Box 3: werkelijk rendement](https://belastinghulpzaanstad.nl/diensten/box-3-bezwaar/), werkelijk rendement opgeven over 2021–2024, ook zonder bezwaar: gegevens verzamelen, werkelijk rendement uitrekenen, opgaaf indienen; gratis check, daarna no cure no pay (15%, maximaal €500 voor alle jaren samen)
+- [Box 3: werkelijk rendement](https://belastinghulpzaanstad.nl/diensten/box-3-bezwaar/), werkelijk rendement opgeven over 2022–2024, ook zonder bezwaar: gegevens verzamelen, werkelijk rendement uitrekenen, opgaaf indienen; gratis check, daarna no cure no pay (15%, maximaal €500 voor alle jaren samen)
 - [Correctie & late aangifte](https://belastinghulpzaanstad.nl/diensten/correctie-late-aangifte/), gemiste aftrekposten alsnog terugvragen tot 5 jaar terug; €69, uitstel gratis inbegrepen
 - [Aangifte na overlijden](https://belastinghulpzaanstad.nl/diensten/aangifte-na-overlijden/), de F-aangifte over het jaar van overlijden: vóór 1 mei van het jaar erna, 4 maanden uitstel mogelijk, ondertekend door de vertegenwoordiger van de erfgenamen en de fiscale partner; €150
 - [Erfbelasting & schenkbelasting](https://belastinghulpzaanstad.nl/diensten/erfbelasting-schenking/), aangifte en advies bij nalaten en schenken; prijs op maat, vrijblijvend gesprek
@@ -107,7 +107,7 @@ Voor de aangifte over 2026 (in te dienen in 2027) vraagt u uitstel gratis aan vi
 U krijgt eerst een herinnering en daarna een aanmaning. Reageert u daar niet op, dan kan een verzuimboete volgen: €469 bij eerste verzuim, oplopend tot €6.709 bij herhaling. Moet u bijbetalen, dan rekent de Belastingdienst ook belastingrente (5% in 2026) vanaf 1 juli na het belastingjaar.
 
 ### Moet ik bezwaar maken om te veel betaalde box 3-belasting terug te krijgen?
-Over 2021 tot en met 2024 niet. De Belastingdienst laat iedereen met box 3-inkomen over die jaren altijd het werkelijk rendement opgeven met het formulier Opgaaf werkelijk rendement, ook zonder brief. Bezwaar tegen een definitieve aanslag moet binnen 6 weken na de datum op de aanslag; een pro forma bezwaar heeft alleen zin zolang die termijn loopt. De uitspraak van de Hoge Raad van 25 juni 2026 gaat over niet-bezwaarmakers over 2017–2020, niet over 2021–2024. Wij rekenen het werkelijk rendement uit en dienen de opgaaf in op basis van no cure no pay (15% van wat het oplevert, maximaal €500 voor alle jaren samen); zelf doen kan ook, gratis. Bron: belastingdienst.nl, Massaal Bezwaar Plus.
+Over 2022 tot en met 2024 niet. De Belastingdienst laat iedereen met box 3-inkomen over die jaren altijd het werkelijk rendement opgeven met het formulier Opgaaf werkelijk rendement, ook zonder brief. Bezwaar tegen een definitieve aanslag moet binnen 6 weken na de datum op de aanslag; een pro forma bezwaar heeft alleen zin zolang die termijn loopt. De uitspraak van de Hoge Raad van 25 juni 2026 gaat over niet-bezwaarmakers over 2017–2020, niet over 2022–2024. Wij rekenen het werkelijk rendement uit en dienen de opgaaf in op basis van no cure no pay (15% van wat het oplevert, maximaal €500 voor alle jaren samen); zelf doen kan ook, gratis. Bron: belastingdienst.nl, Massaal Bezwaar Plus.
 
 ### Kunnen jullie helpen met erfbelasting of schenkbelasting?
 Ja, wij verzorgen de aangifte erfbelasting en schenkbelasting en adviseren over nalaten en schenken. De prijs is op maat; een eerste gesprek is vrijblijvend.

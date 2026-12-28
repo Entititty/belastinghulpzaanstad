@@ -151,9 +151,11 @@ if (sk.actief === true && sk.geldig_tot && VANDAAG > sk.geldig_tot) {
 }
 
 /* De jaartallen die op de bouwdatum gelden (data-jaar="sleutel" en {sleutel} in data-tpl) */
-const JAREN = Object.assign({}, PERIODE, {
-  correctie_einddatum: '31 december ' + PERIODE.jaar,
-  correctie_einddatum_en: '31 December ' + PERIODE.jaar,
+function jaren(PERIODE) {
+return Object.assign({}, PERIODE, {
+  /* 5 jaar na het einde van het oudste jaar dat de site nog noemt */
+  correctie_einddatum: '31 december ' + (PERIODE.correctie_van + 5),
+  correctie_einddatum_en: '31 December ' + (PERIODE.correctie_van + 5),
   /* het jaar waarin de aangifte over te_laat_jaar uiterlijk binnen moest (1 mei, met uitstel 1 september) */
   te_laat_deadline_jaar: PERIODE.te_laat_jaar + 1,
   /* het belastingjaar waarover u nu aangifte doet: het vorige kalenderjaar */
@@ -164,7 +166,19 @@ const JAREN = Object.assign({}, PERIODE, {
   startkorting_tot: sk.geldig_tot ? datumTekst(sk.geldig_tot, 'nl') : '',
   startkorting_tot_en: sk.geldig_tot ? datumTekst(sk.geldig_tot, 'en') : ''
 });
+}
+const JAREN = jaren(PERIODE);
 delete JAREN.vanaf;
+/* De eerstvolgende periode: verandert een jaartal dan, dan krijgt het element
+   data-straks="datum|waarde" en wisselt js/toegankelijkheid.js het op die dag,
+   ook zonder nieuwe build. Titles en schema volgen bij de volgende build. */
+const STRAKS = DATUMS.perioden.find(function (p) { return p.vanaf > VANDAAG; });
+const STRAKS_JAREN = STRAKS ? jaren(STRAKS) : null;
+function straks(open, sleutel) {
+  open = open.replace(/ data-straks="[^"]*"/, '');
+  if (!STRAKS_JAREN || STRAKS_JAREN[sleutel] === JAREN[sleutel]) return open;
+  return open.replace(/>$/, ' data-straks="' + nlMiddernacht(STRAKS.vanaf) + '|' + STRAKS_JAREN[sleutel] + '">');
+}
 
 /* ---------- prijzen ---------- */
 const prijzen = cfg.prijzen;
@@ -500,7 +514,7 @@ for (const f of walk(ROOT, [])) {
   /* 1b. jaartallen: data-jaar="sleutel" krijgt de waarde uit de periode in data/datums.json */
   s = s.replace(/(<span\s[^>]*?data-jaar="([a-z0-9_]+)"[^>]*>)([^<]*)(<\/span>)/g, function (heel, open, sleutel, inhoud, sluit) {
     if (!(sleutel in JAREN)) { fouten.push(rel(f) + ': data-jaar="' + sleutel + '" staat niet in data/datums.json'); return heel; }
-    return open + JAREN[sleutel] + sluit;
+    return straks(open, sleutel) + JAREN[sleutel] + sluit;
   });
   /* 1b2. vaste teksten uit data/bedrijf.json (de reactietijd), in de taal van de pagina */
   s = s.replace(/(<span\s[^>]*?data-tekst="([a-z_]+)"[^>]*>)([^<]*)(<\/span>)/g, function (heel, open, sleutel, inhoud, sluit) {

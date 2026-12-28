@@ -7,6 +7,11 @@
   var KEY = 'bhz-tekstgrootte';
   var root = document.documentElement;
   // Engelse pagina's krijgen Engelse labels; de knoppen en links blijven gelijk.
+  /* Jaartallen die op een vaste dag wisselen (scripts/config-sync.js, data/datums.json) */
+  [].forEach.call(document.querySelectorAll('[data-straks]'), function (e) {
+    var p = e.getAttribute('data-straks').split('|');
+    if (Date.now() >= Date.parse(p[0])) e.textContent = p[1];
+  });
   var EN = (root.getAttribute('lang') || '').slice(0, 2) === 'en';
 
   function apply(scale) {

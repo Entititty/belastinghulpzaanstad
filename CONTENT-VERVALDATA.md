@@ -34,6 +34,10 @@ herzien moeten worden, zodat niets stilletjes veroudert. Bijgehouden sinds ronde
 - **Met de hand blijft:** blogtekst die een belastingjaar beschrijft (bedragen 2026), de toeslag-
   aanvraagtermijnen (tot 1 september 2027 kloppen ze), en een nieuwe periode in `perioden` voor 2028.
 
+**Bijgewerkt 2026-12-28 (keuze eigenaar):** het nieuwe seizoen staat al live en 2021 staat nergens meer op de site. Wat op 1 januari 2027 nog
+wisselt (de jaartallen bij toeslagen, de startkorting en de Engelse 2025-strip) gaat in de browser vanzelf: `data-straks` en `data-tot`.
+Titles, schema en `llms.txt` volgen bij de eerstvolgende build. §2b en §2c-bis zijn daarmee afgehandeld.
+
 ## 1. Strip "aangifte 2025 nog niet gedaan" op de Engelse homepage — AUTO weg op 2027-01-01
 *Bijgewerkt 2026-10-20.* De Nederlandse homepage heeft geen uitstel-strip meer. De
 site noemt nergens een Beconregeling: die claim is eerder weggehaald, omdat niet
