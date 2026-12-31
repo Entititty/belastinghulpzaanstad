@@ -149,7 +149,7 @@ function maakAkkoord(ctx) {
     return h`<section class="kaart"><h2>De opdracht</h2><p class="opdracht">${r.opdracht}</p>
       ${r.rol === 'klant' ? h`<p class="prijs">${euro(r.prijs_centen)}</p><p class="klein">Totaalprijs. U betaalt na afronding.</p>`
         : h`<p>Deze opdracht doen wij samen met die van ${klant ? klant.naam : 'uw partner'}. U betaalt hiervoor niet apart.</p>`}
-      <p class="klein">Uitgevoerd door ${b.naam} van ${b.eigenaar}, ${b.vestigingsplaats}. ${b.email}, ${berichten.TELEFOON.weergave}.</p></section>`;
+      <p class="klein">Uitgevoerd door ${b.naam} van ${b.eigenaar}, ${b.vestigingsplaats}. KvK-nummer ${cfg.bedrijf.placeholders.KVK_NUMMER}. ${b.email}, ${berichten.TELEFOON.weergave}.</p></section>`;
   }
   function vink(naam, tekst, aan, verplicht) {
     return h`<label class="vink"><input type="checkbox" name="${naam}" value="ja"${veilig(verplicht ? ' required' : '')}${veilig(aan ? ' checked' : '')}><span>${tekst}</span></label>`;

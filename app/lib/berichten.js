@@ -41,7 +41,8 @@ const TELEFOON = { weergave: '06 19 71 18 48', e164: '+31619711848' };
 
 function afzender(cfg) {
   const b = cfg.bedrijf.bedrijf;
-  return b.naam + ' · ' + b.vestigingsplaats + ' · ' + b.email + ' · ' + TELEFOON.weergave;
+  const kvk = cfg.bedrijf.placeholders.KVK_NUMMER;
+  return b.naam + ' · ' + b.vestigingsplaats + ' · ' + b.email + ' · ' + TELEFOON.weergave + (kvk ? ' · KvK ' + kvk : '');
 }
 
 function label(lijst, code) {
