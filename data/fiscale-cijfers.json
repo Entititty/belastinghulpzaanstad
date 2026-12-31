@@ -1,7 +1,8 @@
 {
-  "_doc": "Eén bron van waarheid voor de fiscale cijfers (belastingjaar 2026). De site genereert NIET automatisch uit dit bestand (statische HTML); scripts/check-fiscale-cijfers.js faalt als een VEROUDERDE waarde ergens in de HTML terugkomt. Werk je een cijfer bij: pas \"waarde\" aan, zet de oude waarde in \"verouderd\", en vul \"bron_url\" en \"gecontroleerd_op\" (JJJJ-MM-DD) in. Een waarde zonder bron_url mag alleen blijven staan met \"bron_url_todo\": true; het script telt die apart. Waarden ouder dan 12 maanden geven een waarschuwing. Korte waarden (\"36%\", \"€20\") hebben een \"context\": een van die woorden moet op dezelfde regel staan voordat set-fiscale-cijfers.js vervangt.",
+  "_doc": "Eén bron van waarheid voor de fiscale cijfers (belastingjaar 2026). De site genereert NIET automatisch uit dit bestand (statische HTML); scripts/check-fiscale-cijfers.js faalt als een VEROUDERDE waarde ergens in de HTML terugkomt. Werk je een cijfer bij: pas \"waarde\" aan, zet de oude waarde in \"verouderd\", en vul \"bron_url\" en \"gecontroleerd_op\" (JJJJ-MM-DD) in. Een waarde zonder bron_url mag alleen blijven staan met \"bron_url_todo\": true; het script telt die apart. Waarden ouder dan 12 maanden geven een waarschuwing. Korte waarden (\"36%\", \"€20\") hebben een \"context\": een van die woorden moet op dezelfde regel staan voordat set-fiscale-cijfers.js vervangt. De toeslagen (zorgtoeslag, huurtoeslag, kindgebonden budget, kinderopvang), de erf- en schenkbelasting en de sleutels die met va_ beginnen (voorlopige aanslag) staan op toeslagjaar; al het andere op belastingjaar, het jaar van de aangifte. In \"archief\" staan de bedragen van eerdere jaren, voor aanvragen met terugwerkende kracht en overlijdens en schenkingen van vorig jaar.",
   "belastingjaar": 2026,
-  "laatst_gecontroleerd": "2026-11-07",
+  "toeslagjaar": 2027,
+  "laatst_gecontroleerd": "2026-12-31",
   "bron_algemeen": "https://www.belastingdienst.nl",
   "cijfers": {
     "box1_schijf1_tarief": {
@@ -65,7 +66,11 @@
         "€3.362"
       ],
       "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen"
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "context": [
+        "heffingskorting",
+        "tax credit"
+      ]
     },
     "arbeidskorting_max": {
       "waarde": "€5.685",
@@ -198,96 +203,96 @@
       ]
     },
     "zorgtoeslag_inkomensgrens_alleenstaand": {
-      "waarde": "€40.857",
+      "waarde": "€43.017",
       "geverifieerd": true,
-      "bron": "belastingdienst.nl, kan ik zorgtoeslag krijgen: \"niet hoger dan € 40.857 per jaar\"",
+      "bron": "Dienst Toeslagen, maximaal inkomen voor zorgtoeslag 2027",
       "verouderd": [
         "€38.520"
       ],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/kan-ik-zorgtoeslag-krijgen"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-inkomen-voor-zorgtoeslag"
     },
     "zorgtoeslag_inkomensgrens_partners": {
-      "waarde": "€51.142",
+      "waarde": "€54.290",
       "geverifieerd": true,
-      "bron": "belastingdienst.nl, kan ik zorgtoeslag krijgen: \"samen niet hoger dan € 51.142 per jaar\"",
+      "bron": "Dienst Toeslagen, maximaal inkomen voor zorgtoeslag 2027",
       "verouderd": [
         "€48.224"
       ],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/kan-ik-zorgtoeslag-krijgen"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-inkomen-voor-zorgtoeslag"
     },
     "zorgtoeslag_vermogensgrens_alleenstaand": {
-      "waarde": "€146.011",
+      "waarde": "€119.122",
       "geverifieerd": true,
-      "bron": "belastingdienst.nl, kan ik zorgtoeslag krijgen: \"niet meer vermogen dan € 146.011\"",
+      "bron": "Dienst Toeslagen, vermogensgrenzen 2027",
       "verouderd": [
         "€140.213",
         "€140.231"
       ],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/kan-ik-zorgtoeslag-krijgen"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/berichten/nieuws/toeslagen/lagere-vermogensgrenzen-zorgtoeslag-kindgebonden-budget-vanaf-1-januari-2027"
     },
     "zorgtoeslag_vermogensgrens_partners": {
-      "waarde": "€184.633",
+      "waarde": "€158.748",
       "geverifieerd": true,
-      "bron": "belastingdienst.nl, kan ik zorgtoeslag krijgen: \"samen niet hoger dan € 184.633\"",
+      "bron": "Dienst Toeslagen, vermogensgrenzen 2027",
       "verouderd": [
         "€177.301"
       ],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/kan-ik-zorgtoeslag-krijgen"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/berichten/nieuws/toeslagen/lagere-vermogensgrenzen-zorgtoeslag-kindgebonden-budget-vanaf-1-januari-2027"
     },
     "huurtoeslag_rekenhuur_max": {
-      "waarde": "€932,93",
+      "waarde": "€959,71",
       "geverifieerd": true,
-      "bron": "belastingdienst.nl, berekening huurtoeslag 2026: maximale rekenhuur €932,93 vanaf 21 jaar",
+      "bron": "Staatscourant 2026, 39507 (Regeling huurtoeslaggrenzen 2027)",
       "verouderd": [
         "€808,06",
         "€808.06"
       ],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.html"
     },
     "kinderopvang_uurtarief_dagopvang": {
-      "waarde": "€11,23",
+      "waarde": "€11,60",
       "geverifieerd": true,
       "bron": "belastingdienst.nl, maximumuurprijs kinderopvangtoeslag 2026: dagopvang €11,23",
       "verouderd": [
         "€10,25"
       ],
-      "gecontroleerd_op": "2026-11-11",
+      "gecontroleerd_op": "2026-12-31",
       "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/kinderopvangtoeslag/hoeveel-kinderopvangtoeslag-kan-ik-krijgen/maximaal-uurtarief-voor-de-kinderopvang"
     },
     "kinderopvang_uurtarief_bso": {
-      "waarde": "€9,98",
+      "waarde": "€10,31",
       "geverifieerd": true,
       "bron": "belastingdienst.nl, maximumuurprijs kinderopvangtoeslag 2026: buitenschoolse opvang €9,98",
       "verouderd": [
         "€8,80"
       ],
-      "gecontroleerd_op": "2026-11-11",
+      "gecontroleerd_op": "2026-12-31",
       "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/kinderopvangtoeslag/hoeveel-kinderopvangtoeslag-kan-ik-krijgen/maximaal-uurtarief-voor-de-kinderopvang"
     },
     "kinderopvang_uurtarief_gastouder": {
-      "waarde": "€8,49",
+      "waarde": "€8,77",
       "geverifieerd": true,
       "bron": "belastingdienst.nl, maximumuurprijs kinderopvangtoeslag 2026: gastouderopvang €8,49",
       "verouderd": [
         "€7,53"
       ],
-      "gecontroleerd_op": "2026-11-11",
+      "gecontroleerd_op": "2026-12-31",
       "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/kinderopvangtoeslag/hoeveel-kinderopvangtoeslag-kan-ik-krijgen/maximaal-uurtarief-voor-de-kinderopvang"
     },
     "kindgebonden_budget_vermogensgrens_alleenstaand": {
-      "waarde": "€146.011",
+      "waarde": "€119.122",
       "geverifieerd": true,
-      "bron": "belastingdienst.nl, kan ik kindgebonden budget krijgen: \"Op 1 januari 2026 mag u niet meer vermogen hebben dan € 146.011\", met toeslagpartner € 184.633",
+      "bron": "Dienst Toeslagen, vermogensgrenzen 2027",
       "verouderd": [
         "€152.000"
       ],
-      "gecontroleerd_op": "2026-11-11",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/kindgebonden-budget/content/kan-ik-kindgebonden-budget-krijgen"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/berichten/nieuws/toeslagen/lagere-vermogensgrenzen-zorgtoeslag-kindgebonden-budget-vanaf-1-januari-2027"
     },
     "box3_heffingvrij_alleenstaand": {
       "waarde": "€59.357",
@@ -409,11 +414,11 @@
       ]
     },
     "huurtoeslag_vermogensgrens_alleenstaand": {
-      "waarde": "€38.479",
+      "waarde": "€39.480",
       "geverifieerd": true,
-      "bron": "belastingdienst.nl: \"Iedere bewoner mag op 1 januari 2026 maximaal € 38.479 hebben.\"",
+      "bron": "Dienst Toeslagen, maximaal vermogen voor huurtoeslag op 1 januari 2027, per bewoner",
       "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/maximaal-vermogen-huurtoeslag",
-      "gecontroleerd_op": "2026-11-07",
+      "gecontroleerd_op": "2026-12-31",
       "verouderd": [
         "€36.952",
         "€ 36.952",
@@ -421,11 +426,11 @@
       ]
     },
     "huurtoeslag_vermogensgrens_partners": {
-      "waarde": "€76.958",
+      "waarde": "€78.960",
       "geverifieerd": true,
-      "bron": "belastingdienst.nl: \"Partners mogen samen op 1 januari 2026 maximaal € 76.958 hebben.\"",
+      "bron": "Dienst Toeslagen, maximaal vermogen voor huurtoeslag op 1 januari 2027, partners samen",
       "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/maximaal-vermogen-huurtoeslag",
-      "gecontroleerd_op": "2026-11-07",
+      "gecontroleerd_op": "2026-12-31",
       "verouderd": [
         "€73.904",
         "€ 73.904",
@@ -452,16 +457,16 @@
       ]
     },
     "huurtoeslag_jongerengrens": {
-      "waarde": "€498,20",
+      "waarde": "€517,14",
       "geverifieerd": true,
-      "bron": "belastingdienst.nl, huurtoeslag verandert vanaf 2026: \"In 2026 is deze maximale huur €932,93 en voor jongeren tot 21 jaar is dat €498,20\"",
+      "bron": "Staatscourant 2026, 39507 (Regeling huurtoeslaggrenzen 2027)",
       "verouderd": [
         "€477,20",
         "€454,47",
         "€454.47"
       ],
-      "gecontroleerd_op": "2026-11-11",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.html"
     },
     "huurtoeslag_jongeren_leeftijd": {
       "waarde": "21 jaar",
@@ -549,52 +554,52 @@
       ]
     },
     "huurtoeslag_aftoppingsgrens_laag": {
-      "waarde": "€713,02",
+      "waarde": "€740,12",
       "geverifieerd": true,
-      "bron": "Volkshuisvesting Nederland, huurtoeslagparameters 2026: aftoppingsgrens laag € 713,02 (tot hier 65% vergoeding boven de kwaliteitskortingsgrens)",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf",
-      "gecontroleerd_op": "2026-10-30",
+      "bron": "Staatscourant 2026, 39507 (Regeling huurtoeslaggrenzen 2027)",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.html",
+      "gecontroleerd_op": "2026-12-31",
       "verouderd": []
     },
     "huurtoeslag_aftoppingsgrens_hoog": {
-      "waarde": "€764,14",
+      "waarde": "€793,18",
       "geverifieerd": true,
-      "bron": "Volkshuisvesting Nederland, huurtoeslagparameters 2026: aftoppingsgrens hoog € 764,14",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf",
-      "gecontroleerd_op": "2026-10-30",
+      "bron": "Staatscourant 2026, 39507 (Regeling huurtoeslaggrenzen 2027)",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.html",
+      "gecontroleerd_op": "2026-12-31",
       "verouderd": []
     },
     "huurtoeslag_minimum_basishuur_eenpersoons": {
-      "waarde": "€202,52",
+      "waarde": "€212,70",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening huurtoeslag 2026, stap 2: basishuur voor huishoudens van 1 persoon € 202,52 (sinds 2026 niet meer afhankelijk van het inkomen)",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf",
-      "gecontroleerd_op": "2026-10-30",
+      "bron": "Staatscourant 2026, 39507 (Regeling huurtoeslaggrenzen 2027)",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.html",
+      "gecontroleerd_op": "2026-12-31",
       "verouderd": []
     },
     "zorgtoeslag_standaardpremie": {
-      "waarde": "€2.119",
+      "waarde": "€2.286",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening zorgtoeslag 2026, stap 1: \"De standaardpremie is voor 2026 vastgesteld op € 2.119.\" Met toeslagpartner tweemaal.",
+      "bron": "Staatscourant 2026, 41699 (standaardpremie 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_zorgtoeslag_tg0821z62fd.pdf"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-41699.html"
     },
     "zorgtoeslag_drempelinkomen": {
-      "waarde": "€29.736",
+      "waarde": "€30.910",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening zorgtoeslag 2026, stap 3: \"Het drempelinkomen is voor 2026 vastgesteld op € 29.736.\"",
+      "bron": "Staatscourant 2026, 43045 (kindgebonden budget en drempelinkomen 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_zorgtoeslag_tg0821z62fd.pdf"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html"
     },
     "zorgtoeslag_normpercentage_alleenstaand": {
-      "waarde": "1,912%",
+      "waarde": "1,930%",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening zorgtoeslag 2026, stap 3: normpremie = 1,912% x drempelinkomen + 13,73% (toetsingsinkomen - drempelinkomen), zonder toeslagpartner",
+      "bron": "Staatscourant 2025, 42977 (percentages zorgtoeslag 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_zorgtoeslag_tg0821z62fd.pdf",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-42977.html",
       "context": [
         "normpremie",
         "drempelinkomen",
@@ -602,12 +607,12 @@
       ]
     },
     "zorgtoeslag_normpercentage_partners": {
-      "waarde": "4,289%",
+      "waarde": "4,307%",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening zorgtoeslag 2026, stap 3: normpremie = 4,289% x drempelinkomen + 13,73% (gezamenlijk toetsingsinkomen - drempelinkomen), met toeslagpartner",
+      "bron": "Staatscourant 2025, 42977 (percentages zorgtoeslag 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_zorgtoeslag_tg0821z62fd.pdf",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-42977.html",
       "context": [
         "normpremie",
         "drempelinkomen",
@@ -615,12 +620,12 @@
       ]
     },
     "zorgtoeslag_afbouwpercentage": {
-      "waarde": "13,73%",
+      "waarde": "13,760%",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening zorgtoeslag 2026, stap 3: 13,73% van het inkomen boven het drempelinkomen",
+      "bron": "Staatscourant 2025, 42977 (percentages zorgtoeslag 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_zorgtoeslag_tg0821z62fd.pdf",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-42977.html",
       "context": [
         "normpremie",
         "drempelinkomen",
@@ -628,63 +633,63 @@
       ]
     },
     "zorgtoeslag_max_alleenstaand": {
-      "waarde": "€1.550",
+      "waarde": "€1.689",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening zorgtoeslag 2026: \"de maximale zorgtoeslag voor een aanvrager zonder toeslagpartner € 1.550\"",
+      "bron": "Dienst Toeslagen, zorgtoeslag 2027; het jaarbedrag is berekend met de formule",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_zorgtoeslag_tg0821z62fd.pdf"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag"
     },
     "zorgtoeslag_max_partners": {
-      "waarde": "€2.963",
+      "waarde": "€3.241",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening zorgtoeslag 2026: \"voor een aanvrager met toeslagpartner € 2.963\"",
+      "bron": "Dienst Toeslagen, zorgtoeslag 2027; het jaarbedrag is berekend met de formule",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_zorgtoeslag_tg0821z62fd.pdf"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag"
     },
     "huurtoeslag_basishuur_meerpersoons": {
-      "waarde": "€200,71",
+      "waarde": "€210,89",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening huurtoeslag 2026, stap 2: basishuur voor huishoudens van 2 of meer personen € 200,71",
+      "bron": "Staatscourant 2026, 39507 (Regeling huurtoeslaggrenzen 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.html"
     },
     "huurtoeslag_kwaliteitskortingsgrens": {
-      "waarde": "€498,20",
+      "waarde": "€517,14",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening huurtoeslag 2026, stap 3: \"De kwaliteitskortingsgrens is voor iedereen € 498,20.\" Zelfde bedrag als de huurgrens voor jongeren onder 21 (huurtoeslag_jongerengrens).",
+      "bron": "Staatscourant 2026, 39507 (Regeling huurtoeslaggrenzen 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.html",
       "context": [
         "kwaliteitskorting"
       ]
     },
     "huurtoeslag_inkomensijkpunt_eenpersoons": {
-      "waarde": "€23.425",
+      "waarde": "€24.150",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening huurtoeslag 2026, stap 6: inkomensijkpunt huishoudens van 1 persoon € 23.425",
+      "bron": "Staatscourant 2026, 39507 (Regeling huurtoeslaggrenzen 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.html"
     },
     "huurtoeslag_inkomensijkpunt_meerpersoons": {
-      "waarde": "€31.500",
+      "waarde": "€32.475",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening huurtoeslag 2026, stap 6: inkomensijkpunt huishoudens van 2 of meer personen € 31.500",
+      "bron": "Staatscourant 2026, 39507 (Regeling huurtoeslaggrenzen 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.html"
     },
     "huurtoeslag_afbouwpercentage_eenpersoons": {
       "waarde": "27%",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening huurtoeslag 2026, stap 6: correctie = (rekeninkomen - inkomensijkpunt) x (afbouwpercentage/12), 27% voor 1 persoon. Ook Wet op de huurtoeslag art. 21 lid 2.",
+      "bron": "Staatscourant 2026, 39507 (Regeling huurtoeslaggrenzen 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.html",
       "context": [
         "afbouw",
         "correctie",
@@ -694,10 +699,10 @@
     "huurtoeslag_afbouwpercentage_meerpersoons": {
       "waarde": "22%",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening huurtoeslag 2026, stap 6: 22% voor 2 of meer personen",
+      "bron": "Staatscourant 2026, 39507 (Regeling huurtoeslaggrenzen 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.html",
       "context": [
         "afbouw",
         "correctie",
@@ -707,10 +712,10 @@
     "huurtoeslag_vergoeding_tot_aftoppingsgrens": {
       "waarde": "65%",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening huurtoeslag 2026, stap 4: tussen kwaliteitskortingsgrens en aftoppingsgrens 65% vergoeding",
+      "bron": "Staatscourant 2026, 39507 (Regeling huurtoeslaggrenzen 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.html",
       "context": [
         "aftoppingsgrens",
         "kwaliteitskortingsgrens"
@@ -719,21 +724,21 @@
     "huurtoeslag_vergoeding_boven_aftoppingsgrens": {
       "waarde": "40%",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening huurtoeslag 2026, stap 4: boven de aftoppingsgrens tot de huurgrens 40% vergoeding",
+      "bron": "Staatscourant 2026, 39507 (Regeling huurtoeslaggrenzen 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-39507.html",
       "context": [
         "aftoppingsgrens"
       ]
     },
     "huurtoeslag_vrijstelling_inkomen_kinderen": {
-      "waarde": "€6.218",
+      "waarde": "€6.380",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening huurtoeslag 2026, stap 5: inwonende kinderen jonger dan 23 jaar, alleen het inkomen boven € 6.218 per persoon per jaar telt mee",
+      "bron": "Staatscourant 2026, 43889 (Bijstellingsregeling 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43889.html"
     },
     "box1_schijf2_grens": {
       "waarde": "€78.426",
@@ -875,52 +880,52 @@
       ]
     },
     "erf_vrijstelling_partner": {
-      "waarde": "€828.035",
+      "waarde": "€849.564",
       "geverifieerd": true,
-      "bron": "belastingdienst.nl, vrijstelling erfbelasting 2026: echtgenoot, geregistreerde partner of samenwonende partner € 828.035",
+      "bron": "Staatscourant 2026, 43889 (Bijstellingsregeling 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/vrijstelling-erfbelasting"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43889.html"
     },
     "erf_vrijstelling_partner_minimaal": {
-      "waarde": "€213.915",
+      "waarde": "€219.477",
       "geverifieerd": true,
-      "bron": "Toelichting Erfbelasting 2026, vraag 10: de partnervrijstelling wordt verminderd met het nabestaandenpensioen of de lijfrente; \"in 2026 blijft altijd een minimale vrijstelling over van € 213.915\"",
+      "bron": "Staatscourant 2026, 43889 (Bijstellingsregeling 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://download.belastingdienst.nl/belastingdienst/docs/toe_aangifte_erf_2026_suc0611t63fd.pdf"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43889.html"
     },
     "erf_vrijstelling_kind": {
-      "waarde": "€26.230",
+      "waarde": "€26.912",
       "geverifieerd": true,
-      "bron": "belastingdienst.nl, vrijstelling erfbelasting 2026: kind, pleegkind of stiefkind € 26.230; kleinkind ook € 26.230",
+      "bron": "Staatscourant 2026, 43889 (Bijstellingsregeling 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/vrijstelling-erfbelasting"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43889.html"
     },
     "erf_vrijstelling_kind_beperking": {
-      "waarde": "€78.671",
+      "waarde": "€80.717",
       "geverifieerd": true,
-      "bron": "belastingdienst.nl, vrijstelling erfbelasting 2026: kind met een beperking € 78.671 (onder voorwaarden)",
+      "bron": "Staatscourant 2026, 43889 (Bijstellingsregeling 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/vrijstelling-erfbelasting"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43889.html"
     },
     "erf_vrijstelling_ouders": {
-      "waarde": "€62.110",
+      "waarde": "€63.725",
       "geverifieerd": true,
-      "bron": "belastingdienst.nl, vrijstelling erfbelasting 2026: ouder € 62.110; erven beide ouders, dan samen € 62.110",
+      "bron": "Staatscourant 2026, 43889 (Bijstellingsregeling 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/vrijstelling-erfbelasting"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43889.html"
     },
     "erf_vrijstelling_overig": {
-      "waarde": "€2.769",
+      "waarde": "€2.841",
       "geverifieerd": true,
-      "bron": "belastingdienst.nl, vrijstelling erfbelasting 2026: achterkleinkind en andere erfgenamen € 2.769. Schenken aan kleinkinderen en anderen: ook € 2.769. Kleinkinderen: https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/hoeveel-mag-ik-mijn-kleinkinderen-belastingvrij-schenken",
+      "bron": "Staatscourant 2026, 43889 (Bijstellingsregeling 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/vrijstelling-erfbelasting",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43889.html",
       "context": [
         "erfbelasting",
         "schenkbelasting",
@@ -930,28 +935,28 @@
       ]
     },
     "schenk_vrijstelling_kind": {
-      "waarde": "€6.908",
+      "waarde": "€7.088",
       "geverifieerd": true,
-      "bron": "belastingdienst.nl, schenken aan uw kind 2026: jaarlijkse vrijstelling € 6.908",
+      "bron": "Staatscourant 2026, 43889 (Bijstellingsregeling 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/hoeveel-mag-ik-mijn-kind-belastingvrij-schenken"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43889.html"
     },
     "schenk_vrijstelling_kind_eenmalig": {
-      "waarde": "€33.129",
+      "waarde": "€33.991",
       "geverifieerd": true,
-      "bron": "belastingdienst.nl, schenken aan uw kind 2026: eenmalig verhoogde vrijstelling € 33.129 als het kind of zijn partner tussen 18 en 40 is",
+      "bron": "Staatscourant 2026, 43889 (Bijstellingsregeling 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/hoeveel-mag-ik-mijn-kind-belastingvrij-schenken"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43889.html"
     },
     "schenk_vrijstelling_studie": {
-      "waarde": "€69.009",
+      "waarde": "€70.804",
       "geverifieerd": true,
-      "bron": "belastingdienst.nl, schenken aan uw kind 2026: eenmalig € 69.009 voor een dure studie, kind tussen 18 en 40",
+      "bron": "Staatscourant 2026, 43889 (Bijstellingsregeling 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-30",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/hoeveel-mag-ik-mijn-kind-belastingvrij-schenken"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43889.html"
     },
     "erfschenk_schijfgrens": {
       "waarde": "€158.669",
@@ -1265,14 +1270,14 @@
       ]
     },
     "kindgebonden_budget_1_kind_partner": {
-      "waarde": "€2.580",
+      "waarde": "€2.716",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening kindgebonden budget 2026, stap 1: maximaal jaarbedrag 1 kind, ouder met toeslagpartner",
+      "bron": "Staatscourant 2026, 43045 (kindgebonden budget en drempelinkomen 2027)",
       "verouderd": [
         "€2.511"
       ],
-      "gecontroleerd_op": "2026-10-31",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html",
       "context": [
         "kindgebonden",
         "child budget",
@@ -1280,14 +1285,14 @@
       ]
     },
     "kindgebonden_budget_1_kind_alleen": {
-      "waarde": "€5.996",
+      "waarde": "€6.221",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening kindgebonden budget 2026, stap 1: maximaal jaarbedrag 1 kind, alleenstaande ouder (rekenvoorbeeld 3)",
+      "bron": "Staatscourant 2026, 43045 (kindgebonden budget en drempelinkomen 2027)",
       "verouderd": [
         "€5.900"
       ],
-      "gecontroleerd_op": "2026-10-31",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html",
       "context": [
         "kindgebonden",
         "child budget",
@@ -1295,14 +1300,14 @@
       ]
     },
     "kindgebonden_budget_2_kinderen_partner": {
-      "waarde": "€5.160",
+      "waarde": "€5.432",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening kindgebonden budget 2026, stap 1: maximaal jaarbedrag 2 kinderen, ouder met toeslagpartner (rekenvoorbeeld 1)",
+      "bron": "Staatscourant 2026, 43045 (kindgebonden budget en drempelinkomen 2027)",
       "verouderd": [
         "€5.022"
       ],
-      "gecontroleerd_op": "2026-10-31",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html",
       "context": [
         "kindgebonden",
         "child budget",
@@ -1310,14 +1315,14 @@
       ]
     },
     "kindgebonden_budget_2_kinderen_alleen": {
-      "waarde": "€8.576",
+      "waarde": "€8.937",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening kindgebonden budget 2026, stap 1: maximaal jaarbedrag 2 kinderen, alleenstaande ouder",
+      "bron": "Staatscourant 2026, 43045 (kindgebonden budget en drempelinkomen 2027)",
       "verouderd": [
         "€8.411"
       ],
-      "gecontroleerd_op": "2026-10-31",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html",
       "context": [
         "kindgebonden",
         "child budget",
@@ -1325,12 +1330,12 @@
       ]
     },
     "kindgebonden_budget_vanaf_3e_kind": {
-      "waarde": "€2.580",
+      "waarde": "€2.716",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening kindgebonden budget 2026, stap 1: verhoging vanaf het 3e kind, alleenstaand en met toeslagpartner",
+      "bron": "Staatscourant 2026, 43045 (kindgebonden budget en drempelinkomen 2027)",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-31",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html",
       "context": [
         "kindgebonden",
         "child budget",
@@ -1338,14 +1343,14 @@
       ]
     },
     "kindgebonden_budget_verhoging_12_15": {
-      "waarde": "€724",
+      "waarde": "€743",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening kindgebonden budget 2026, stap 2: € 724 voor elk kind van 12 t/m 15 jaar",
+      "bron": "Staatscourant 2026, 43045 (kindgebonden budget en drempelinkomen 2027)",
       "verouderd": [
         "€703"
       ],
-      "gecontroleerd_op": "2026-10-31",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html",
       "context": [
         "kindgebonden",
         "child budget",
@@ -1353,14 +1358,14 @@
       ]
     },
     "kindgebonden_budget_verhoging_16_17": {
-      "waarde": "€964",
+      "waarde": "€990",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening kindgebonden budget 2026, stap 2: € 964 voor elk kind van 16 en 17 jaar",
+      "bron": "Staatscourant 2026, 43045 (kindgebonden budget en drempelinkomen 2027)",
       "verouderd": [
         "€936"
       ],
-      "gecontroleerd_op": "2026-10-31",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html",
       "context": [
         "kindgebonden",
         "child budget",
@@ -1368,15 +1373,15 @@
       ]
     },
     "kindgebonden_budget_inkomensgrens_alleen": {
-      "waarde": "€29.736",
+      "waarde": "€30.910",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening kindgebonden budget 2026, stap 4: alleenstaande ouder, maximale toeslag tot en met een toetsingsinkomen van € 29.736",
+      "bron": "Staatscourant 2026, 43045 (kindgebonden budget en drempelinkomen 2027)",
       "verouderd": [
         "€28.406",
         "€28,406"
       ],
-      "gecontroleerd_op": "2026-10-31",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html",
       "context": [
         "kindgebonden",
         "child budget",
@@ -1384,15 +1389,15 @@
       ]
     },
     "kindgebonden_budget_inkomensgrens_partners": {
-      "waarde": "€39.141",
+      "waarde": "€40.560",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening kindgebonden budget 2026, stap 4: met toeslagpartner, maximale toeslag tot en met € 39.141",
+      "bron": "Staatscourant 2026, 43045 (kindgebonden budget en drempelinkomen 2027)",
       "verouderd": [
         "€37.545",
         "€37,545"
       ],
-      "gecontroleerd_op": "2026-10-31",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html",
       "context": [
         "kindgebonden",
         "child budget",
@@ -1400,16 +1405,16 @@
       ]
     },
     "kindgebonden_budget_afbouw": {
-      "waarde": "7,6%",
+      "waarde": "8,05%",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen, Berekening kindgebonden budget 2026, stap 4: vermindering 7,6% x (toetsingsinkomen - grens)",
+      "bron": "Staatsblad 2024, 433 (afbouwpercentage kindgebonden budget 2027)",
       "verouderd": [
         "7,10%",
         "7.10%",
         "7,1%"
       ],
-      "gecontroleerd_op": "2026-10-31",
-      "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://zoek.officielebekendmakingen.nl/stb-2024-433.html",
       "context": [
         "kindgebonden",
         "child budget",
@@ -1417,12 +1422,12 @@
       ]
     },
     "kindgebonden_budget_vermogensgrens_partners": {
-      "waarde": "€184.633",
+      "waarde": "€158.748",
       "geverifieerd": true,
-      "bron": "belastingdienst.nl, kan ik kindgebonden budget krijgen: met toeslagpartner samen op 1 januari 2026 niet meer dan € 184.633",
+      "bron": "Dienst Toeslagen, vermogensgrenzen 2027",
       "verouderd": [],
-      "gecontroleerd_op": "2026-10-31",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/kindgebonden-budget/content/kan-ik-kindgebonden-budget-krijgen",
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/berichten/nieuws/toeslagen/lagere-vermogensgrenzen-zorgtoeslag-kindgebonden-budget-vanaf-1-januari-2027",
       "context": [
         "kindgebonden",
         "child budget",
@@ -1762,11 +1767,11 @@
       ]
     },
     "toeslag_terugbetalen_drempel": {
-      "waarde": "€121",
+      "waarde": "€124",
       "geverifieerd": true,
-      "bron": "belastingdienst.nl, klein bedrag aan toeslag terugbetalen: definitieve berekening ontvangen in 2026, niet terugbetalen als het bedrag € 121 of minder is, per toeslag",
+      "bron": "Dienst Toeslagen, klein bedrag aan toeslag terugbetalen: definitieve berekening ontvangen in 2027, niet terugbetalen als het bedrag € 124 of minder is, per toeslag",
       "verouderd": [],
-      "gecontroleerd_op": "2026-11-11",
+      "gecontroleerd_op": "2026-12-31",
       "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslag-terugbetalen/content/klein-bedrag-aan-toeslag-terugbetalen",
       "context": [
         "terug",
@@ -1785,53 +1790,284 @@
         "rente"
       ]
     },
-    "zorgtoeslag_2027_inkomensgrens_alleenstaand": {
-      "waarde": "€43.017",
+    "va_box1_schijf1_tarief": {
+      "waarde": "35,84%",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen: maximaal inkomen zorgtoeslag 2027, zonder toeslagpartner",
-      "verouderd": [],
-      "gecontroleerd_op": "2026-11-30",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-inkomen-voor-zorgtoeslag"
+      "bron": "Belastingdienst, voorlopige aanslag 2027: tarieven en heffingskortingen",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "gecontroleerd_op": "2026-12-31"
     },
-    "zorgtoeslag_2027_inkomensgrens_partners": {
-      "waarde": "€54.290",
+    "va_box1_schijf1_grens": {
+      "waarde": "€39.337",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen: maximaal inkomen zorgtoeslag 2027, met toeslagpartner",
-      "verouderd": [],
-      "gecontroleerd_op": "2026-11-30",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-inkomen-voor-zorgtoeslag"
+      "bron": "Belastingdienst, voorlopige aanslag 2027: tarieven en heffingskortingen",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "gecontroleerd_op": "2026-12-31"
     },
-    "zorgtoeslag_2027_max_alleenstaand": {
-      "waarde": "€140",
+    "va_max_aftrektarief": {
+      "waarde": "38,02%",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen: tabel zorgtoeslag per maand 2027, zonder toeslagpartner",
-      "verouderd": [],
-      "gecontroleerd_op": "2026-11-30",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag"
+      "bron": "Belastingdienst, voorlopige aanslag 2027: tarieven en heffingskortingen",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "gecontroleerd_op": "2026-12-31"
     },
-    "zorgtoeslag_2027_max_partners": {
-      "waarde": "€270",
+    "va_eigenwoningforfait_pct": {
+      "waarde": "0,35%",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen: tabel zorgtoeslag per maand 2027, met toeslagpartner",
-      "verouderd": [],
-      "gecontroleerd_op": "2026-11-30",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag"
+      "bron": "Belastingdienst, voorlopige aanslag 2027: tarieven en heffingskortingen",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "gecontroleerd_op": "2026-12-31",
+      "context": [
+        "eigenwoningforfait",
+        "imputed rental"
+      ]
     },
-    "toeslagen_2027_vermogensgrens_alleenstaand": {
-      "waarde": "€119.122",
+    "belastingrente_ib_2027": {
+      "waarde": "5,5%",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen: vermogensgrens 2027 zorgtoeslag en kindgebonden budget, zonder toeslagpartner",
-      "verouderd": [],
-      "gecontroleerd_op": "2026-11-30",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/berichten/nieuws/toeslagen/lagere-vermogensgrenzen-zorgtoeslag-kindgebonden-budget-vanaf-1-januari-2027"
+      "bron": "Belastingdienst, overzicht percentages belastingrente",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/standaard_functies/prive/contact/rechten_en_plichten_bij_de_belastingdienst/belastingrente/overzicht_percentages_belastingrente",
+      "gecontroleerd_op": "2026-12-31",
+      "context": [
+        "belastingrente",
+        "tax interest"
+      ]
     },
-    "toeslagen_2027_vermogensgrens_partners": {
-      "waarde": "€158.748",
+    "va_iack_max": {
+      "waarde": "€2.927",
       "geverifieerd": true,
-      "bron": "Dienst Toeslagen: vermogensgrens 2027 zorgtoeslag en kindgebonden budget, met toeslagpartner",
+      "bron": "Belastingdienst, voorlopige aanslag 2027: tarieven en heffingskortingen",
       "verouderd": [],
-      "gecontroleerd_op": "2026-11-30",
-      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/berichten/nieuws/toeslagen/lagere-vermogensgrenzen-zorgtoeslag-kindgebonden-budget-vanaf-1-januari-2027"
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "context": [
+        "iack",
+        "combinatiekorting"
+      ]
+    },
+    "va_iack_drempel": {
+      "waarde": "€6.336",
+      "geverifieerd": true,
+      "bron": "Belastingdienst, voorlopige aanslag 2027: tarieven en heffingskortingen",
+      "verouderd": [],
+      "gecontroleerd_op": "2026-12-31",
+      "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "context": [
+        "iack",
+        "combinatiekorting"
+      ]
+    }
+  },
+  "archief": {
+    "2026": {
+      "zorgtoeslag_inkomensgrens_alleenstaand": {
+        "waarde": "€40.857",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/kan-ik-zorgtoeslag-krijgen"
+      },
+      "zorgtoeslag_inkomensgrens_partners": {
+        "waarde": "€51.142",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/kan-ik-zorgtoeslag-krijgen"
+      },
+      "zorgtoeslag_vermogensgrens_alleenstaand": {
+        "waarde": "€146.011",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/kan-ik-zorgtoeslag-krijgen"
+      },
+      "zorgtoeslag_vermogensgrens_partners": {
+        "waarde": "€184.633",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/kan-ik-zorgtoeslag-krijgen"
+      },
+      "kindgebonden_budget_vermogensgrens_alleenstaand": {
+        "waarde": "€146.011",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/kindgebonden-budget/content/kan-ik-kindgebonden-budget-krijgen"
+      },
+      "kindgebonden_budget_vermogensgrens_partners": {
+        "waarde": "€184.633",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/kindgebonden-budget/content/kan-ik-kindgebonden-budget-krijgen"
+      },
+      "zorgtoeslag_standaardpremie": {
+        "waarde": "€2.119",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_zorgtoeslag_tg0821z62fd.pdf"
+      },
+      "zorgtoeslag_drempelinkomen": {
+        "waarde": "€29.736",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_zorgtoeslag_tg0821z62fd.pdf"
+      },
+      "zorgtoeslag_normpercentage_alleenstaand": {
+        "waarde": "1,912%",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_zorgtoeslag_tg0821z62fd.pdf"
+      },
+      "zorgtoeslag_normpercentage_partners": {
+        "waarde": "4,289%",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_zorgtoeslag_tg0821z62fd.pdf"
+      },
+      "zorgtoeslag_afbouwpercentage": {
+        "waarde": "13,73%",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_zorgtoeslag_tg0821z62fd.pdf"
+      },
+      "zorgtoeslag_max_alleenstaand": {
+        "waarde": "€1.550",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_zorgtoeslag_tg0821z62fd.pdf"
+      },
+      "zorgtoeslag_max_partners": {
+        "waarde": "€2.963",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_zorgtoeslag_tg0821z62fd.pdf"
+      },
+      "huurtoeslag_rekenhuur_max": {
+        "waarde": "€932,93",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf"
+      },
+      "huurtoeslag_jongerengrens": {
+        "waarde": "€498,20",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026"
+      },
+      "huurtoeslag_kwaliteitskortingsgrens": {
+        "waarde": "€498,20",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf"
+      },
+      "huurtoeslag_aftoppingsgrens_laag": {
+        "waarde": "€713,02",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf"
+      },
+      "huurtoeslag_aftoppingsgrens_hoog": {
+        "waarde": "€764,14",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf"
+      },
+      "huurtoeslag_minimum_basishuur_eenpersoons": {
+        "waarde": "€202,52",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf"
+      },
+      "huurtoeslag_basishuur_meerpersoons": {
+        "waarde": "€200,71",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf"
+      },
+      "huurtoeslag_inkomensijkpunt_eenpersoons": {
+        "waarde": "€23.425",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf"
+      },
+      "huurtoeslag_inkomensijkpunt_meerpersoons": {
+        "waarde": "€31.500",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf"
+      },
+      "huurtoeslag_afbouwpercentage_eenpersoons": {
+        "waarde": "27%",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf"
+      },
+      "huurtoeslag_afbouwpercentage_meerpersoons": {
+        "waarde": "22%",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf"
+      },
+      "huurtoeslag_vergoeding_tot_aftoppingsgrens": {
+        "waarde": "65%",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf"
+      },
+      "huurtoeslag_vergoeding_boven_aftoppingsgrens": {
+        "waarde": "40%",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf"
+      },
+      "huurtoeslag_vermogensgrens_alleenstaand": {
+        "waarde": "€38.479",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/maximaal-vermogen-huurtoeslag"
+      },
+      "huurtoeslag_vermogensgrens_partners": {
+        "waarde": "€76.958",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/maximaal-vermogen-huurtoeslag"
+      },
+      "huurtoeslag_vrijstelling_inkomen_kinderen": {
+        "waarde": "€6.218",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_huurtoeslag_tg0831z62fd.pdf"
+      },
+      "kindgebonden_budget_1_kind_partner": {
+        "waarde": "€2.580",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf"
+      },
+      "kindgebonden_budget_1_kind_alleen": {
+        "waarde": "€5.996",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf"
+      },
+      "kindgebonden_budget_2_kinderen_partner": {
+        "waarde": "€5.160",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf"
+      },
+      "kindgebonden_budget_2_kinderen_alleen": {
+        "waarde": "€8.576",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf"
+      },
+      "kindgebonden_budget_vanaf_3e_kind": {
+        "waarde": "€2.580",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf"
+      },
+      "kindgebonden_budget_verhoging_12_15": {
+        "waarde": "€724",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf"
+      },
+      "kindgebonden_budget_verhoging_16_17": {
+        "waarde": "€964",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf"
+      },
+      "kindgebonden_budget_inkomensgrens_alleen": {
+        "waarde": "€29.736",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf"
+      },
+      "kindgebonden_budget_inkomensgrens_partners": {
+        "waarde": "€39.141",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf"
+      },
+      "kindgebonden_budget_afbouw": {
+        "waarde": "7,6%",
+        "bron_url": "https://download.belastingdienst.nl/toeslagen/docs/berekening_kindgebonden_budget_tg0811z61fd.pdf"
+      },
+      "kinderopvang_uurtarief_dagopvang": {
+        "waarde": "€11,23",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/kinderopvangtoeslag/hoeveel-kinderopvangtoeslag-kan-ik-krijgen/maximaal-uurtarief-voor-de-kinderopvang"
+      },
+      "kinderopvang_uurtarief_bso": {
+        "waarde": "€9,98",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/kinderopvangtoeslag/hoeveel-kinderopvangtoeslag-kan-ik-krijgen/maximaal-uurtarief-voor-de-kinderopvang"
+      },
+      "kinderopvang_uurtarief_gastouder": {
+        "waarde": "€8,49",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/kinderopvangtoeslag/hoeveel-kinderopvangtoeslag-kan-ik-krijgen/maximaal-uurtarief-voor-de-kinderopvang"
+      },
+      "erf_vrijstelling_partner": {
+        "waarde": "€828.035",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/vrijstelling-erfbelasting"
+      },
+      "erf_vrijstelling_partner_minimaal": {
+        "waarde": "€213.915",
+        "bron_url": "https://download.belastingdienst.nl/belastingdienst/docs/toe_aangifte_erf_2026_suc0611t63fd.pdf"
+      },
+      "erf_vrijstelling_kind": {
+        "waarde": "€26.230",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/vrijstelling-erfbelasting"
+      },
+      "erf_vrijstelling_kind_beperking": {
+        "waarde": "€78.671",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/vrijstelling-erfbelasting"
+      },
+      "erf_vrijstelling_ouders": {
+        "waarde": "€62.110",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/vrijstelling-erfbelasting"
+      },
+      "erf_vrijstelling_overig": {
+        "waarde": "€2.769",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/vrijstelling-erfbelasting"
+      },
+      "schenk_vrijstelling_kind": {
+        "waarde": "€6.908",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/hoeveel-mag-ik-mijn-kind-belastingvrij-schenken"
+      },
+      "schenk_vrijstelling_kind_eenmalig": {
+        "waarde": "€33.129",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/hoeveel-mag-ik-mijn-kind-belastingvrij-schenken"
+      },
+      "schenk_vrijstelling_studie": {
+        "waarde": "€69.009",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/hoeveel-mag-ik-mijn-kind-belastingvrij-schenken"
+      },
+      "toeslag_terugbetalen_drempel": {
+        "waarde": "€121",
+        "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslag-terugbetalen/content/klein-bedrag-aan-toeslag-terugbetalen"
+      }
     }
   }
 }

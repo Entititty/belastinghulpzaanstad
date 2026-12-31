@@ -86,10 +86,11 @@
   var REKENHULPEN = {
     /* Voordeel van de hypotheekrenteaftrek, dat u met een voorlopige teruggave
        elke maand krijgt: (rente - eigenwoningforfait) x tarief. Twee scenario's,
-       omdat het tarief van het inkomen afhangt. */
+       omdat het tarief van het inkomen afhangt. De sleutels met va_ zijn die van
+       de voorlopige aanslag: het lopende jaar, niet het jaar van de aangifte. */
     'voorlopige-teruggave': function (box, C) {
-      var T1 = C.box1_schijf1_tarief, T2 = C.max_aftrektarief_eigen_woning;
-      var EWF = C.eigenwoningforfait_pct, GRENS = C.box1_schijf1_grens;
+      var T1 = C.va_box1_schijf1_tarief, T2 = C.va_max_aftrektarief;
+      var EWF = C.va_eigenwoningforfait_pct, GRENS = C.va_box1_schijf1_grens;
       var rente = bedrag(box, 'hypotheek') * bedrag(box, 'rente') / 100;
       var forfait = bedrag(box, 'woz') * EWF;
       var saldo = Math.max(0, rente - forfait);
@@ -273,6 +274,9 @@
   function erfschenk(soort) {
     return function (box, C) {
       var R = window.BHZRekenregels;
+      // het jaar van overlijden of schenken bepaalt de vrijstelling
+      var jaar = keuze(box, 'jaar') || String(CIJFERS.toeslagjaar);
+      C = R.metArchief(CIJFERS, jaar);
       var relatie = keuze(box, 'relatie');
       var r = R.erfschenkbelasting(C, { soort: soort, relatie: relatie, bedrag: bedrag(box, 'bedrag') });
       zet(box, 'belasting', euro(r.belasting));
@@ -286,10 +290,10 @@
         (r.belastbaar > r.grens ? '<br>' + pct(r.tariefHoog) + ' over het deel boven ' + euro(r.grens) + ' (' + euro(r.belastbaar - r.grens) + ') = ' + euro(r.hoog) : '') + '<br>' +
         (soort === 'erf' ? 'Erfbelasting' : 'Schenkbelasting') + ': ' + euro(r.belasting), true);
       var m = {
-        'erf/partner': 'Krijgt u door het overlijden ook een nabestaandenpensioen of lijfrente? Dan is uw vrijstelling lager, maar in 2026 nooit lager dan ' + euro(C.erf_vrijstelling_partner_minimaal) + '. Samenwonend? Dan telt u alleen als partner met een notarieel samenlevingscontract, of als u allebei minstens 5 jaar op hetzelfde adres staat ingeschreven.',
+        'erf/partner': 'Krijgt u door het overlijden ook een nabestaandenpensioen of lijfrente? Dan is uw vrijstelling lager, maar bij een overlijden in ' + jaar + ' nooit lager dan ' + euro(C.erf_vrijstelling_partner_minimaal) + '. Samenwonend? Dan telt u alleen als partner met een notarieel samenlevingscontract, of als u allebei minstens 5 jaar op hetzelfde adres staat ingeschreven.',
         'erf/kind-beperking': 'Deze hogere vrijstelling geldt alleen als u door uw beperking de komende 3 jaar waarschijnlijk minder dan de helft verdient van iemand zonder beperking, en de overledene meer dan de helft van uw levensonderhoud betaalde.',
         'erf/ouder': 'Erven beide ouders? Dan geldt de vrijstelling voor hen samen.',
-        'schenk/kind': 'Geven u en uw partner allebei? Dan geldt de vrijstelling voor u samen. Tel alle schenkingen aan dit kind in 2026 bij elkaar op.',
+        'schenk/kind': 'Geven u en uw partner allebei? Dan geldt de vrijstelling voor u samen. Tel alle schenkingen aan dit kind in ' + jaar + ' bij elkaar op.',
         'schenk/kind-eenmalig': 'Eén keer per kind, als het kind of zijn partner tussen 18 en 40 jaar is. Uw kind vraagt de vrijstelling aan in zijn aangifte schenkbelasting.',
         'schenk/kind-studie': 'Alleen voor een dure studie of opleiding, als uw kind tussen 18 en 40 jaar is. Er gelden extra voorwaarden; laat het ons nakijken.',
         'schenk/kleinkind': 'Geven opa en oma allebei? Dan geldt de vrijstelling voor hen samen, als zij partners zijn voor de schenkbelasting.'
@@ -500,7 +504,7 @@
   };
 
   /* Kinderopvangtoeslag: per kind de opvangkosten (uurprijs tot het maximum,
-     hoogstens 230 uur) maal het percentage uit de tabel 2026; het 1e kind is
+     hoogstens 230 uur) maal het percentage uit de tabel; het 1e kind is
      het kind met de meeste uren (rekenregels.js). */
   REKENHULPEN['kinderopvangtoeslag'] = function (box, C) {
     var R = window.BHZRekenregels;
@@ -544,6 +548,8 @@
     }
   }
 
+  var CIJFERS = {}; // het hele bestand, met toeslagjaar en archief
+
   function start(box, cijfers) {
     var naam = box.getAttribute('data-rekenhulp');
     var reken = REKENHULPEN[naam];
@@ -570,6 +576,7 @@
     fetch('/data/fiscale-cijfers.json', { headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) {
+        CIJFERS = j;
         for (var i = 0; i < boxen.length; i++) start(boxen[i], j.cijfers || {});
       })
       .catch(function () {

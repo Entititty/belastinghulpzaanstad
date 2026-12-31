@@ -12,6 +12,28 @@ De site heeft geen build: wat in git staat, staat op de server. De bedragen
 staan dus echt in de pagina's, ruim 600 keer. Daarom vervangt het script tekst;
 handmatig zoeken en vervangen is hier niet te doen.
 
+
+## Welk jaar staat waar (sinds 31 december 2026)
+
+Rond de jaarwisseling gelden twee jaren tegelijk. Daarom staan ze apart in `data/fiscale-cijfers.json`:
+
+| Onderdeel | Jaar in 2027 | Waar |
+| --- | --- | --- |
+| Toeslagen (zorg, huur, kinderen, opvang) | 2027 | `cijfers`, met `toeslagjaar` |
+| Voorlopige teruggave en maandbedragen hypotheekrente | 2027 | `cijfers`, sleutels `va_*` |
+| Erf- en schenkbelasting | 2027 en 2026, keuze in de rekentool | `cijfers` en `archief` |
+| Alles over de aangifte 2026 (box 1, box 3, kortingen, zorgkosten, giften, AOW) | 2026 | `cijfers` |
+
+De waarden van een vorig toeslagjaar staan in `archief["2026"]`; `check-rekenregels.js` rekent daarmee
+de officiële voorbeelden van 2026 na. De kinderopvangtabel per jaar staat in `js/rekenregels.js` (`KOT_TABELLEN`).
+
+**Nog te doen in 2027:** de brochures "Berekening zorgtoeslag/huurtoeslag/kindgebonden budget/kinderopvangtoeslag 2027"
+van Dienst Toeslagen waren op 31 december 2026 nog niet verschenen. Zet hun rekenvoorbeelden in
+`check-rekenregels.js` zodra ze er zijn. Kijk ook naar de rente bij een betalingsregeling voor toeslagen (nu 4,3%, sinds
+1 januari 2026) en de belastingrente.
+
+**Na 1 mei 2027:** de `cijfers` over de aangifte gaan pas naar 2027 als het seizoen over 2026 voorbij is.
+
 ---
 
 ## Voorbereiding

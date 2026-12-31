@@ -18,10 +18,11 @@
  * Per blok (hero-card, teruggave-example, of een tabel met een aftrekbaar
  * saldo of bedrag):
  *   rente - forfait = saldo
- *   saldo x eerste-schijftarief   = de uitkomst achter "(35,75%)"
- *   saldo x maximaal aftrektarief = de uitkomst achter "(37,56%)"
+ *   saldo x eerste-schijftarief   = de uitkomst achter "(35,84%)"
+ *   saldo x maximaal aftrektarief = de uitkomst achter "(38,02%)"
  *   een maandbedrag of -bereik    = jaarbedrag / 12
- * De tarieven komen uit data/fiscale-cijfers.json, zodat dit script na de
+ * De tarieven zijn die van de voorlopige aanslag (va_...), want de voorbeelden
+ * gaan over geld dat u elke maand krijgt. Ze komen uit data/fiscale-cijfers.json, zodat dit script na de
  * jaarovergang vanzelf op de nieuwe percentages controleert.
  *
  * WAT HET NIET CONTROLEERT
@@ -38,8 +39,12 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const cijfers = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fiscale-cijfers.json'), 'utf8')).cijfers;
 const pct = (w) => parseFloat(w.replace('%', '').replace(',', '.'));
-const T1 = pct(cijfers.box1_schijf1_tarief.waarde);
-const T2 = pct(cijfers.max_aftrektarief_eigen_woning.waarde);
+const tarieven = (a, b) => [pct(cijfers[a].waarde), pct(cijfers[b].waarde)];
+/* Het maandbedrag rekent met het jaar van de voorlopige aanslag (va_*).
+   Alleen de artikelen over de aangifte zelf rekenen met het aangiftejaar. */
+const TARIEF_VA = tarieven('va_box1_schijf1_tarief', 'va_max_aftrektarief');
+const TARIEF_AANGIFTE = tarieven('box1_schijf1_tarief', 'max_aftrektarief_eigen_woning');
+const OVER_AANGIFTE = /^(en\/blog\/mortgage-interest-deduction|blog\/hypotheekrenteaftrek)\//;
 const labelVan = (t) => new RegExp('\\(' + String(t).replace('.', '[.,]') + '%\\)');
 
 function walk(dir, acc) {
@@ -136,6 +141,7 @@ for (const f of walk(ROOT, [])) {
       }
       return jaar;
     };
+    const [T1, T2] = OVER_AANGIFTE.test(rel(f).replace(/\\/g, '/')) ? TARIEF_AANGIFTE : TARIEF_VA;
     const j1 = scenario(T1);
     const j2 = scenario(T2);
 
@@ -159,7 +165,7 @@ for (const f of walk(ROOT, [])) {
   }
 }
 
-console.log('Rekenvoorbeelden nagerekend: ' + gecontroleerd + ' blokken (tarieven ' + T1 + '% en ' + T2 + '%).');
+console.log('Rekenvoorbeelden nagerekend: ' + gecontroleerd + ' blokken (tarieven ' + TARIEF_VA.join('% en ') + '%, artikelen over de aangifte ' + TARIEF_AANGIFTE.join('% en ') + '%).');
 if (fouten.length) {
   console.error('FAIL: ' + fouten.length + ' rekenfout(en):');
   fouten.forEach(function (e) { console.error('  - ' + e); });

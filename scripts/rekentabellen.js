@@ -34,6 +34,10 @@ const CHECK = process.argv.includes('--check');
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fiscale-cijfers.json'), 'utf8'));
 const C = R.cijfers(data.cijfers);
 const JAAR = data.belastingjaar;
+/* Toeslagen, erf- en schenkbelasting lopen een jaar voor op de aangifte. Voor
+   voorbeelden over een vorig jaar (terugwerkende kracht) is er het archief. */
+const TJAAR = data.toeslagjaar;
+const C26 = R.metArchief(data, 2026);
 
 /* ---------- opmaak ---------- */
 function duizend(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
@@ -69,7 +73,7 @@ function zorgtoeslagTabel(id, partner) {
     return [label, z.maand ? euro(z.maand) : GEEN, z.jaar ? euro(z.jaar) : GEEN];
   });
   rijen.push(['meer dan ' + euro(grens), GEEN, GEEN]);
-  return tabel(id, 'Zorgtoeslag ' + JAAR + ' ' + (partner ? 'met toeslagpartner (inkomen samen)' : 'zonder toeslagpartner'),
+  return tabel(id, 'Zorgtoeslag ' + TJAAR + ' ' + (partner ? 'met toeslagpartner (inkomen samen)' : 'zonder toeslagpartner'),
     ['Toetsingsinkomen', 'Per maand', 'Per jaar'], rijen);
 }
 
@@ -101,7 +105,7 @@ function huurtoeslagJongeren(id) {
     const h = R.huurtoeslag(C, { kaleHuur: huur, personen: 1, iemand21: false, inkomen: ink });
     return h.maand ? euro(h.maand) : GEEN;
   })));
-  return tabel(id, 'Huurtoeslag ' + JAAR + ' per maand voor 1 persoon jonger dan 21 (zonder kind of handicap)', kolommen, rijen);
+  return tabel(id, 'Huurtoeslag ' + TJAAR + ' per maand voor 1 persoon jonger dan 21 (zonder kind of handicap)', kolommen, rijen);
 }
 
 /* Tot welk inkomen is er nog minstens €1 per maand? Afgerond op €100 omlaag. */
@@ -117,7 +121,7 @@ function huurtoeslagNulpunt(id) {
   const huren = [400, 500, 600, 700, 800].concat([max]);
   const rijen = huren.map((huur) => [huur === max ? euroCent(max) + ' of meer' : euro(huur)]
     .concat([1, 2, 3].map((p) => { const n = nulpunt(huur, p); return n ? 'tot ' + euro(n) : GEEN; })));
-  return tabel(id, 'Tot welk inkomen krijgt u huurtoeslag in ' + JAAR + '? (21 jaar of ouder)',
+  return tabel(id, 'Tot welk inkomen krijgt u huurtoeslag in ' + TJAAR + '? (21 jaar of ouder)',
     ['Kale huur', '1 persoon', '2 personen', '3 of meer'], rijen);
 }
 
@@ -266,7 +270,7 @@ function kgbTabel(id, partner, inkomens) {
     const m = R.kindgebondenBudget(C, { partner, inkomen: ink, jong: n }).maand;
     return m ? euro(m) : GEEN;
   })));
-  return tabel(id, 'Kindgebonden budget ' + JAAR + ' per maand' + (partner ? ', met toeslagpartner' : ', alleenstaande ouder') + ' (kinderen jonger dan 12)',
+  return tabel(id, 'Kindgebonden budget ' + TJAAR + ' per maand' + (partner ? ', met toeslagpartner' : ', alleenstaande ouder') + ' (kinderen jonger dan 12)',
     [partner ? 'Inkomen samen' : 'Inkomen', '1 kind', '2 kinderen', '3 kinderen'], rijen);
 }
 const kgbMaand = (i) => euro(R.kindgebondenBudget(C, i).maand);
@@ -295,7 +299,7 @@ function kinderopvangTabel(id) {
     rijen.push([tot === Infinity ? vanaf + ' en hoger' : vanaf + ' &ndash; ' + euro(tot), pct(p1 / 100), pct(p2 / 100)]);
     van = tot + 1;
   }
-  return tabel(id, 'Kinderopvangtoeslag ' + JAAR + ': percentage van de opvangkosten', ['Toetsingsinkomen (samen)', '1e kind', '2e en volgende kind'], rijen);
+  return tabel(id, 'Kinderopvangtoeslag ' + TJAAR + ': percentage van de opvangkosten', ['Toetsingsinkomen (samen)', '1e kind', '2e en volgende kind'], rijen);
 }
 
 const TABELLEN = {
@@ -310,20 +314,20 @@ const TABELLEN = {
   'zorgkosten-voorbeeld': zorgkostenVoorbeeld,
   'zorgkosten-voorbeeld-en': zorgkostenVoorbeeldEn,
   'zorgkosten-drempel-en': zorgkostenDrempelTabelEn,
-  'erfbelasting-tabel': (id) => erfschenkTabel(id, 'erf', 'Erfbelasting ' + JAAR + ' per erfgenaam',
+  'erfbelasting-tabel': (id) => erfschenkTabel(id, 'erf', 'Erfbelasting ' + TJAAR + ' per erfgenaam',
     [['Partner', 'partner'], ['Kind', 'kind'], ['Kleinkind', 'kleinkind'], ['Broer, zus, ander', 'overig']],
     [25000, 50000, 100000, 150000, 200000, 300000, 500000, 1000000]),
-  'schenkbelasting-tabel': (id) => erfschenkTabel(id, 'schenk', 'Schenkbelasting ' + JAAR + ' per ontvanger',
+  'schenkbelasting-tabel': (id) => erfschenkTabel(id, 'schenk', 'Schenkbelasting ' + TJAAR + ' per ontvanger',
     [['Kind', 'kind'], ['Kind 18-40, eenmalig', 'kind-eenmalig'], ['Kleinkind', 'kleinkind'], ['Iemand anders', 'overig']],
     [5000, 10000, 25000, 50000, 100000, 250000]),
   'inkomstenbelasting-loon': belastingBijLoon,
   'zorgtoeslag-alleenstaand': (id) => zorgtoeslagTabel(id, false),
   'zorgtoeslag-partners': (id) => zorgtoeslagTabel(id, true),
-  'huurtoeslag-1': (id) => huurtoeslagTabel(id, 1, 'Huurtoeslag ' + JAAR + ' per maand: 1 persoon, 21 jaar of ouder',
+  'huurtoeslag-1': (id) => huurtoeslagTabel(id, 1, 'Huurtoeslag ' + TJAAR + ' per maand: 1 persoon, 21 jaar of ouder',
     [0, 25000, 27500, 30000, 32500, 35000, 40000, 45000]),
-  'huurtoeslag-2': (id) => huurtoeslagTabel(id, 2, 'Huurtoeslag ' + JAAR + ' per maand: 2 personen',
+  'huurtoeslag-2': (id) => huurtoeslagTabel(id, 2, 'Huurtoeslag ' + TJAAR + ' per maand: 2 personen',
     [0, 35000, 40000, 45000, 50000, 55000, 60000]),
-  'huurtoeslag-3': (id) => huurtoeslagTabel(id, 3, 'Huurtoeslag ' + JAAR + ' per maand: 3 personen of meer',
+  'huurtoeslag-3': (id) => huurtoeslagTabel(id, 3, 'Huurtoeslag ' + TJAAR + ' per maand: 3 personen of meer',
     [0, 35000, 40000, 45000, 50000, 55000, 60000]),
   'huurtoeslag-jongeren': huurtoeslagJongeren,
   'huurtoeslag-nulpunt': huurtoeslagNulpunt
@@ -356,7 +360,7 @@ const WAARDEN = {
   'alo-iack-28k': () => euro(Math.min(C.iack_max, Math.max(0, 28000 - C.iack_drempel) * C.iack_pct)),
   'kgb-max-maand-partners-1': () => kgbMaand({ partner: true, jong: 1 }),
   'kgb-max-maand-partners-2': () => kgbMaand({ partner: true, jong: 2 }),
-  // de rekenvoorbeelden 1 en 3 van Dienst Toeslagen
+  // de gezinnen uit de rekenvoorbeelden 1 en 3 van de brochure 2026, met de bedragen van nu
   'kgb-vb1-maand': () => kgbMaand({ partner: true, inkomen: 45000, jong: 2 }),
   'kgb-vb3-maand': () => kgbMaand({ inkomen: 30000, jong: 1 }),
   // tot welk inkomen er nog iets is, afgerond op honderden
@@ -387,13 +391,16 @@ const WAARDEN = {
   'zorgtoeslag-max-maand': () => euro(R.zorgtoeslag(C, { inkomen: 0 }).maand),
   // /blog/kinderopvangtoeslag/: dagopvang 130 uur à €10, inkomen samen €55.000
   'kot-artikel-55k': () => euro(R.kinderopvangtoeslag(C, { inkomen: 55000, kinderen: [{ soort: 'dagopvang', uren: 130, uurprijs: 10 }] }).maand),
-  // /rekentools/kinderopvangtoeslag/: de rekenvoorbeelden 1 en 2 van Dienst Toeslagen
+  // /rekentools/kinderopvangtoeslag/: de gezinnen uit de rekenvoorbeelden 1 en 2 van de brochure 2026, met de bedragen van nu
   'kot-vb1-maand': () => euro(R.kinderopvangtoeslag(C, { inkomen: 60000, kinderen: [{ soort: 'dagopvang', uren: 122, uurprijs: 10.50 }] }).maand),
   'kot-vb2-maand': () => euro(R.kinderopvangtoeslag(C, { inkomen: 120000, kinderen: [{ soort: 'bso', uren: 65, uurprijs: 10.10 }, { soort: 'dagopvang', uren: 87, uurprijs: 12.45 }] }).maand),
+  'kot-vb1-pct': () => pct(R.kinderopvangPercentage(60000, false)),
+  'kot-vb2-pct1': () => pct(R.kinderopvangPercentage(120000, false)),
+  'kot-vb2-pct2': () => pct(R.kinderopvangPercentage(120000, true)),
   'zorgtoeslag-max-maand-partners': () => euro(R.zorgtoeslag(C, { partner: true, inkomen: 0 }).maand),
-  // /blog/zorgtoeslag-aanvragen/ (terugwerkende kracht): alleenstaand, inkomen €32.000; het jaar is twaalf maandbedragen
-  'zorgtoeslag-32k-maand': () => euro(R.zorgtoeslag(C, { inkomen: 32000 }).maand),
-  'zorgtoeslag-32k-jaar': () => euro(R.zorgtoeslag(C, { inkomen: 32000 }).maand * 12),
+  // /blog/zorgtoeslag-aanvragen/ (terugwerkende kracht, over 2026): alleenstaand, inkomen €32.000; het jaar is twaalf maandbedragen
+  'zorgtoeslag-32k-maand': () => euro(R.zorgtoeslag(C26, { inkomen: 32000 }).maand),
+  'zorgtoeslag-32k-jaar': () => euro(R.zorgtoeslag(C26, { inkomen: 32000 }).maand * 12),
   // /blog/zorgtoeslag-arbeidsmigranten/ en de Engelse versie: alleen €28.000; met partner samen €34.000, partner wel of niet in Nederland verzekerd
   'zorgtoeslag-28k-maand': () => euro(R.zorgtoeslag(C, { inkomen: 28000 }).maand),
   'zorgtoeslag-partners-34k-maand': () => euro(R.zorgtoeslag(C, { partner: true, inkomen: 34000 }).maand),

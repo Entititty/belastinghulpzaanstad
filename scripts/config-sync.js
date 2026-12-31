@@ -208,6 +208,8 @@ function bronLabel(c) {
   let u;
   try { u = new URL(c.bron_url); } catch (e) { return c.bron.split(/[:"“,]/)[0].trim(); }
   const host = u.hostname.replace(/^www\./, '');
+  /* "Staatscourant 2026, 39507 (Regeling huurtoeslaggrenzen 2027)" is al een leesbare naam */
+  if (host === 'zoek.officielebekendmakingen.nl') return c.bron.replace(/ \((.*)\)$/, ': $1');
   const org = /belastingdienst\.nl$/.test(host) ? 'Belastingdienst' : /rijksoverheid\.nl$/.test(host) ? 'Rijksoverheid'
     : /wetten\.overheid\.nl$/.test(host) ? 'wetten.overheid.nl' : host;
   const delen = u.pathname.split('/').filter(Boolean);
@@ -559,9 +561,9 @@ for (const f of walk(ROOT, [])) {
      Welke cijfers uit data/fiscale-cijfers.json op de pagina staan, bepaalt de
      datum (de oudste controle) en de bronnen. Zo kan de regel nooit meer
      beloven dan er echt is nagekeken. */
-  if (/^blog\/[^/]+\/index\.html$/.test(rel(f)) && /class="disclaimer-box"/.test(s)) {
+  if (/^blog\/[^/]+\/index\.html$/.test(rel(f)) && /class="[^"]*\bdisclaimer-box\b[^"]*"/.test(s)) {
     if (s.indexOf('<!-- cfg-pagina:gecontroleerd -->') === -1) {
-      s = s.replace(/(<div class="disclaimer-box"[^>]*>\s*<p[^>]*>[\s\S]*?<\/p>)/, '$1\n  <!-- cfg-pagina:gecontroleerd --><!-- /cfg-pagina:gecontroleerd -->');
+      s = s.replace(/(<div class="[^"]*\bdisclaimer-box\b[^"]*"[^>]*>\s*<p[^>]*>[\s\S]*?<\/p>)/, '$1\n  <!-- cfg-pagina:gecontroleerd --><!-- /cfg-pagina:gecontroleerd -->');
     }
     const zicht = s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, ' ').split(/\n/).map(function (r) { return r.replace(/<[^>]+>/g, ' ').replace(/&euro;/g, '€').replace(/&nbsp;/g, ' '); });
     const gevonden = Object.entries(FISCAAL.cijfers).filter(function (kv) {

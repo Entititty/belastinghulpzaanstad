@@ -30,7 +30,12 @@ const R = require('../js/rekenregels.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fiscale-cijfers.json'), 'utf8'));
-const C = R.cijfers(data.cijfers);
+/* De brochures met rekenvoorbeelden van 2027 zijn er nog niet (31 december 2026).
+   Daarom rekenen wij de voorbeelden van 2026 na met de bedragen van 2026 uit het
+   archief: zo blijft de formule getoetst. De bedragen van 2027 staan onderaan,
+   getoetst op wat Dienst Toeslagen al wel heeft gepubliceerd. */
+const C = R.metArchief(data, 2026);
+const C27 = R.cijfers(data.cijfers);
 
 const VOORBEELDJAAR = 2026;
 const fouten = [];
@@ -247,7 +252,7 @@ gelijk('zorgkosten: behandeling krijgt geen verhoging', R.zorgkosten(C, { drempe
    De tabel in rekenregels.js is gelijk aan bijlage I van het Besluit
    kinderopvangtoeslag (Staatscourant 2025, 32215). */
 {
-  const kot = (i) => R.kinderopvangtoeslag(C, i);
+  const kot = (i) => R.kinderopvangtoeslag(C, Object.assign({ jaar: 2026 }, i));
   const v1 = kot({ inkomen: 60000, kinderen: [{ soort: 'dagopvang', uren: 122, uurprijs: 10.50 }] });
   gelijk('kinderopvangtoeslag vb 1 (Chris en Khadija): per maand', v1.maandExact, 1202.86);
   gelijk('kinderopvangtoeslag vb 1: uitbetaald per maand', v1.maand, 1202, 0);
@@ -261,13 +266,13 @@ gelijk('zorgkosten: behandeling krijgt geen verhoging', R.zorgkosten(C, { drempe
   const v4 = kot({ inkomen: 50000, kinderen: [{ soort: 'gastouder', uren: 108, uurprijs: 9.52 }] });
   gelijk('kinderopvangtoeslag vb 4 (Mark en Agnes): per maand', v4.maandExact, 880.24);
   // randen van de tabel
-  gelijk('kinderopvangtoeslag: 96% t/m €56.412', R.kinderopvangPercentage(56412, false), 0.96, 1e-9);
-  gelijk('kinderopvangtoeslag: 95,5% vanaf €56.413', R.kinderopvangPercentage(56413, false), 0.955, 1e-9);
-  gelijk('kinderopvangtoeslag: vaste voet 36,5% vanaf €165.658', R.kinderopvangPercentage(165658, false), 0.365, 1e-9);
-  gelijk('kinderopvangtoeslag: volgend kind 68,2% vanaf €235.698', R.kinderopvangPercentage(500000, true), 0.682, 1e-9);
-  for (let i = 1; i < R.KOT_TABEL.length; i++) {
-    eigenschap('kinderopvangtoeslag: tabel oplopend (rij ' + i + ')', R.KOT_TABEL[i][0] > R.KOT_TABEL[i - 1][0]);
-    eigenschap('kinderopvangtoeslag: percentage daalt niet omhoog (rij ' + i + ')', R.KOT_TABEL[i][1] <= R.KOT_TABEL[i - 1][1] && R.KOT_TABEL[i][2] <= R.KOT_TABEL[i - 1][2]);
+  gelijk('kinderopvangtoeslag: 96% t/m €56.412', R.kinderopvangPercentage(56412, false, 2026), 0.96, 1e-9);
+  gelijk('kinderopvangtoeslag: 95,5% vanaf €56.413', R.kinderopvangPercentage(56413, false, 2026), 0.955, 1e-9);
+  gelijk('kinderopvangtoeslag: vaste voet 36,5% vanaf €165.658', R.kinderopvangPercentage(165658, false, 2026), 0.365, 1e-9);
+  gelijk('kinderopvangtoeslag: volgend kind 68,2% vanaf €235.698', R.kinderopvangPercentage(500000, true, 2026), 0.682, 1e-9);
+  for (const T of Object.values(R.KOT_TABELLEN)) for (let i = 1; i < T.length; i++) {
+    eigenschap('kinderopvangtoeslag: tabel oplopend (rij ' + i + ')', T[i][0] > T[i - 1][0]);
+    eigenschap('kinderopvangtoeslag: percentage daalt niet omhoog (rij ' + i + ')', T[i][1] <= T[i - 1][1] && T[i][2] <= T[i - 1][2]);
   }
 }
 
@@ -373,9 +378,48 @@ eigenschap('huurtoeslag: jongere met kind krijgt de gewone huurgrens',
   R.huurtoeslag(C, { kaleHuur: 800, personen: 2, iemand21: false, kindOfHandicap: true, inkomen: 0 }).rekenhuur === 800);
 eigenschap('huurtoeslag zonder recht bij te veel vermogen', R.huurtoeslag(C, { kaleHuur: 600, personen: 1, iemand21: true, inkomen: 10000, vermogenTeHoog: true }).maand === 0);
 
+/* ---------- de bedragen van 2027 ----------
+   Uit de regelingen (bronnen in fiscale-cijfers.json). De uitkomsten zijn met
+   de hand uitgerekend; de maxima en inkomensgrenzen van de zorgtoeslag noemt
+   Dienst Toeslagen zelf op belastingdienst.nl. */
+{
+  const z1 = R.zorgtoeslag(C27, { inkomen: 0 }), z2 = R.zorgtoeslag(C27, { partner: true, inkomen: 0 });
+  gelijk('2027 zorgtoeslag: maximaal per maand', z1.maand, 140, 0);
+  gelijk('2027 zorgtoeslag: maximaal per maand, partners', z2.maand, 270, 0);
+  gelijk('2027 zorgtoeslag: maximaal per jaar', Math.round(z1.jaar), C27.zorgtoeslag_max_alleenstaand, 0);
+  gelijk('2027 zorgtoeslag: maximaal per jaar, partners', Math.round(z2.jaar), C27.zorgtoeslag_max_partners, 0);
+  // op de inkomensgrens is er nog een paar euro per maand, zoals in 2026
+  for (const [partner, grens] of [[false, 43017], [true, 54290]]) {
+    const r = R.zorgtoeslag(C27, { partner, inkomen: grens });
+    eigenschap('2027 zorgtoeslag op de grens klein maar positief', r.jaar > 0 && r.maandExact < 5);
+    gelijk('2027 zorgtoeslag boven de grens', R.zorgtoeslag(C27, { partner, inkomen: grens + 1 }).jaar, 0);
+  }
+  gelijk('2027 zorgtoeslag: €35.000', R.zorgtoeslag(C27, { inkomen: 35000 }).jaar, 2286 - 0.0193 * 30910 - 0.1376 * (35000 - 30910));
+
+  const h1 = R.huurtoeslag(C27, { kaleHuur: 959.71, personen: 1, iemand21: true, inkomen: 0 });
+  gelijk('2027 huurtoeslag: maximaal, 1 persoon', h1.maandExact, (517.14 - 212.70) + 0.65 * (740.12 - 517.14) + 0.40 * (959.71 - 740.12));
+  const h3 = R.huurtoeslag(C27, { kaleHuur: 1200, personen: 3, iemand21: true, inkomen: 34000 });
+  gelijk('2027 huurtoeslag: 3 personen, €34.000', h3.maandExact, (517.14 - 210.89) + 0.65 * (793.18 - 517.14) + 0.40 * (959.71 - 793.18) - 0.22 * (34000 - 32475) / 12);
+  gelijk('2027 huurtoeslag: 20 jaar, €600 huur', R.huurtoeslag(C27, { kaleHuur: 600, personen: 1, iemand21: false, inkomen: 9000 }).maandExact, 517.14 - 212.70);
+
+  gelijk('2027 kindgebonden budget: 1 kind, alleen', C27.kindgebonden_budget_1_kind_alleen - C27.kindgebonden_budget_1_kind_partner, 3505);
+  gelijk('2027 kindgebonden budget: 2 kinderen, partners, €45.000', R.kindgebondenBudget(C27, { partner: true, inkomen: 45000, jong: 2 }).jaar, 2 * 2716 - 0.0805 * (45000 - 40560));
+  gelijk('2027 kindgebonden budget: 3 kinderen waarvan 1 van 13 en 1 van 16, alleen', R.kindgebondenBudget(C27, { inkomen: 30000, jong: 1, k12: 1, k16: 1 }).jaar, 3 * 2716 + 3505 + 743 + 990);
+
+  gelijk('2027 kinderopvangtoeslag: 1e kind minimaal', R.kinderopvangPercentage(500000, false), 0.391, 1e-9);
+  gelijk('2027 kinderopvangtoeslag: volgend kind minimaal', R.kinderopvangPercentage(243877, true), 0.697, 1e-9);
+  gelijk('2027 kinderopvangtoeslag: laagste inkomen', R.kinderopvangPercentage(20000, false), 0.96, 1e-9);
+  gelijk('2027 kinderopvangtoeslag: €55.000, 130 uur à €10', R.kinderopvangtoeslag(C27, { inkomen: 55000, kinderen: [{ soort: 'dagopvang', uren: 130, uurprijs: 10 }] }).maandExact, 1248);
+
+  gelijk('2027 erfbelasting: kind erft €100.000', R.erfschenkbelasting(C27, { soort: 'erf', relatie: 'kind', bedrag: 100000 }).belasting, (100000 - 26912) * 0.10);
+  gelijk('2027 erfbelasting: broer erft €100.000', R.erfschenkbelasting(C27, { soort: 'erf', relatie: 'overig', bedrag: 100000 }).belasting, (100000 - 2841) * 0.30);
+  gelijk('2027 schenkbelasting: kind krijgt €10.000', R.erfschenkbelasting(C27, { soort: 'schenk', relatie: 'kind', bedrag: 10000 }).belasting, (10000 - 7088) * 0.10);
+  eigenschap('toeslagjaar en kinderopvangtabel zijn hetzelfde jaar', data.toeslagjaar === 2027 && R.kinderopvangtoeslag(C27, { kinderen: [] }).tabeljaar === data.toeslagjaar);
+}
+
 if (fouten.length) {
   console.error('FAIL: ' + fouten.length + ' van de ' + getoetst + ' controles:');
   fouten.forEach((f) => console.error('  - ' + f));
   process.exit(1);
 }
-console.log('OK: ' + getoetst + ' controles, de rekenvoorbeelden van Dienst Toeslagen en de tabellen van de Belastingdienst (' + VOORBEELDJAAR + ') kloppen.');
+console.log('OK: ' + getoetst + ' controles, de rekenvoorbeelden van Dienst Toeslagen en de tabellen van de Belastingdienst (' + VOORBEELDJAAR + ') kloppen, en de toeslagbedragen van ' + data.toeslagjaar + ' ook.');

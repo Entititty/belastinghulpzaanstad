@@ -49,6 +49,10 @@ vaststaat dat Belastinghulp Zaanstad een Beconnummer heeft (open vraag aan de ei
 - Sinds 2026-11-07 verdwijnt de strip op 1 januari 2027 vanzelf (zie 0). `js/seizoen.js` en
   `data/seizoen.json` zijn verwijderd: geen pagina laadde ze nog. De seizoensbanner komt uit `data/datums.json`.
 
+## 1b. Toeslagbedragen 2027 — bijgewerkt 2026-12-31
+Toeslagen, voorlopige teruggave, erf- en schenkbelasting staan op 2027; alles over de aangifte 2026 blijft 2026.
+Zie "Welk jaar staat waar" in `docs/jaarlijkse-update.md`. **Actie — december 2027:** hetzelfde voor 2028.
+
 ## 2. "Uitstel tot 1 september 2026" (bodytekst blogs) — HANDMATIG
 - **Bestanden:** ~30 HTML-bestanden noemen "1 september" (uitstel-, deadline- en te-laat-blogs,
   plus de huurtoeslagblogs met "tot 1 september van het jaar erna", die blijven kloppen).

@@ -14,7 +14,15 @@
  * "13,73%" in 0.1373. Bij de jaarlijkse update volgen de rekentools en de
  * tabellen dus vanzelf.
  *
- * BRONNEN (2026)
+ * TWEE JAREN DOOR ELKAAR
+ * De aangifte gaat over het jaar dat voorbij is (belastingjaar), een toeslag
+ * over het lopende jaar (toeslagjaar). In "cijfers" staan de toeslagen en de
+ * erf- en schenkbelasting daarom al op 2027 en de aangifte nog op 2026.
+ * metArchief(data, 2026) geeft de bedragen van 2026 terug.
+ *
+ * BRONNEN
+ * De formules komen uit de brochures van 2026; voor 2027 zijn alleen de
+ * bedragen gewijzigd (bronnen per bedrag in fiscale-cijfers.json).
  * - Zorgtoeslag: "Berekening zorgtoeslag 2026" van Dienst Toeslagen.
  * - Huurtoeslag: "Berekening huurtoeslag 2026" van Dienst Toeslagen, en de
  *   Wet op de huurtoeslag (art. 13, 20 en 21) waar de brochure kort is.
@@ -50,6 +58,13 @@
     Object.keys(lijst).forEach(function (k) {
       if (lijst[k] && lijst[k].waarde !== undefined) C[k] = getal(lijst[k].waarde);
     });
+    return C;
+  }
+
+  // de cijfers met de bedragen van een eerder jaar erin (data.archief)
+  function metArchief(data, jaar) {
+    var C = cijfers(data.cijfers), oud = cijfers((data.archief || {})[jaar] || {});
+    Object.keys(oud).forEach(function (k) { C[k] = oud[k]; });
     return C;
   }
 
@@ -143,8 +158,8 @@
       basishuur: basishuur, kwaliteitskortingsgrens: kkg, aftoppingsgrens: atg,
       ijkpunt: ijkpunt, afbouw: afbouw, jongeren: jongeren, personen: personen,
       a: a, b: b, c: c, d: d,
-      // tot dit inkomen is er bij deze huur nog huurtoeslag
-      nulpunt: bruto > 0 ? ijkpunt + bruto * 12 / afbouw : 0,
+      // tot dit inkomen is er bij deze huur nog minstens 1 euro per maand, zoals in de tabellen
+      nulpunt: bruto > 1 ? ijkpunt + (bruto - 1) * 12 / afbouw : 0,
       maandExact: 0, maand: 0, jaar: 0, reden: ''
     };
     if (inv.vermogenTeHoog) { uit.reden = 'vermogen'; return uit; }
@@ -213,7 +228,7 @@
    * ERFBELASTING EN SCHENKBELASTING
    * invoer: { soort: 'erf' of 'schenk', relatie, bedrag }
    * Belastbaar is het bedrag min de vrijstelling. Daarover het lage tarief tot
-   * de schijfgrens en het hoge daarboven (vrijstellingen en tarieven 2026 van
+   * de schijfgrens en het hoge daarboven (vrijstellingen en tarieven van
    * de Belastingdienst). Per relatie: [sleutel van de vrijstelling, tariefgroep].
    * Groep 1: partner en kinderen; 1a: kleinkinderen en verder; 2: de rest,
    * ook ouders, broers en zussen.
@@ -343,7 +358,7 @@
    *           k16: kinderen van 16 en 17, vermogenTeHoog }
    * De vijf stappen uit "Berekening kindgebonden budget 2026" van Dienst
    * Toeslagen: het maximum uit de tabel (1 kind, 2 kinderen, plus een bedrag
-   * vanaf het 3e kind), de verhoging voor kinderen van 12 en ouder, en 7,6% van
+   * vanaf het 3e kind), de verhoging voor kinderen van 12 en ouder, en 8,05% van
    * het inkomen boven de grens eraf. Per maand in hele euro's, naar beneden.
    */
   function kindgebondenBudget(C, inv) {
@@ -389,91 +404,167 @@
    * Niet in deze rekenregel: het maximum aan uren als u of uw partner niet het
    * hele jaar werkt (230 x het aantal gewerkte maanden).
    *
-   * DE TABEL (2026)
-   * Bijlage I bij het Besluit kinderopvangtoeslag, Staatscourant 2025, 32215;
-   * gelijk aan de tabel in de brochure en op rijksoverheid.nl (gecontroleerd
-   * 2026-11-26). Per rij: toetsingsinkomen tot en met, percentage 1e kind,
-   * percentage 2e en volgende kind. Bij de jaarlijkse update vervangen
+   * DE TABELLEN
+   * Bijlage I bij het Besluit kinderopvangtoeslag. 2027: Staatsblad 2026, 391
+   * (vervangt de tabel uit Staatsblad 2026, 308). 2026: Staatscourant 2025,
+   * 32215, gelijk aan de tabel in de brochure van 2026. Standaard telt
+   * KOT_JAAR; met inv.jaar rekent u een eerder jaar na. Per rij: toetsingsinkomen tot en met, percentage 1e kind,
+   * percentage 2e en volgende kind. Bij de jaarlijkse update aanvullen
    * (docs/jaarlijkse-update.md).
    */
-  var KOT_TABEL_JAAR = 2026;
-  var KOT_TABEL = [
-    [24149, 96.0, 96.0],
-    [25756, 96.0, 96.0],
-    [27363, 96.0, 96.0],
-    [28973, 96.0, 96.0],
-    [30579, 96.0, 96.0],
-    [32189, 96.0, 96.0],
-    [33795, 96.0, 96.0],
-    [35400, 96.0, 96.0],
-    [37129, 96.0, 96.0],
-    [38855, 96.0, 96.0],
-    [40586, 96.0, 96.0],
-    [42313, 96.0, 96.0],
-    [44046, 96.0, 96.0],
-    [45776, 96.0, 96.0],
-    [47546, 96.0, 96.0],
-    [49318, 96.0, 96.0],
-    [51092, 96.0, 96.0],
-    [52864, 96.0, 96.0],
-    [54641, 96.0, 96.0],
-    [56412, 96.0, 96.0],
-    [58184, 95.5, 95.6],
-    [59957, 94.8, 95.6],
-    [61895, 93.9, 95.6],
-    [65695, 92.4, 95.6],
-    [69492, 91.6, 95.2],
-    [73292, 90.5, 94.6],
-    [77094, 88.2, 94.2],
-    [80891, 85.9, 93.9],
-    [84693, 83.7, 93.2],
-    [88491, 81.2, 92.7],
-    [92291, 78.9, 92.2],
-    [96091, 76.7, 91.5],
-    [99889, 74.3, 90.9],
-    [103694, 72.1, 90.5],
-    [107492, 69.6, 90.2],
-    [111290, 67.3, 89.5],
-    [115090, 65.1, 89.1],
-    [118963, 62.7, 88.6],
-    [122857, 60.6, 87.9],
-    [126747, 58.5, 87.4],
-    [130638, 56.4, 87.0],
-    [134527, 54.2, 86.7],
-    [138420, 52.3, 86.0],
-    [142312, 50.4, 85.4],
-    [146205, 48.5, 85.0],
-    [150092, 46.5, 84.4],
-    [153982, 44.5, 84.0],
-    [157877, 42.5, 83.3],
-    [161766, 40.5, 82.7],
-    [165657, 38.5, 81.7],
-    [169547, 36.5, 81.4],
-    [173440, 36.5, 80.6],
-    [177335, 36.5, 79.7],
-    [181223, 36.5, 79.1],
-    [185114, 36.5, 78.2],
-    [189002, 36.5, 77.7],
-    [192896, 36.5, 76.9],
-    [196789, 36.5, 76.2],
-    [200681, 36.5, 75.5],
-    [204571, 36.5, 74.5],
-    [208458, 36.5, 74.0],
-    [212353, 36.5, 73.3],
-    [216242, 36.5, 72.5],
-    [220134, 36.5, 71.8],
-    [224026, 36.5, 71.2],
-    [227915, 36.5, 70.4],
-    [231807, 36.5, 69.6],
-    [235697, 36.5, 69.1],
-    [Infinity, 36.5, 68.2]
-  ];
+  var KOT_TABELLEN = {
+    2026: [
+      [24149, 96.0, 96.0],
+      [25756, 96.0, 96.0],
+      [27363, 96.0, 96.0],
+      [28973, 96.0, 96.0],
+      [30579, 96.0, 96.0],
+      [32189, 96.0, 96.0],
+      [33795, 96.0, 96.0],
+      [35400, 96.0, 96.0],
+      [37129, 96.0, 96.0],
+      [38855, 96.0, 96.0],
+      [40586, 96.0, 96.0],
+      [42313, 96.0, 96.0],
+      [44046, 96.0, 96.0],
+      [45776, 96.0, 96.0],
+      [47546, 96.0, 96.0],
+      [49318, 96.0, 96.0],
+      [51092, 96.0, 96.0],
+      [52864, 96.0, 96.0],
+      [54641, 96.0, 96.0],
+      [56412, 96.0, 96.0],
+      [58184, 95.5, 95.6],
+      [59957, 94.8, 95.6],
+      [61895, 93.9, 95.6],
+      [65695, 92.4, 95.6],
+      [69492, 91.6, 95.2],
+      [73292, 90.5, 94.6],
+      [77094, 88.2, 94.2],
+      [80891, 85.9, 93.9],
+      [84693, 83.7, 93.2],
+      [88491, 81.2, 92.7],
+      [92291, 78.9, 92.2],
+      [96091, 76.7, 91.5],
+      [99889, 74.3, 90.9],
+      [103694, 72.1, 90.5],
+      [107492, 69.6, 90.2],
+      [111290, 67.3, 89.5],
+      [115090, 65.1, 89.1],
+      [118963, 62.7, 88.6],
+      [122857, 60.6, 87.9],
+      [126747, 58.5, 87.4],
+      [130638, 56.4, 87.0],
+      [134527, 54.2, 86.7],
+      [138420, 52.3, 86.0],
+      [142312, 50.4, 85.4],
+      [146205, 48.5, 85.0],
+      [150092, 46.5, 84.4],
+      [153982, 44.5, 84.0],
+      [157877, 42.5, 83.3],
+      [161766, 40.5, 82.7],
+      [165657, 38.5, 81.7],
+      [169547, 36.5, 81.4],
+      [173440, 36.5, 80.6],
+      [177335, 36.5, 79.7],
+      [181223, 36.5, 79.1],
+      [185114, 36.5, 78.2],
+      [189002, 36.5, 77.7],
+      [192896, 36.5, 76.9],
+      [196789, 36.5, 76.2],
+      [200681, 36.5, 75.5],
+      [204571, 36.5, 74.5],
+      [208458, 36.5, 74.0],
+      [212353, 36.5, 73.3],
+      [216242, 36.5, 72.5],
+      [220134, 36.5, 71.8],
+      [224026, 36.5, 71.2],
+      [227915, 36.5, 70.4],
+      [231807, 36.5, 69.6],
+      [235697, 36.5, 69.1],
+      [Infinity, 36.5, 68.2]
+    ],
+    2027: [
+      [24987, 96.0, 96.0],
+      [26650, 96.0, 96.0],
+      [28312, 96.0, 96.0],
+      [29978, 96.0, 96.0],
+      [31640, 96.0, 96.0],
+      [33306, 96.0, 96.0],
+      [34968, 96.0, 96.0],
+      [36628, 96.0, 96.0],
+      [38417, 96.0, 96.0],
+      [40203, 96.0, 96.0],
+      [41994, 96.0, 96.0],
+      [43781, 96.0, 96.0],
+      [45574, 96.0, 96.0],
+      [47364, 96.0, 96.0],
+      [49196, 96.0, 96.0],
+      [51029, 96.0, 96.0],
+      [52865, 96.0, 96.0],
+      [54698, 96.0, 96.0],
+      [56537, 96.0, 96.0],
+      [58369, 96.0, 96.0],
+      [60203, 96.0, 96.0],
+      [62038, 96.0, 96.0],
+      [64043, 96.0, 96.0],
+      [67975, 96.0, 96.0],
+      [71903, 96.0, 96.0],
+      [75835, 95.6, 96.0],
+      [79769, 93.3, 95.7],
+      [83698, 91.0, 95.4],
+      [87632, 88.8, 94.7],
+      [91562, 86.3, 94.2],
+      [95493, 84.0, 93.7],
+      [99425, 81.8, 93.0],
+      [103355, 79.4, 92.4],
+      [107292, 77.2, 92.0],
+      [111222, 74.7, 91.7],
+      [115152, 72.4, 91.0],
+      [119084, 70.2, 90.6],
+      [123091, 67.8, 90.1],
+      [127120, 65.7, 89.4],
+      [131145, 63.6, 88.9],
+      [135171, 61.5, 88.5],
+      [139195, 59.3, 88.2],
+      [143223, 57.4, 87.5],
+      [147250, 55.5, 86.9],
+      [151278, 53.6, 86.5],
+      [155300, 51.6, 85.9],
+      [159325, 49.6, 85.5],
+      [163355, 47.6, 84.8],
+      [167379, 45.6, 84.2],
+      [171405, 43.6, 83.2],
+      [175430, 41.6, 82.9],
+      [179458, 39.6, 82.1],
+      [183489, 39.1, 81.2],
+      [187511, 39.1, 80.6],
+      [191537, 39.1, 79.7],
+      [195560, 39.1, 79.2],
+      [199589, 39.1, 78.4],
+      [203618, 39.1, 77.7],
+      [207645, 39.1, 77.0],
+      [211670, 39.1, 76.0],
+      [215691, 39.1, 75.5],
+      [219722, 39.1, 74.8],
+      [223746, 39.1, 74.0],
+      [227773, 39.1, 73.3],
+      [231800, 39.1, 72.7],
+      [235824, 39.1, 71.9],
+      [239851, 39.1, 71.1],
+      [243876, 39.1, 70.6],
+      [Infinity, 39.1, 69.7]
+    ]
+  };
+  var KOT_JAAR = 2027;
+  var KOT_TABEL = KOT_TABELLEN[KOT_JAAR];
 
-  function kinderopvangPercentage(inkomen, volgend) {
-    for (var i = 0; i < KOT_TABEL.length; i++) {
-      if (inkomen <= KOT_TABEL[i][0]) return KOT_TABEL[i][volgend ? 2 : 1] / 100;
+  function kinderopvangPercentage(inkomen, volgend, jaar) {
+    var T = KOT_TABELLEN[jaar || KOT_JAAR];
+    for (var i = 0; i < T.length; i++) {
+      if (inkomen <= T[i][0]) return T[i][volgend ? 2 : 1] / 100;
     }
-    return KOT_TABEL[KOT_TABEL.length - 1][volgend ? 2 : 1] / 100;
+    return T[T.length - 1][volgend ? 2 : 1] / 100;
   }
 
   function kinderopvangtoeslag(C, inv) {
@@ -492,15 +583,15 @@
     var volgorde = kinderen.slice().sort(function (a, b) { return b.uren - a.uren || b.kosten - a.kosten || a.nr - b.nr; });
     volgorde.forEach(function (k, i) {
       k.eerste = i === 0;
-      k.percentage = kinderopvangPercentage(inkomen, i > 0);
+      k.percentage = kinderopvangPercentage(inkomen, i > 0, inv.jaar);
       k.toeslag = k.kosten * k.percentage;
     });
     var maandExact = kinderen.reduce(function (s, k) { return s + k.toeslag; }, 0);
     return {
       inkomen: inkomen, kinderen: kinderen, maandExact: maandExact,
       maand: heleEuroOmlaag(maandExact), jaar: heleEuroOmlaag(maandExact) * 12,
-      percentage1: kinderopvangPercentage(inkomen, false), percentage2: kinderopvangPercentage(inkomen, true),
-      tabeljaar: KOT_TABEL_JAAR, reden: kinderen.length ? '' : 'kinderen'
+      percentage1: kinderopvangPercentage(inkomen, false, inv.jaar), percentage2: kinderopvangPercentage(inkomen, true, inv.jaar),
+      tabeljaar: inv.jaar || KOT_JAAR, reden: kinderen.length ? '' : 'kinderen'
     };
   }
 
@@ -586,7 +677,7 @@
     giftenaftrek: giftenaftrek,
     aowBelasting: aowBelasting, ouderenkorting: ouderenkorting, arbeidskortingAow: arbeidskortingAow,
     kindgebondenBudget: kindgebondenBudget,
-    kinderopvangtoeslag: kinderopvangtoeslag, kinderopvangPercentage: kinderopvangPercentage, KOT_TABEL: KOT_TABEL,
+    kinderopvangtoeslag: kinderopvangtoeslag, kinderopvangPercentage: kinderopvangPercentage, KOT_TABEL: KOT_TABEL, KOT_TABELLEN: KOT_TABELLEN, metArchief: metArchief,
     box3: box3,
     zorgkosten: zorgkosten, zorgkostenDrempel: zorgkostenDrempel,
     erfschenkbelasting: erfschenkbelasting,
