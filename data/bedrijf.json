@@ -131,7 +131,7 @@
   },
   "placeholders": {
     "_doc": "Nog niet bekend. Leeg laten tot de eigenaar het bevestigt; config-sync.js waarschuwt zolang een waarde leeg is.",
-    "KVK_NUMMER": "",
+    "KVK_NUMMER": "42272913",
     "BTW_ID": "",
     "KOR": null,
     "FEE_BOX3": 15,
