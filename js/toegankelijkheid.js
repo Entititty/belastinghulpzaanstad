@@ -54,7 +54,8 @@
     '.bhz-mobilebar .ic{font-size:var(--fs-l)}',
     'body{padding-bottom:56px}',
     '.wa-float,.boa-zweef{display:none !important}',
-    '.ts-switch{bottom:64px}',
+    /* boven de balk, hoe hoog die ook is: met A++ is hij hoger (--balk: zie ruimteOnderBalk) */
+    '.ts-switch{bottom:calc(var(--balk,72px) + var(--r-2))}',
     '}'
     ].join('');
     var st = document.createElement('style');
@@ -122,11 +123,14 @@
      terugbelformulier, dan gaat die knop daarheen. */
   /* De balk is hoger dan de 56px die de CSS onderaan vrijhoudt (icoon plus
    * tekst; met grotere letters nog hoger). Meet hem en houd precies die
-   * ruimte vrij, anders valt de onderkant van elke pagina erachter. */
+   * ruimte vrij, anders valt de onderkant van elke pagina erachter.
+   * De letterknop en de cookiemelding staan erboven en gebruiken --balk. */
   function ruimteOnderBalk(bar) {
     function zet() {
       var h = getComputedStyle(bar).display === 'none' ? 0 : Math.ceil(bar.getBoundingClientRect().height);
       document.body.style.paddingBottom = h ? h + 'px' : '';
+      if (h) root.style.setProperty('--balk', h + 'px');
+      else root.style.removeProperty('--balk');
     }
     zet();
     window.addEventListener('resize', zet);

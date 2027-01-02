@@ -103,7 +103,8 @@
       '#bhz-reject{background:transparent;color:var(--clr-teal);}' +
       '#bhz-reject:hover{background:var(--clr-teal-light);}' +
       /* op een telefoon boven de vaste balk, niet eroverheen */
-      '@media(max-width:768px){#bhz-consent{left:var(--r-3);right:var(--r-3);bottom:80px;max-width:none;padding:var(--r-4);}}';
+      '@media(max-width:768px){#bhz-consent{left:var(--r-3);right:var(--r-3);bottom:calc(var(--balk,72px) + var(--r-2));max-width:none;padding:var(--r-3) var(--r-4);}' +
+      '#bhz-consent h2{margin-bottom:var(--r-1);}#bhz-consent p{margin-bottom:var(--r-3);}#bhz-consent button{flex:1;padding:0 var(--r-3);}}';
     var s = document.createElement('style');
     s.id = 'bhz-consent-style';
     s.textContent = css;
@@ -125,18 +126,16 @@
     wrap.setAttribute('aria-live', 'polite');
     wrap.setAttribute('aria-label', en ? 'Cookie notice' : 'Cookiemelding');
     wrap.innerHTML = en
-      ? '<h2>Cookies on this site</h2>' +
-        '<p>We would like to use cookies for statistics (Google Analytics and Microsoft Clarity) to improve the site. ' +
-        'We only do so with your consent. Read more in our ' +
-        '<a href="/en/privacy/">privacy policy</a>.</p>' +
+      ? '<h2>May we use cookies?</h2>' +
+        '<p>Only for statistics, with Google Analytics and Microsoft Clarity. ' +
+        '<a href="/en/privacy/">Privacy policy</a></p>' +
         '<div class="bhz-btns">' +
         '<button id="bhz-accept" type="button">Accept</button>' +
         '<button id="bhz-reject" type="button">Decline</button>' +
         '</div>'
-      : '<h2>Cookies op deze site</h2>' +
-        '<p>Wij willen graag cookies plaatsen voor statistieken (Google Analytics en Microsoft Clarity) om de site te ' +
-        'verbeteren. Dat doen we alleen met uw toestemming. Meer weten? Lees ons ' +
-        '<a href="/privacy/">privacybeleid</a>.</p>' +
+      : '<h2>Mogen wij cookies plaatsen?</h2>' +
+        '<p>Alleen voor statistieken, met Google Analytics en Microsoft Clarity. ' +
+        '<a href="/privacy/">Privacybeleid</a></p>' +
         '<div class="bhz-btns">' +
         '<button id="bhz-accept" type="button">Accepteren</button>' +
         '<button id="bhz-reject" type="button">Weigeren</button>' +

@@ -586,6 +586,64 @@
       });
   }
 
+  /* ---------- de uitkomst in beeld houden op een telefoon ---------- */
+
+  /* De uitkomst staat onder de velden, op een telefoon soms drie schermen
+     lager. Zodra iemand iets invult, staat het bedrag in een balkje onder het
+     menu, tot de uitkomst zelf in beeld komt. Tikken gaat erheen. Het balkje
+     staat bovenaan, want onderaan zit het toetsenbord ervoor. De uitkomst is
+     zelf al aria-live, dus het balkje leest niets extra voor. */
+  function uitkomstBalk(calc) {
+    var bron = calc.querySelector('[data-rh-uitkomst]');
+    var nav = document.querySelector('.nav');
+    if (!bron) return;
+    var kop = (bron.closest('.rh-uitkomst') || calc).querySelector('.rh-uitkomst-kop');
+    var soort = bron.getAttribute('data-rh-uitkomst');
+    var per = (/per (maand|jaar)/i.exec(soort) || [''])[0].toLowerCase();
+    var balk = null, wacht = false;
+
+    function maak() {
+      balk = document.createElement('button');
+      balk.type = 'button';
+      balk.className = 'rh-balk';
+      balk.hidden = true;
+      balk.innerHTML = '<span></span><strong></strong><i class="ic ic--omlaag" aria-hidden="true"></i>';
+      balk.addEventListener('click', function () {
+        var rustig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        bron.scrollIntoView({ block: 'center', behavior: rustig ? 'auto' : 'smooth' });
+      });
+      document.body.appendChild(balk);
+    }
+    function toon() {
+      wacht = false;
+      var bedrag = tekst(bron);
+      var titel = kop ? tekst(kop) : 'Uw uitkomst';
+      balk.firstChild.textContent = titel;
+      balk.children[1].textContent = bedrag + (per && titel.indexOf(per) === -1 ? ' ' + per : '');
+      var boven = nav ? nav.getBoundingClientRect().bottom : 0;
+      var vak = calc.getBoundingClientRect();
+      var onder = document.querySelector('.bhz-mobilebar');
+      var rand = window.innerHeight - (onder ? onder.offsetHeight : 0);
+      balk.style.top = boven + 'px';
+      balk.hidden = !/\d/.test(bedrag) || vak.top > rand || bron.getBoundingClientRect().bottom <= rand;
+    }
+    function plan() {
+      if (!balk || wacht) return;
+      wacht = true;
+      requestAnimationFrame(toon);
+    }
+    function ingevuld() {
+      if (!balk) maak();
+      setTimeout(plan, 0);
+    }
+    calc.addEventListener('input', ingevuld);
+    calc.addEventListener('change', ingevuld);
+    window.addEventListener('scroll', plan, { passive: true });
+    window.addEventListener('resize', plan);
+  }
+  var metUitkomst = document.querySelector('[data-rh-calc]');
+  if (metUitkomst) uitkomstBalk(metUitkomst);
+
   /* ---------- het formulier onder de rekentool ---------- */
 
   function labelVan(el) {
